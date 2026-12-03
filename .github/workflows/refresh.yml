@@ -16,6 +16,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   refresh:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
@@ -27,6 +28,14 @@ jobs:
         run: |
           python3 -m unittest discover -p 'test_*.py'
           for test in test_*.js; do node "$test"; done
+      # Only raw public SEC submissions, not discovery indexes, catalogs, or credentials.
+      - name: Restore SEC submission cache
+        uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        continue-on-error: true
+        with:
+          path: '.ingestion-cache/national-??????????-??-??????.txt'
+          key: sec-national-raw-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: sec-national-raw-v1-
       - name: Refresh nationwide and configured SEC sources
         id: refresh
         timeout-minutes: 110
@@ -34,6 +43,13 @@ jobs:
         env:
           PROJECT_A_USER_AGENT: MOCEAN Briton Barrett britonabarrett@gmail.com
         run: python3 refresh.py
+      - name: Save SEC submissions before release tests
+        if: steps.refresh.outcome == 'success'
+        uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        continue-on-error: true
+        with:
+          path: '.ingestion-cache/national-??????????-??-??????.txt'
+          key: sec-national-raw-v1-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Report company-route changes for provenance review
         if: steps.refresh.outcome == 'success'
         run: |
