@@ -22,6 +22,12 @@ button,input,select{font:inherit}button,a,input,select{touch-action:manipulation
  .lead{grid-template-columns:42px minmax(0,1fr);gap:4px 9px;padding:12px 5px;border-radius:7px}.score{width:40px;height:40px;border-width:2px;font-size:14px;grid-row:span 2}.lead h3{font-size:14px;line-height:1.25;margin-bottom:4px}.lead p{font-size:12px;line-height:1.45;overflow-wrap:anywhere}.lead .money{grid-column:2;display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;text-align:left;font-size:14px;font-variant-numeric:tabular-nums}.lead .money small{font-size:10px;margin:0}.signal{padding:12px 0}.signal b{font-size:13px}.signal p{font-size:12px;line-height:1.5}
  .detail{gap:10px;margin-top:12px}.hero{padding:14px;border-radius:10px;gap:8px}.hero h2{font-size:19px}.hero .eyebrow{font-size:10px}.hero p{font-size:13px;line-height:1.5}.bigscore{padding-top:8px;border-top:1px solid var(--line)}.bigscore strong{font-size:34px}.tag{font-size:9px;padding:4px 5px}.row{font-size:12px}.row b{max-width:62%}.trigger-guide .evidence{padding:12px}.trigger-guide .evidence p{font-size:12px}.source{min-height:44px;display:flex;align-items:center}.side,.card,.hero,.metric,.main{min-width:0}.hero,.card,.lead{overflow-wrap:anywhere}#selected,#prospects,#signals,#triggers,#pilot{scroll-margin-top:12px}
 }
+/* Compact prospect index; evidence detail is opened from each row. */
+#leads .prospect-row{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:.35rem .8rem;align-items:start;padding:.85rem .65rem;min-height:44px;text-align:left}
+.prospect-row .prospect-name{grid-column:1;grid-row:1;font-size:1rem;font-weight:700;overflow-wrap:anywhere}
+.prospect-row .prospect-date{grid-column:2;grid-row:1;font-size:.875rem;font-variant-numeric:tabular-nums}
+.prospect-row .prospect-ref{grid-column:1/-1;grid-row:3;font-size:.8125rem;color:var(--muted);overflow-wrap:anywhere}
+.prospect-row .prospect-triggers{grid-column:1/-1;grid-row:2;font-size:.875rem;color:var(--green)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 /* Public professional contact provenance follows the existing terminal hierarchy. */
