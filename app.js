@@ -30,10 +30,28 @@ function rows(){
     if(type==='Hot'&&!p.priority.hot)return false;
     if(type==='Converged'&&!p.computed.converged)return false;
     if(!['Converged','Hot'].includes(type)&&!p.events.some(e=>eventMatches(e,type)))return false;
-    return !q||`${p.person_name} ${displayName(p)} ${p.company} ${p.role} ${city.city} ${p.events.map(e=>e.fact+' '+e.classification).join(' ')}`.toLowerCase().includes(q);
+    return !q||`${p.id} ${p.person_name} ${displayName(p)} ${p.company} ${p.role} ${city.city} ${p.events.map(e=>e.fact+' '+e.classification).join(' ')}`.toLowerCase().includes(q);
   }).sort((a,b)=>b.computed.value-a.computed.value||b.computed.total-a.computed.total);
 }
-function choose(id,scroll=false){selected=people.find(p=>p.id===id)||null;render();if(scroll&&selected&&innerWidth<850)$('selected').scrollIntoView({behavior:'smooth',block:'start'});}
+let returnToProspect=null;
+function choose(id,scroll=false,fromList=false){
+  selected=people.find(p=>p.id===id)||null;
+  returnToProspect=fromList?id:null;
+  render();
+  if(scroll&&selected){$('name').focus({preventScroll:true});$('selected').scrollIntoView({block:'start'});}
+}
+function prospectListFacts(p,type){
+  const matches=p.events.filter(e=>eventMatches(e,['Hot','Converged'].includes(type)?'Planning':type));
+  const labels=new Set();
+  let date='';
+  for(const e of matches){
+    const eventDate=e.date||e.filed_date||'';
+    if(eventDate>date)date=eventDate;
+    const label=ProjectTriggers.definition(e)?.label;
+    if(label)labels.add(label);
+  }
+  return {date,labels:[...labels]};
+}
 function render(){
   if(!catalog)return;
   const visible=rows();
@@ -50,9 +68,11 @@ function render(){
   $('mFresh').textContent=visible.filter(p=>p.computed.age!==null&&p.computed.age<=30).length;
   $('visibleSummary').textContent=`${visible.length} PEOPLE · ${watchOnly?'WATCHLIST':'PUBLIC EVIDENCE'}`;
   $('allView').classList.toggle('on',!watchOnly);$('watchView').classList.toggle('on',watchOnly);
-  const contactLabels={named:'Verified work contact',profile:'Verified professional profile',company:'Company contact route',unknown:'Contact unavailable'};
   const wasOpen=$('leads').querySelector('details')?.open;
-  const cards=visible.slice(0,100).map(p=>`<button class="lead ${selected?.id===p.id?'active':''}" data-person="${esc(p.id)}" aria-pressed="${selected?.id===p.id}"><div class="score">${p.computed.value}</div><div><h3>${esc(displayName(p))} ${saved.has(p.id)?'<span class="watchbadge">★</span>':''}</h3><p>${esc(p.role)} · ${esc(p.company)}<br>${p.computed.sales?`${p.computed.sales} sale rows · latest ${p.computed.latest}`:p.computed.transitions?`${p.computed.transitions} reviewed executive transition · ${p.computed.latestTrigger}`:p.computed.other?`${p.identity_kind==='REVIEWED_BUSINESS_PERSON'?'Business acquisition':'Reviewed planning event'} · reported ${p.computed.latestTrigger}`:p.events.some(e=>(e.trigger_type||e.classification)==='BOARD_APPOINTMENT')?'Board appointment · monitor compensation':p.events.some(e=>e.source_class==='FORM144')?'Proposed sale · monitor execution':'No planning trigger · monitor only'}<br>${esc(p.location.city||'Location UNKNOWN')}, ${esc(p.location.state||'')}${p.location.basis==='COMPANY_MARKET'?' · company market':p.location.basis==='COMPANY_HEADQUARTERS'?' · company HQ':''} · ${p.location.distance_miles==null?'Radius UNKNOWN':'~'+Math.round(p.location.distance_miles)+' reference miles'}<br>${contactLabels[ProjectContacts.status(p)]}</p></div><div class="money">${p.computed.sales?money(p.computed.total):p.identity_kind==='REVIEWED_BUSINESS_PERSON'?'PROCEEDS UNKNOWN':'NO STOCK SALE VALUE'}<small>${p.computed.sales?'gross · calculated':p.computed.transitions?'Transition cash UNKNOWN':p.computed.other?'Individual proceeds UNKNOWN':'F/A/M excluded'}</small></div></button>`);
+  const cards=visible.slice(0,100).map(p=>{
+    const {date,labels}=prospectListFacts(p,$('eventType').value);
+    return `<button type="button" class="lead prospect-row ${selected?.id===p.id?'active':''}" data-person="${esc(p.id)}" aria-controls="detail" aria-pressed="${selected?.id===p.id}"><span class="prospect-ref"><span>Ref#</span> ${esc(p.id)}</span><span class="prospect-name">${esc(displayName(p))}${saved.has(p.id)?' <span aria-label="Saved">★</span>':''}</span><span class="prospect-date">${date?'<time datetime="'+esc(date)+'">'+esc(date)+'</time>':'Date unknown'}</span><span class="prospect-triggers">${esc(labels.join(' · ')||'Monitoring / audit only')}</span></button>`;
+  });
   $('leads').innerHTML=cards.slice(0,5).join('')+(cards.length>5?`<details ${wasOpen?'open':''}><summary>Show ${cards.length-5} more prospects</summary>${cards.slice(5).join('')}</details>`:'')+(visible.length>100?'<p class="note">Showing the first 100 matching records. Narrow the market, name or trigger to inspect more specific results.</p>':'')||'<p class="empty">No sourced records match these controls. This market may not have ingested evidence yet. Try all territories or reset controls; no prospects are invented.</p>';
   const selectedType=$('eventType').value;
   const feed=visible.flatMap(p=>p.events.filter(e=>['Converged','Hot'].includes(selectedType)?eventMatches(e,'Planning'):eventMatches(e,selectedType)).map(e=>({p,e}))).sort((a,b)=>b.e.date.localeCompare(a.e.date)).slice(0,8);
@@ -73,7 +93,10 @@ function renderNearby(coverage){
   if(!territoryOrigin||$('territory').value==='all'||coverage.planning)return;
   const nearby=ProjectTerritory.nearest(people,territoryOrigin,territoryIndex,ProjectTriggers.actionable,5);
   if(!nearby.length)return;
-  host.innerHTML='<h3>Nearest sourced planning triggers</h3><p class="note">These records are outside or beyond the current local coverage. Distances refer to disclosed mailing ZIP/city reference points, not residences. Review the date and trigger before treating a record as relevant.</p>'+nearby.map(n=>{const p=people.find(p=>p.id===n.person_id),e=p.events.find(ProjectTriggers.actionable),trigger=ProjectTriggers.definition(e)?.label||e.classification;return `<p class="note"><a class="source" href="?person=${encodeURIComponent(p.id)}">${esc(displayName(p))} · ${esc(trigger)} ↗</a><br>${esc(p.company)} · ${esc(p.location.city)}, ${esc(p.location.state)} · ~${Math.round(n.distance)} reference miles · event ${esc(e.date)}</p>`;}).join('');
+  host.innerHTML='<h3>Nearest sourced alternatives</h3><p class="note">Outside this search radius. Distances are approximate and do not indicate where someone lives.</p>'+nearby.map(n=>{
+    const p=people.find(p=>p.id===n.person_id),{date,labels}=prospectListFacts(p,'Planning');
+    return `<p class="note"><a class="source" href="?person=${encodeURIComponent(p.id)}">${esc(displayName(p))}</a> · ~${Math.round(n.distance)} mi<br>Ref# ${esc(p.id)} · ${esc(date||'Date unknown')} · ${esc(labels.join(' · ')||'Reviewed planning event')}</p>`;
+  }).join('');
   const radius=Math.min(3000,Math.max(25,Math.ceil(nearby[0].distance/25)*25));
   if(nearby[0].distance<=3000)host.innerHTML+=`<button class="cta secondary" data-expand-radius="${radius}">Search ${radius} miles around this center</button>`;
 }
@@ -262,12 +285,12 @@ $('centerState').onchange=()=>{if(!territoryData)return;setCenter($('centerState
 $('centerPlace').onchange=()=>{if(!territoryData)return;updateCenter();persistMarket();render();};
 function reset(){$('zipCode').value='';$('zipRadius').value='50';$('zipStatus').textContent='Search a U.S. ZIP code with a 1–3,000 mile radius. Only verified records in our current coverage appear.';setRadarPanel('prospects');if(territoryData)setCenter('SC','4513330');watchOnly=false;$('search').value='';$('territory').value='all';$('eventType').value='Planning';$('minimumScore').value='0';$('contactAvailability').value='all';persistMarket();render();}
 document.addEventListener('click',event=>{
-  const button=event.target.closest('[data-person]');if(button)choose(button.dataset.person,true);
+  const button=event.target.closest('[data-person]');if(button)choose(button.dataset.person,true,!!button.closest('#leads'));
 });
 for(const id of ['search','territory','eventType','minimumScore','contactAvailability'])$(id).addEventListener(id==='search'?'input':'change',()=>{if(id==='territory')persistMarket();render();});
 $('allView').onclick=()=>{watchOnly=false;render();};$('watchView').onclick=()=>{watchOnly=true;render();};$('reset').onclick=reset;
 $('contactButton').onclick=()=>{$('contacts').scrollIntoView({behavior:'smooth',block:'start'});};
-$('briefButton').onclick=generateBrief;$('saveButton').onclick=save;$('backButton').onclick=()=>{setRadarPanel('prospects');$('prospects').scrollIntoView({behavior:'smooth'});};
+$('briefButton').onclick=generateBrief;$('saveButton').onclick=save;$('backButton').onclick=()=>{setRadarPanel('prospects');const row=[...$('leads').querySelectorAll('[data-person]')].find(b=>b.dataset.person===returnToProspect); if(row){const group=row.closest('details');if(group)group.open=true;row.focus();}else $('prospects').scrollIntoView({block:'start'});};
 $('evidenceButton').onclick=()=>{const open=$('evidenceDrawer').hidden;$('evidenceDrawer').hidden=!open;$('evidenceButton').setAttribute('aria-expanded',String(open));$('evidenceButton').textContent=open?'Close evidence details':'Open evidence details';};
 document.querySelectorAll('[data-nav]').forEach(button=>button.onclick=()=>{
   document.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('active',b===button));
@@ -336,12 +359,13 @@ async function searchZip(){
     applyDistances();
     setRadiusOption(radius,radius+' miles from ZIP '+zip);
     persistMarket();
+    setRadarPanel('prospects');
     render();
     const matchCount=rows().length;
     const coverageNote=matchCount
       ?'Coverage varies by market.'
       :(document.querySelector('#nearbyEvidence [data-expand-radius]') ? 'No verified matches in this snapshot. Expand your radius to see nearby prospects.' : 'No verified matches in this snapshot with the current search and filters.');
-    $('zipStatus').textContent='Searched ZIP '+zip+' within '+radius+' miles. '+matchCount+' matching verified candidates. '+coverageNote+' Distances are approximate.';
+    $('zipStatus').textContent='Searched ZIP '+zip+' within '+radius+' miles. '+matchCount+' matching records in the current view. '+coverageNote+' Distances are approximate.';
   }catch(error){if(request===zipRequest)$('zipStatus').textContent=(error.name==='AbortError'?'ZIP lookup timed out. Please retry.':error.message)+'. Previous results are unchanged.';}
   finally{clearTimeout(timeout);if(request===zipRequest){$('zipSearch').disabled=false;zipController=null;}}
 }
