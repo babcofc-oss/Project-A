@@ -1,0 +1,205 @@
+<?xml version="1.0"?>
+<ownershipDocument>
+
+    <schemaVersion>X0609</schemaVersion>
+
+    <documentType>4</documentType>
+
+    <periodOfReport>2026-12-01</periodOfReport>
+
+    <notSubjectToSection16>true</notSubjectToSection16>
+
+    <issuer>
+        <issuerCik>0001057060</issuerCik>
+        <issuerName>MARINEMAX INC</issuerName>
+        <issuerTradingSymbol>HZO</issuerTradingSymbol>
+        <issuerForeignTradingSymbol></issuerForeignTradingSymbol>
+    </issuer>
+
+    <reportingOwner>
+        <reportingOwnerId>
+            <rptOwnerCik>0002089880</rptOwnerCik>
+            <rptOwnerName>Schiappa Daniel</rptOwnerName>
+        </reportingOwnerId>
+        <reportingOwnerAddress>
+            <rptOwnerNonUSAddressFlag>false</rptOwnerNonUSAddressFlag>
+            <rptOwnerStreet1>501 BROOKER CREEK BLVD</rptOwnerStreet1>
+            <rptOwnerStreet2></rptOwnerStreet2>
+            <rptOwnerCity>OLDSMAR</rptOwnerCity>
+            <rptOwnerState>FL</rptOwnerState>
+            <rptOwnerZipCode>34677</rptOwnerZipCode>
+            <rptOwnerStateDescription></rptOwnerStateDescription>
+        </reportingOwnerAddress>
+        <reportingOwnerRelationship>
+            <isDirector>true</isDirector>
+            <isOfficer>false</isOfficer>
+            <isTenPercentOwner>false</isTenPercentOwner>
+            <isOther>false</isOther>
+        </reportingOwnerRelationship>
+    </reportingOwner>
+
+    <aff10b5One>false</aff10b5One>
+
+    <nonDerivativeTable>
+        <nonDerivativeTransaction>
+            <securityTitle>
+                <value>Common Stock</value>
+            </securityTitle>
+            <transactionDate>
+                <value>2026-12-01</value>
+            </transactionDate>
+            <transactionCoding>
+                <transactionFormType>4</transactionFormType>
+                <transactionCode>D</transactionCode>
+                <equitySwapInvolved>false</equitySwapInvolved>
+                <footnoteId id="F1"/>
+                <footnoteId id="F2"/>
+            </transactionCoding>
+            <transactionAmounts>
+                <transactionShares>
+                    <value>6562</value>
+                </transactionShares>
+                <transactionPricePerShare>
+                    <footnoteId id="F2"/>
+                </transactionPricePerShare>
+                <transactionAcquiredDisposedCode>
+                    <value>D</value>
+                </transactionAcquiredDisposedCode>
+            </transactionAmounts>
+            <postTransactionAmounts>
+                <sharesOwnedFollowingTransaction>
+                    <value>0</value>
+                </sharesOwnedFollowingTransaction>
+            </postTransactionAmounts>
+            <ownershipNature>
+                <directOrIndirectOwnership>
+                    <value>D</value>
+                </directOrIndirectOwnership>
+            </ownershipNature>
+        </nonDerivativeTransaction>
+    </nonDerivativeTable>
+
+    <derivativeTable>
+        <derivativeTransaction>
+            <securityTitle>
+                <value>Restricted Stock Units</value>
+            </securityTitle>
+            <conversionOrExercisePrice>
+                <footnoteId id="F3"/>
+            </conversionOrExercisePrice>
+            <transactionDate>
+                <value>2026-12-01</value>
+            </transactionDate>
+            <transactionCoding>
+                <transactionFormType>4</transactionFormType>
+                <transactionCode>D</transactionCode>
+                <equitySwapInvolved>false</equitySwapInvolved>
+                <footnoteId id="F1"/>
+                <footnoteId id="F4"/>
+            </transactionCoding>
+            <transactionAmounts>
+                <transactionShares>
+                    <value>2651</value>
+                </transactionShares>
+                <transactionPricePerShare>
+                    <footnoteId id="F4"/>
+                </transactionPricePerShare>
+                <transactionAcquiredDisposedCode>
+                    <value>D</value>
+                </transactionAcquiredDisposedCode>
+            </transactionAmounts>
+            <exerciseDate>
+                <footnoteId id="F5"/>
+            </exerciseDate>
+            <expirationDate>
+                <footnoteId id="F5"/>
+            </expirationDate>
+            <underlyingSecurity>
+                <underlyingSecurityTitle>
+                    <value>Common Stock</value>
+                </underlyingSecurityTitle>
+                <underlyingSecurityShares>
+                    <value>2651</value>
+                </underlyingSecurityShares>
+            </underlyingSecurity>
+            <postTransactionAmounts>
+                <sharesOwnedFollowingTransaction>
+                    <value>0</value>
+                </sharesOwnedFollowingTransaction>
+            </postTransactionAmounts>
+            <ownershipNature>
+                <directOrIndirectOwnership>
+                    <value>D</value>
+                </directOrIndirectOwnership>
+            </ownershipNature>
+        </derivativeTransaction>
+        <derivativeTransaction>
+            <securityTitle>
+                <value>Options (right to buy)</value>
+            </securityTitle>
+            <conversionOrExercisePrice>
+                <value>25.33</value>
+            </conversionOrExercisePrice>
+            <transactionDate>
+                <value>2026-12-01</value>
+            </transactionDate>
+            <transactionCoding>
+                <transactionFormType>4</transactionFormType>
+                <transactionCode>D</transactionCode>
+                <equitySwapInvolved>false</equitySwapInvolved>
+                <footnoteId id="F1"/>
+                <footnoteId id="F6"/>
+            </transactionCoding>
+            <transactionAmounts>
+                <transactionShares>
+                    <value>5000</value>
+                </transactionShares>
+                <transactionPricePerShare>
+                    <footnoteId id="F6"/>
+                </transactionPricePerShare>
+                <transactionAcquiredDisposedCode>
+                    <value>D</value>
+                </transactionAcquiredDisposedCode>
+            </transactionAmounts>
+            <exerciseDate>
+                <footnoteId id="F7"/>
+            </exerciseDate>
+            <expirationDate>
+                <value>2035-09-30</value>
+            </expirationDate>
+            <underlyingSecurity>
+                <underlyingSecurityTitle>
+                    <value>Common Stock</value>
+                </underlyingSecurityTitle>
+                <underlyingSecurityShares>
+                    <value>5000</value>
+                </underlyingSecurityShares>
+            </underlyingSecurity>
+            <postTransactionAmounts>
+                <sharesOwnedFollowingTransaction>
+                    <value>0</value>
+                </sharesOwnedFollowingTransaction>
+            </postTransactionAmounts>
+            <ownershipNature>
+                <directOrIndirectOwnership>
+                    <value>D</value>
+                </directOrIndirectOwnership>
+            </ownershipNature>
+        </derivativeTransaction>
+    </derivativeTable>
+
+    <footnotes>
+        <footnote id="F1">Pursuant to that certain Agreement and Plan of Merger, dated as of August 9, 2026, by and among SHM Holdco, LLC (&quot;Parent&quot;), and Intrepid Holdco, Inc., an indirect wholly-owned subsidiary of Parent (&quot;Merger Sub&quot;), and the Issuer (as amended, supplemented or otherwise modified from time to time, the &quot;Merger Agreement&quot;), Merger Sub merged with and into the Issuer (the &quot;Merger&quot; and together with the other transactions contemplated by the Merger Agreement, the &quot;Transactions&quot;), with the Issuer surviving the Merger as a wholly-owned subsidiary of Parent.</footnote>
+        <footnote id="F2">Pursuant to the terms of the Merger Agreement, at the effective time of the Merger (the &quot;Effective Time&quot;), each share of common stock, par value $0.001 per share, of the Issuer (the &quot;MarineMax Common Stock&quot;) issued and outstanding immediately prior to the Effective Time (other than shares of MarineMax Common Stock held by the Issuer or owned, directly or indirectly, by Parent or Merger Sub) was automatically converted into the right to receive an amount in cash equal to $53.00 per share, without interest (the &quot;Merger Consideration&quot;).</footnote>
+        <footnote id="F3">Each restricted stock unit represented a contingent right to receive one share of MarineMax Common Stock.</footnote>
+        <footnote id="F4">Pursuant to the terms of the Merger Agreement, at the Effective Time, each award of restricted stock units of the Issuer that was not granted subject to performance-based vesting conditions (a &quot;MarineMax RSU Award&quot;), whether vested but unpaid or unvested, that was outstanding as of immediately prior to the Effective Time was canceled and converted into the right to receive a lump sum cash payment, without interest, equal to the product of (x) the aggregate number of shares of MarineMax Common Stock subject to such MarineMax RSU Award and (y) the Merger Consideration.</footnote>
+        <footnote id="F5">These restricted stock units were granted on November 16, 2026, and were originally scheduled to vest on November 16, 2027.</footnote>
+        <footnote id="F6">Pursuant to the terms of the Merger Agreement, at the Effective Time, each option to purchase shares of MarineMax Common Stock (a &quot;MarineMax Option&quot;), whether vested or unvested, that was outstanding as of immediately prior to the Effective Time was canceled and converted into the right to receive a lump sum cash payment, without interest, equal to the product of (x) the aggregate number of shares of MarineMax Common Stock subject to such MarineMax Option and (y) the excess, if any, of the Merger Consideration over the per share exercise price of such MarineMax Option; provided, however, that if a MarineMax Option has a per share exercise price equal to or greater than the Merger Consideration, then the MarineMax Option would be canceled without consideration and will be of no further force and effect.</footnote>
+        <footnote id="F7">These options were originally scheduled to vest as follows: 1/3 on September 30, 2025, 1/3 on September 30, 2026 and 1/3 on September 30, 2027.</footnote>
+    </footnotes>
+
+    <ownerSignature>
+        <signatureName>/s/ Anthony E. Cassella, Jr., Attorney-in-Fact for Daniel Schiappa</signatureName>
+        <signatureDate>2026-12-01</signatureDate>
+    </ownerSignature>
+</ownershipDocument>

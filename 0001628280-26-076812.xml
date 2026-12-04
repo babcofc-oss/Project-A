@@ -1,0 +1,151 @@
+<?xml version="1.0"?>
+<ownershipDocument>
+
+    <schemaVersion>X0609</schemaVersion>
+
+    <documentType>4</documentType>
+
+    <periodOfReport>2026-11-30</periodOfReport>
+
+    <notSubjectToSection16>0</notSubjectToSection16>
+
+    <issuer>
+        <issuerCik>0000807863</issuerCik>
+        <issuerName>MITEK SYSTEMS INC</issuerName>
+        <issuerTradingSymbol>MITK</issuerTradingSymbol>
+        <issuerForeignTradingSymbol></issuerForeignTradingSymbol>
+    </issuer>
+
+    <reportingOwner>
+        <reportingOwnerId>
+            <rptOwnerCik>0001577363</rptOwnerCik>
+            <rptOwnerName>Gray Jason</rptOwnerName>
+        </reportingOwnerId>
+        <reportingOwnerAddress>
+            <rptOwnerNonUSAddressFlag>false</rptOwnerNonUSAddressFlag>
+            <rptOwnerStreet1>770 FIRST AVENUE, SUITE 425</rptOwnerStreet1>
+            <rptOwnerStreet2></rptOwnerStreet2>
+            <rptOwnerCity>SAN DIEGO</rptOwnerCity>
+            <rptOwnerState>CA</rptOwnerState>
+            <rptOwnerZipCode>92101</rptOwnerZipCode>
+            <rptOwnerStateDescription></rptOwnerStateDescription>
+        </reportingOwnerAddress>
+        <reportingOwnerRelationship>
+            <isDirector>0</isDirector>
+            <isOfficer>1</isOfficer>
+            <isTenPercentOwner>0</isTenPercentOwner>
+            <isOther>0</isOther>
+            <officerTitle>GC, Secretary &amp; Admin Officer</officerTitle>
+        </reportingOwnerRelationship>
+    </reportingOwner>
+
+    <aff10b5One>0</aff10b5One>
+
+    <nonDerivativeTable>
+        <nonDerivativeTransaction>
+            <securityTitle>
+                <value>Common Stock</value>
+            </securityTitle>
+            <transactionDate>
+                <value>2026-11-30</value>
+            </transactionDate>
+            <transactionCoding>
+                <transactionFormType>4</transactionFormType>
+                <transactionCode>A</transactionCode>
+                <equitySwapInvolved>0</equitySwapInvolved>
+            </transactionCoding>
+            <transactionAmounts>
+                <transactionShares>
+                    <value>26581</value>
+                    <footnoteId id="F1"/>
+                </transactionShares>
+                <transactionPricePerShare>
+                    <value>0</value>
+                </transactionPricePerShare>
+                <transactionAcquiredDisposedCode>
+                    <value>A</value>
+                </transactionAcquiredDisposedCode>
+            </transactionAmounts>
+            <postTransactionAmounts>
+                <sharesOwnedFollowingTransaction>
+                    <value>231183</value>
+                    <footnoteId id="F2"/>
+                </sharesOwnedFollowingTransaction>
+            </postTransactionAmounts>
+            <ownershipNature>
+                <directOrIndirectOwnership>
+                    <value>D</value>
+                </directOrIndirectOwnership>
+            </ownershipNature>
+        </nonDerivativeTransaction>
+    </nonDerivativeTable>
+
+    <derivativeTable>
+        <derivativeTransaction>
+            <securityTitle>
+                <value>Performance Restricted Stock Units</value>
+            </securityTitle>
+            <conversionOrExercisePrice>
+                <footnoteId id="F3"/>
+                <footnoteId id="F4"/>
+            </conversionOrExercisePrice>
+            <transactionDate>
+                <value>2026-11-30</value>
+            </transactionDate>
+            <transactionCoding>
+                <transactionFormType>4</transactionFormType>
+                <transactionCode>A</transactionCode>
+                <equitySwapInvolved>0</equitySwapInvolved>
+            </transactionCoding>
+            <transactionAmounts>
+                <transactionShares>
+                    <value>26581</value>
+                </transactionShares>
+                <transactionPricePerShare>
+                    <value>0</value>
+                </transactionPricePerShare>
+                <transactionAcquiredDisposedCode>
+                    <value>A</value>
+                </transactionAcquiredDisposedCode>
+            </transactionAmounts>
+            <exerciseDate>
+                <footnoteId id="F3"/>
+            </exerciseDate>
+            <expirationDate>
+                <footnoteId id="F3"/>
+            </expirationDate>
+            <underlyingSecurity>
+                <underlyingSecurityTitle>
+                    <value>Common Stock</value>
+                </underlyingSecurityTitle>
+                <underlyingSecurityShares>
+                    <value>26581</value>
+                </underlyingSecurityShares>
+            </underlyingSecurity>
+            <postTransactionAmounts>
+                <sharesOwnedFollowingTransaction>
+                    <value>178513</value>
+                </sharesOwnedFollowingTransaction>
+            </postTransactionAmounts>
+            <ownershipNature>
+                <directOrIndirectOwnership>
+                    <value>D</value>
+                </directOrIndirectOwnership>
+            </ownershipNature>
+        </derivativeTransaction>
+    </derivativeTable>
+
+    <footnotes>
+        <footnote id="F1">Represents restricted stock units granted on November 30, 2026 under the Issuer's Second Amended and Restated 2020 Incentive Plan (the ''2020 Plan''). Shares subject to the award vest over four years from the date of grant, with 25% of the shares subject to the award vesting on the first anniversary of the date of grant and an additional 25% of the shares vesting on each subsequent anniversary of the date of grant thereafter.</footnote>
+        <footnote id="F2">Includes 106,300 previously granted time-based RSUs which have not yet vested.</footnote>
+        <footnote id="F3">Represents target performance restricted stock units (''Performance RSUs'') granted on November 30, 2026 (the &quot;Grant Date&quot;) under the 2020 Plan, which vest on the third anniversary of the Grant Date based upon the achievement of certain performance criteria from October 1, 2026 through September 30, 2029 (the ''Performance Period''). The performance criterion is the percentile ranking of the Issuer's total shareholder return (the ''TSR'') relative to the TSR of the companies comprising the Russell 2000 Index as of the Grant Date (the ''Comparator Group'') over the Performance Period. The final potential payout will range from 50% to 200% of the number of awarded target Performance RSUs, based on a percentile ranking between the 25th and 75th percentile of the Comparator Group. A ranking below the 25th percentile will result in a 0% payout and any ranking above the 75th percentile will in all cases result in a 200% payout.</footnote>
+        <footnote id="F4">For the purposes of determining the TSR of the Issuer and each member of the Comparator Group, a hypothetical investment of $100 will be made in the common stock of the Issuer and of each member of the Comparator Group with a purchase price equal to the average closing price of each for the 40-trading days immediately preceding the start of the Performance Period. At the end of the Performance Period, the value of the hypothetical investments shall be determined by assuming the sale of each based on the average closing price of each for the 40-trading days ending on the last day of the Performance Period. The percentage change shall be determined by comparing the increase in value to the starting investment of $100, and such percentage change shall constitute TSR. The Issuer's percentile ranking shall be determined by comparing its TSR to the TSR of each member of the Comparator Group.</footnote>
+    </footnotes>
+
+    <remarks></remarks>
+
+    <ownerSignature>
+        <signatureName>/s/ Jason Gray</signatureName>
+        <signatureDate>2026-12-02</signatureDate>
+    </ownerSignature>
+</ownershipDocument>

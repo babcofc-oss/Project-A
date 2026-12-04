@@ -1,0 +1,123 @@
+<?xml version="1.0"?>
+<ownershipDocument>
+
+    <schemaVersion>X0609</schemaVersion>
+
+    <documentType>4</documentType>
+
+    <periodOfReport>2026-12-01</periodOfReport>
+
+    <notSubjectToSection16>0</notSubjectToSection16>
+
+    <issuer>
+        <issuerCik>0001650164</issuerCik>
+        <issuerName>Toast, Inc.</issuerName>
+        <issuerTradingSymbol>TOST</issuerTradingSymbol>
+        <issuerForeignTradingSymbol></issuerForeignTradingSymbol>
+    </issuer>
+
+    <reportingOwner>
+        <reportingOwnerId>
+            <rptOwnerCik>0001869139</rptOwnerCik>
+            <rptOwnerName>Narang Aman</rptOwnerName>
+        </reportingOwnerId>
+        <reportingOwnerAddress>
+            <rptOwnerNonUSAddressFlag>false</rptOwnerNonUSAddressFlag>
+            <rptOwnerStreet1>TOAST, INC.</rptOwnerStreet1>
+            <rptOwnerStreet2>333 SUMMER STREET</rptOwnerStreet2>
+            <rptOwnerCity>BOSTON</rptOwnerCity>
+            <rptOwnerState>MA</rptOwnerState>
+            <rptOwnerZipCode>02210</rptOwnerZipCode>
+            <rptOwnerStateDescription></rptOwnerStateDescription>
+        </reportingOwnerAddress>
+        <reportingOwnerRelationship>
+            <isDirector>1</isDirector>
+            <isOfficer>1</isOfficer>
+            <isTenPercentOwner>0</isTenPercentOwner>
+            <isOther>0</isOther>
+            <officerTitle>CEO</officerTitle>
+        </reportingOwnerRelationship>
+    </reportingOwner>
+
+    <aff10b5One>0</aff10b5One>
+
+    <nonDerivativeTable></nonDerivativeTable>
+
+    <derivativeTable>
+        <derivativeTransaction>
+            <securityTitle>
+                <value>Variable Prepaid Forward (obligation to sell)</value>
+            </securityTitle>
+            <conversionOrExercisePrice>
+                <footnoteId id="F1"/>
+                <footnoteId id="F2"/>
+            </conversionOrExercisePrice>
+            <transactionDate>
+                <value>2026-12-01</value>
+            </transactionDate>
+            <transactionCoding>
+                <transactionFormType>4</transactionFormType>
+                <transactionCode>J</transactionCode>
+                <equitySwapInvolved>1</equitySwapInvolved>
+                <footnoteId id="F1"/>
+                <footnoteId id="F2"/>
+                <footnoteId id="F3"/>
+            </transactionCoding>
+            <transactionAmounts>
+                <transactionShares>
+                    <value>500000</value>
+                </transactionShares>
+                <transactionPricePerShare>
+                    <footnoteId id="F1"/>
+                    <footnoteId id="F2"/>
+                    <footnoteId id="F3"/>
+                </transactionPricePerShare>
+                <transactionAcquiredDisposedCode>
+                    <value>A</value>
+                </transactionAcquiredDisposedCode>
+            </transactionAmounts>
+            <exerciseDate>
+                <footnoteId id="F1"/>
+                <footnoteId id="F2"/>
+            </exerciseDate>
+            <expirationDate>
+                <footnoteId id="F1"/>
+                <footnoteId id="F2"/>
+            </expirationDate>
+            <underlyingSecurity>
+                <underlyingSecurityTitle>
+                    <value>Class A Common Stock</value>
+                </underlyingSecurityTitle>
+                <underlyingSecurityShares>
+                    <value>500000</value>
+                    <footnoteId id="F1"/>
+                    <footnoteId id="F2"/>
+                    <footnoteId id="F3"/>
+                </underlyingSecurityShares>
+            </underlyingSecurity>
+            <postTransactionAmounts>
+                <sharesOwnedFollowingTransaction>
+                    <value>500000</value>
+                </sharesOwnedFollowingTransaction>
+            </postTransactionAmounts>
+            <ownershipNature>
+                <directOrIndirectOwnership>
+                    <value>D</value>
+                </directOrIndirectOwnership>
+            </ownershipNature>
+        </derivativeTransaction>
+    </derivativeTable>
+
+    <footnotes>
+        <footnote id="F1">On December 1, 2026, the Reporting Person executed a prepaid variable share forward contract (the &quot;Contract&quot;) under Rule 144 with an unaffiliated dealer on the Class A Common Stock (the &quot;Subject Shares&quot;) of Toast, Inc. (the &quot;Issuer&quot;). Pursuant to the Contract, the Reporting Person received an upfront cash payment of approximately $14.1 million in exchange for agreeing to deliver to the dealer up to 500,000 of the Subject Shares (the &quot;Maximum Number of Shares&quot;) or an equivalent amount of cash if the Reporting Person elects cash settlement of the Contract. The number of shares to be delivered (or amount of cash to be paid), will be determined based on the closing price per share of the Subject Shares on the valuation date (the &quot;Settlement Price&quot;), but will not exceed the Maximum Number of Shares.</footnote>
+        <footnote id="F2">The number of Subject Shares to be delivered (or amount of cash to be paid) to the dealer at settlement will be determined as follows: (A) if the Settlement Price is less than or equal to $31.54 (the &quot;Floor Price&quot;), the Reporting Person will deliver the Maximum Number of Shares; (B) if the Settlement Price is less than or equal to $47.88 (the &quot;Cap Price&quot;), but greater than the Floor Price, the Reporting Person will deliver a variable number of Subject Shares; and (C) if the Settlement Price is greater than the Cap Price, the Reporting Person will deliver a minimum number of 329,365 shares of Subject Shares, but will not exceed the Maximum Number of Shares. The Contract is expected to be settled in December 2028.</footnote>
+        <footnote id="F3">Under the Contract, the Reporting Person pledged a number of shares of the Issuer's Class B common stock (the &quot;Pledged Shares&quot;) to the dealer. The Reporting Person retains beneficial ownership and voting rights of the Pledged Shares unless and until the Reporting Person elects to physically settle the Contract.</footnote>
+    </footnotes>
+
+    <remarks>As of the date of this Form 4, the Reporting Person continues to own 18,612,840   shares of the Issuer's Class B common stock. Each share of Class B common stock is convertible at any time into one share of the Issuer's Class A common stock.</remarks>
+
+    <ownerSignature>
+        <signatureName>/s/ Xing Yan as Attorney-in-Fact for Aman Narang</signatureName>
+        <signatureDate>2026-12-03</signatureDate>
+    </ownerSignature>
+</ownershipDocument>
