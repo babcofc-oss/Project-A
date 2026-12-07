@@ -26,6 +26,20 @@ def validate_archives(catalog):
             if not path.is_relative_to(ROOT) or hashlib.sha256(path.read_bytes()).hexdigest()!=source['sha256']:
                 raise ValueError('Retained evidence fingerprint mismatch')
 
+US_RESEARCH_JURISDICTIONS = frozenset(
+    'AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN '
+    'MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VA WA WV '
+    'WI WY AS GU MP PR VI'.split()
+)
+
+def validate_us_geography(catalog):
+    outside = sum(
+        1 for person in catalog['records']
+        if (person.get('location') or {}).get('state') not in US_RESEARCH_JURISDICTIONS
+    )
+    if outside:
+        raise ValueError(f'U.S. geography release gate withheld candidate snapshot: {outside} out-of-scope or unknown records')
+
 def run():
     old=json.loads((ROOT/'catalog.json').read_text())
     attempted=datetime.now(timezone.utc).isoformat()
@@ -59,6 +73,7 @@ def run():
             'held_form144':len(current.get('form144',{}).get('errors',[])),
             'amendments_pending':len(current.get('amendment_review',[])),
             'leadership_pending':len(queue)}
+        validate_us_geography(current)
         publish(current)
         print('REFRESH SUCCESS', current['validated_at'])
         return True
