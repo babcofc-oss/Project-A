@@ -1,0 +1,11 @@
+'use strict';
+const assert=require('node:assert/strict');
+const c=require('./contacts');
+const now=new Date('2026-12-07T12:00:00Z');
+const route={reviewed_at:'2026-12-01',classification:'VERIFIED PUBLIC FACT',scope:'NAMED_PROFESSIONAL',source_url:'https://example.com/contact',raw_path:'contact-source-example.txt',kind:'EMAIL',target:'work@example.com',person_id:'p1'};
+const person={id:'p1',contacts:{routes:[route,{...route,reviewed_at:'2026-09-07'},{...route,reviewed_at:'2026-09-06'},{...route,reviewed_at:'2026-11-31'},{...route,person_id:'p2'},{...route,reviewed_at:'2026-12-08'},null]}};
+assert.deepEqual(c.freshness(person,now),{current:1,expired:2,withheld:4});
+assert.equal(c.routes(person,now).length,1);
+assert.equal(c.current({...route,reviewed_at:'2026-09-08'},now),true);
+assert.deepEqual(c.freshness({id:'p1',contacts:{routes:{}}},now),{current:0,expired:0,withheld:0});
+console.log('Contact freshness regression checks passed');
