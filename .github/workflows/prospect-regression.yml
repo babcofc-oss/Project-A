@@ -17,3 +17,5 @@ jobs:
       - run: node --check app.js
       - run: node test_prospect_pagination.js
       - run: node test_contact_freshness.js
+
+      - run: node test_integrations.js
