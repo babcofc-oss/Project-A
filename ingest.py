@@ -243,13 +243,16 @@ def run():
     from national import merge as merge_national
     national=merge_national(records)
     amendments=list({(str(int(e['issuer_cik'])),e['accession']):e for e in amendments+national['amendments'] if e.get('issuer_cik')}.values())
+    from geography_scope import partition_us_records
+    records, geography_withheld = partition_us_records(records)
+    print('U.S. geography: withheld', geography_withheld, 'out-of-scope or unknown records', flush=True)
     from contacts import merge as merge_contacts
     contact_enrichment=merge_contacts(records)
     records.sort(key=lambda r:r['liquidity_total'], reverse=True)
     result = {'version':'project-a-feed-priority-1', 'validated_at':datetime.now(timezone.utc).isoformat(), 'coverage_start':'2026-06-01',
               'source':'SEC EDGAR', 'issuer_count':len({int(p['issuer_cik']) for p in records if p.get('issuer_cik') and any(e.get('source_class','FORM4')=='FORM4' for e in p['events'])}), 'configured_issuer_count':len(ISSUERS), 'refresh':'Primary-source validated snapshot; not a live stream', 'scoring_version':'money-in-motion-v6', 'amendment_review':amendments,
               'discovered_filings':len(set(r[1] for r in rows)|{r['accession'] for r in json.loads((ROOT/'national-discovery.json').read_text())['entries'] if r['form']=='4'}), 'validated_filings':len({e['accession'] for p in records for e in p['events'] if e.get('source_class','FORM4')=='FORM4'}), 'errors':errors, 'configured_held_filings':held, 'national_discovery':national,
-              'leadership':leadership, 'contact_enrichment':contact_enrichment, 'business_exits':business, 'form144':proposed, 'reviewed_triggers':other, 'transition_filings':len(reviewed), 'transition_errors':transition_errors, 'records':records}
+              'leadership':leadership, 'geography_withheld':geography_withheld, 'contact_enrichment':contact_enrichment, 'business_exits':business, 'form144':proposed, 'reviewed_triggers':other, 'transition_filings':len(reviewed), 'transition_errors':transition_errors, 'records':records}
     if not records: raise RuntimeError('No validated records; retaining previous catalog')
     temporary=ROOT/'catalog.json.tmp'
     temporary.write_text(json.dumps(result, indent=2)); temporary.replace(ROOT/'catalog.json')
