@@ -168,12 +168,14 @@ function renderDetail(){
 }
 function renderContacts(p){
   const routes=ProjectContacts.routes(p),state=ProjectContacts.status(p);
+  const freshness=ProjectContacts.freshness(p);
   $('contactSummary').textContent={named:'PUBLISHED NAMED BUSINESS CONTACT',profile:'PROFILE + COMPANY CHANNELS',company:'COMPANY CHANNELS ONLY',unknown:'NO CURRENT VERIFIED ROUTES'}[state];
   const groups=[...new Map(routes.map(r=>[r.source_url+'|'+r.scope,r])).values()];
   $('contactRoutes').innerHTML=routes.length?groups.map(g=>{
     const rs=routes.filter(r=>r.source_url===g.source_url&&r.scope===g.scope);
     return `<article class="evidence contact-route"><span class="tag">${esc(g.scope.replaceAll('_',' '))} · VERIFIED PUBLIC FACT</span><h3>${esc(g.organization)}</h3>${rs.map(r=>{const href=r.kind==='PHONE'?'tel:'+r.target:r.kind==='EMAIL'?'mailto:'+r.target:r.target;return `<div class="contact-item"><span class="note">${esc(r.label)}</span><a class="source contact-value" href="${esc(href)}" ${r.kind==='WEBSITE'?'target="_blank" rel="noopener noreferrer"':''}>${r.kind==='WEBSITE'?(r.scope==='PROFESSIONAL_PROFILE'||r.scope==='NAMED_PROFESSIONAL'?'Open named professional profile ↗':'Open official company page ↗'):esc(r.value)}</a></div>`;}).join('')}${[...new Set(rs.map(r=>r.purpose))].map(purpose=>`<p>${esc(purpose)}</p>`).join('')}<p class="note">Reviewed ${esc(g.reviewed_at)} · Publication verified; reachability and consent UNKNOWN. Re-review within 90 days.</p><div class="actions"><a class="source" href="${esc(g.source_url)}" target="_blank" rel="noopener noreferrer">Verify contact source ↗</a><button class="source retained-button" data-retained="${esc(g.raw_path)}" data-fingerprint="${esc(g.sha256)}">Inspect retained source</button></div></article>`;
   }).join(''):'<p class="empty">No current verified professional route. Contact evidence is missing or due for re-review; email and phone UNKNOWN.</p>';
+  $('contactRoutes').insertAdjacentHTML('afterbegin',`<p class="note" role="status">Contact evidence: ${freshness.current} current · ${freshness.expired} expired · ${freshness.withheld} withheld. Expired and withheld contact details are not displayed.</p>`);
 }
 let researchTask='brief',researchReport=null;
 function renderResearch(){
