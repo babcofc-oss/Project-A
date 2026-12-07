@@ -1033238,9 +1033238,9 @@
     }
   ],
   "feed_health": {
-    "last_attempt_at": "2026-12-07T16:32:45.817388+00:00",
+    "last_attempt_at": "2026-12-07T16:38:19.866339+00:00",
     "last_success_at": "2026-12-07T16:33:01.883941+00:00",
-    "status": "OK",
+    "status": "FAILED",
     "freshness_target_hours": 48,
     "pipeline_version": "release-gates-v2",
     "workflow_run_url": "https://github.com/babcofc-oss/Project-A/actions/runs/47867705527",
@@ -1033268,7 +1033268,9 @@
       "Lottery awards",
       "Ownership changes"
     ],
-    "errors": [],
+    "errors": [
+      "U.S. geography release gate withheld candidate snapshot: 11 out-of-scope or unknown records"
+    ],
     "configured_form4_held": 2,
     "held_form144": 23,
     "amendments_pending": 189,
