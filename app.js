@@ -393,7 +393,14 @@ async function searchZip(){
   finally{clearTimeout(timeout);if(request===zipRequest){$('zipSearch').disabled=false;zipController=null;}}
 }
 $('zipSearch').onclick=searchZip;
-for(const id of ['zipCode','zipRadius'])$(id).addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();searchZip();}});
+for(const id of ['zipCode','zipRadius']){
+  $(id).addEventListener('input',()=>{
+    if(!zipController)return;
+    cancelZipSearch();
+    $('zipStatus').textContent='Search inputs changed. Search again to apply them. Previous results are unchanged.';
+  });
+  $(id).addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();searchZip();}});
+}
 load();
 
 let evidenceRequest=0,evidenceReturnFocus=null,evidenceOriginal="",evidenceReading="";
