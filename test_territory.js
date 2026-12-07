@@ -42,3 +42,10 @@ if(c.national_discovery){
   console.log(`National market ${zip}: ${local.length} sourced planning-trigger records within 50 reference miles.`);
  }
 }
+
+// Every bundled ZIP must either resolve or be explicitly mail-only.
+for(const [zip,entry] of Object.entries(postalRef.places)){
+  if(entry[1]===''&&entry[4]==='US'&&/^(?:APO|FPO) (?:AA|AE|AP|STA)$/.test(entry[0])){
+    assert.throws(()=>T.postalOrigin(zip,postalRef),/Military mail ZIP codes/);
+  } else assert.equal(T.postalOrigin(zip,postalRef)?.zip,zip);
+}
