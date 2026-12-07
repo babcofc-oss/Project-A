@@ -47,5 +47,10 @@ if(c.national_discovery){
 for(const [zip,entry] of Object.entries(postalRef.places)){
   if(entry[1]===''&&entry[4]==='US'&&/^(?:APO|FPO) (?:AA|AE|AP|STA)$/.test(entry[0])){
     assert.throws(()=>T.postalOrigin(zip,postalRef),/Military mail ZIP codes/);
-  } else assert.equal(T.postalOrigin(zip,postalRef)?.zip,zip);
+  } else if(entry[1]==='MH')assert.throws(()=>T.postalOrigin(zip,postalRef),/outside MOCEAN/);
+  else assert.equal(T.postalOrigin(zip,postalRef)?.zip,zip);
 }
+
+for(const state of ['AS','GU','MP','PR','VI','DC','PA'])assert.equal(T.supportedState(state),true);
+for(const state of ['MH','FM','PW','ON','AE','UNKNOWN'])assert.equal(T.supportedState(state),false);
+assert.throws(()=>T.zipOrigin('02108',{...postal,places:[{...postal.places[0],'state abbreviation':'ON'}]}),/invalid coordinates or state/);
