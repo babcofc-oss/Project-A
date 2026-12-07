@@ -34,6 +34,8 @@ function rows(){
   }).sort((a,b)=>b.computed.value-a.computed.value||b.computed.total-a.computed.total);
 }
 let returnToProspect=null;
+let prospectPage=0, prospectFilterKey='';
+const PROSPECT_PAGE_SIZE=50;
 function choose(id,scroll=false,fromList=false){
   selected=people.find(p=>p.id===id)||null;
   returnToProspect=fromList?id:null;
@@ -69,17 +71,36 @@ function render(){
   $('visibleSummary').textContent=`${visible.length} PEOPLE · ${watchOnly?'WATCHLIST':'PUBLIC EVIDENCE'}`;
   $('allView').classList.toggle('on',!watchOnly);$('watchView').classList.toggle('on',watchOnly);
   const wasOpen=$('leads').querySelector('details')?.open;
-  const cards=visible.slice(0,100).map(p=>{
+  const filterKey=JSON.stringify(['search','territory','eventType','minimumScore','contactAvailability'].map(id=>$(id).value).concat(watchOnly,territoryOrigin.zip||territoryOrigin.name,territoryOrigin.state));
+  if(filterKey!==prospectFilterKey){prospectPage=0;prospectFilterKey=filterKey;}
+  const pageCount=Math.max(1,Math.ceil(visible.length/PROSPECT_PAGE_SIZE));
+  prospectPage=Math.max(0,Math.min(prospectPage,pageCount-1));
+  const offset=prospectPage*PROSPECT_PAGE_SIZE;
+  const pagePeople=visible.slice(offset,offset+PROSPECT_PAGE_SIZE);
+  const cards=pagePeople.map(p=>{
     const {date,labels}=prospectListFacts(p,$('eventType').value);
     return `<button type="button" class="lead prospect-row ${selected?.id===p.id?'active':''}" data-person="${esc(p.id)}" aria-controls="detail" aria-pressed="${selected?.id===p.id}"><span class="prospect-ref"><span>Ref#</span> ${esc(p.id)}</span><span class="prospect-name">${esc(displayName(p))}${saved.has(p.id)?' <span aria-label="Saved">★</span>':''}</span><span class="prospect-date">${date?'<time datetime="'+esc(date)+'">'+esc(date)+'</time>':'Date unknown'}</span><span class="prospect-triggers">${esc(labels.join(' · ')||'Monitoring / audit only')}</span></button>`;
   });
-  $('leads').innerHTML=cards.slice(0,5).join('')+(cards.length>5?`<details ${wasOpen?'open':''}><summary>Show ${cards.length-5} more prospects</summary>${cards.slice(5).join('')}</details>`:'')+(visible.length>100?'<p class="note">Showing the first 100 matching records. Narrow the market, name or trigger to inspect more specific results.</p>':'')||'<p class="empty">No sourced records match these controls. This market may not have ingested evidence yet. Try all territories or reset controls; no prospects are invented.</p>';
+  $('leads').innerHTML=cards.length?cards.slice(0,5).join('')+(cards.length>5?`<details ${wasOpen?'open':''}><summary>Show ${cards.length-5} more prospects</summary>${cards.slice(5).join('')}</details>`:'')+`<nav aria-label="Prospect pages"><p class="note" role="status">Showing ${offset+1}–${offset+cards.length} of ${visible.length} matching prospects · Page ${prospectPage+1} of ${pageCount}</p><div class="actions"><button type="button" class="cta secondary" data-prospect-page="-1" ${prospectPage===0?'disabled':''}>Previous</button><button type="button" class="cta secondary" data-prospect-page="1" ${prospectPage+1===pageCount?'disabled':''}>Next</button></div></nav>`:'<p class="empty" role="status">No sourced records match these controls. This market may not have ingested evidence yet. Try all territories or reset controls; no prospects are invented.</p>';
   const selectedType=$('eventType').value;
   const feed=visible.flatMap(p=>p.events.filter(e=>['Converged','Hot'].includes(selectedType)?eventMatches(e,'Planning'):eventMatches(e,selectedType)).map(e=>({p,e}))).sort((a,b)=>b.e.date.localeCompare(a.e.date)).slice(0,8);
   $('signalFeed').innerHTML=feed.map(({p,e})=>`<button class="signal" data-person="${esc(p.id)}"><i class="dot"></i><div><b>${esc(displayName(p))} · ${esc(e.classification.replaceAll('_',' '))}</b><p>${esc(e.date)} · ${esc(p.company)}<br>${e.code==='S'?money(e.value)+' gross calculated':e.status?esc(e.source_class)+' · '+esc(e.status):'Code '+esc(e.code)+' · no ordinary sale value'}${e.planned?' · 10b5-1':''}</p></div></button>`).join('')||'<p class="empty">No signals in this view.</p>';
   $('detail').hidden=!selected;
   if(selected)renderDetail();
 }
+document.addEventListener('click',event=>{
+  const button=event.target.closest('[data-prospect-page]');
+  if(!button||button.disabled)return;
+  const delta=Number(button.dataset.prospectPage);
+  if(delta!==1&&delta!==-1)return;
+  prospectPage+=delta;
+  const matching=rows();
+  const next=matching[prospectPage*PROSPECT_PAGE_SIZE];
+  if(next){selected=next;returnToProspect=null;}
+  render();
+  const first=$('leads').querySelector('[data-person]');
+  if(first)first.focus();
+});
 function renderMarketCoverage(){
   const mode=$('territory').value,c=ProjectTerritory.coverage(people,territoryOrigin,mode,territoryIndex,ProjectTriggers.actionable);
   const area=mode==='all'?'All sourced markets':mode==='SC'?territoryOrigin.state:`${mode} miles from ${territoryOrigin.name}, ${territoryOrigin.state}`;
@@ -93,7 +114,7 @@ function renderNearby(coverage){
   if(!territoryOrigin||$('territory').value==='all'||coverage.planning)return;
   const nearby=ProjectTerritory.nearest(people,territoryOrigin,territoryIndex,ProjectTriggers.actionable,5);
   if(!nearby.length)return;
-  host.innerHTML='<h3>Nearest sourced alternatives</h3><p class="note">Outside this search radius. Distances are approximate and do not indicate where someone lives.</p>'+nearby.map(n=>{
+  host.innerHTML='<h3>Nearest sourced alternatives</h3><p class="note">Outside the selected market coverage. Distances are approximate reference distances and do not indicate where someone lives.</p>'+nearby.map(n=>{
     const p=people.find(p=>p.id===n.person_id),{date,labels}=prospectListFacts(p,'Planning');
     return `<p class="note"><a class="source" href="?person=${encodeURIComponent(p.id)}">${esc(displayName(p))}</a> · ~${Math.round(n.distance)} mi<br>Ref# ${esc(p.id)} · ${esc(date||'Date unknown')} · ${esc(labels.join(' · ')||'Reviewed planning event')}</p>`;
   }).join('');
@@ -147,12 +168,14 @@ function renderDetail(){
 }
 function renderContacts(p){
   const routes=ProjectContacts.routes(p),state=ProjectContacts.status(p);
+  const freshness=ProjectContacts.freshness(p);
   $('contactSummary').textContent={named:'PUBLISHED NAMED BUSINESS CONTACT',profile:'PROFILE + COMPANY CHANNELS',company:'COMPANY CHANNELS ONLY',unknown:'NO CURRENT VERIFIED ROUTES'}[state];
   const groups=[...new Map(routes.map(r=>[r.source_url+'|'+r.scope,r])).values()];
   $('contactRoutes').innerHTML=routes.length?groups.map(g=>{
     const rs=routes.filter(r=>r.source_url===g.source_url&&r.scope===g.scope);
     return `<article class="evidence contact-route"><span class="tag">${esc(g.scope.replaceAll('_',' '))} · VERIFIED PUBLIC FACT</span><h3>${esc(g.organization)}</h3>${rs.map(r=>{const href=r.kind==='PHONE'?'tel:'+r.target:r.kind==='EMAIL'?'mailto:'+r.target:r.target;return `<div class="contact-item"><span class="note">${esc(r.label)}</span><a class="source contact-value" href="${esc(href)}" ${r.kind==='WEBSITE'?'target="_blank" rel="noopener noreferrer"':''}>${r.kind==='WEBSITE'?(r.scope==='PROFESSIONAL_PROFILE'||r.scope==='NAMED_PROFESSIONAL'?'Open named professional profile ↗':'Open official company page ↗'):esc(r.value)}</a></div>`;}).join('')}${[...new Set(rs.map(r=>r.purpose))].map(purpose=>`<p>${esc(purpose)}</p>`).join('')}<p class="note">Reviewed ${esc(g.reviewed_at)} · Publication verified; reachability and consent UNKNOWN. Re-review within 90 days.</p><div class="actions"><a class="source" href="${esc(g.source_url)}" target="_blank" rel="noopener noreferrer">Verify contact source ↗</a><button class="source retained-button" data-retained="${esc(g.raw_path)}" data-fingerprint="${esc(g.sha256)}">Inspect retained source</button></div></article>`;
   }).join(''):'<p class="empty">No current verified professional route. Contact evidence is missing or due for re-review; email and phone UNKNOWN.</p>';
+  $('contactRoutes').insertAdjacentHTML('afterbegin',`<p class="note" role="status">Contact evidence: ${freshness.current} current · ${freshness.expired} expired · ${freshness.withheld} withheld. Expired and withheld contact details are not displayed.</p>`);
 }
 let researchTask='brief',researchReport=null;
 function renderResearch(){
