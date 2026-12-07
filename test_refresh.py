@@ -39,4 +39,25 @@ class RefreshTests(unittest.TestCase):
             self.assertEqual(result['feed_health']['last_success_at'],original['validated_at'])
             self.assertEqual(result['feed_health']['errors'],[str(failure)])
 
+    def test_out_of_scope_candidate_is_not_published(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            original = {'validated_at': '2026-12-06T00:00:00Z', 'records': [
+                {'id': 'last-good', 'location': {'state': 'SC'}, 'events': []}
+            ]}
+            (root / 'catalog.json').write_text(json.dumps(original))
+            candidate = {'validated_at': '2026-12-07T00:00:00Z', 'records': [
+                {'id': 'foreign', 'location': {'state': 'MH'}, 'events': []}
+            ]}
+            def ingest_candidate():
+                (root / 'catalog.json').write_text(json.dumps(candidate))
+            with patch.object(refresh,'ROOT',root), patch.object(refresh.ingest,'run',side_effect=ingest_candidate), patch.object(refresh.ingest,'ISSUERS',[]), patch.object(refresh,'validate_archives'):
+                self.assertFalse(refresh.run())
+            current = json.loads((root / 'catalog.json').read_text())
+            self.assertEqual(current['records'], original['records'])
+            self.assertEqual(current['validated_at'], original['validated_at'])
+            self.assertEqual(current['feed_health']['last_success_at'], original['validated_at'])
+            self.assertEqual(current['feed_health']['status'], 'FAILED')
+            self.assertIn('1 out-of-scope', current['feed_health']['errors'][0])
+
 if __name__=='__main__': unittest.main()
