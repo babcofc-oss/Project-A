@@ -76,7 +76,8 @@ function render(){
   const pageCount=Math.max(1,Math.ceil(visible.length/PROSPECT_PAGE_SIZE));
   prospectPage=Math.max(0,Math.min(prospectPage,pageCount-1));
   const offset=prospectPage*PROSPECT_PAGE_SIZE;
-  const cards=visible.slice(offset,offset+PROSPECT_PAGE_SIZE).map(p=>{
+  const pagePeople=visible.slice(offset,offset+PROSPECT_PAGE_SIZE);
+  const cards=pagePeople.map(p=>{
     const {date,labels}=prospectListFacts(p,$('eventType').value);
     return `<button type="button" class="lead prospect-row ${selected?.id===p.id?'active':''}" data-person="${esc(p.id)}" aria-controls="detail" aria-pressed="${selected?.id===p.id}"><span class="prospect-ref"><span>Ref#</span> ${esc(p.id)}</span><span class="prospect-name">${esc(displayName(p))}${saved.has(p.id)?' <span aria-label="Saved">★</span>':''}</span><span class="prospect-date">${date?'<time datetime="'+esc(date)+'">'+esc(date)+'</time>':'Date unknown'}</span><span class="prospect-triggers">${esc(labels.join(' · ')||'Monitoring / audit only')}</span></button>`;
   });
@@ -92,7 +93,11 @@ document.addEventListener('click',event=>{
   if(!button||button.disabled)return;
   const delta=Number(button.dataset.prospectPage);
   if(delta!==1&&delta!==-1)return;
-  prospectPage+=delta;render();
+  prospectPage+=delta;
+  const matching=rows();
+  const next=matching[prospectPage*PROSPECT_PAGE_SIZE];
+  if(next){selected=next;returnToProspect=null;}
+  render();
   const first=$('leads').querySelector('[data-person]');
   if(first)first.focus();
 });
