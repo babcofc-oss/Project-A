@@ -78,6 +78,11 @@ jobs:
         if: steps.refresh.outcome == 'success'
         run: |
           for test in test_*.js; do node "$test"; done
+      - name: Count prospective contact reviews
+        if: steps.refresh.outcome == 'success'
+        run: |
+          set -o pipefail
+          node scripts/contact-review-queue.js catalog.json | jq 'del(.queue, .research_only_ids)'
       - name: Publish snapshot or failure status
         run: |
           git config user.name 'github-actions[bot]'
