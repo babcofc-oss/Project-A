@@ -21,3 +21,39 @@ const route={reviewed_at:'2026-10-01',classification:'VERIFIED PUBLIC FACT',scop
 const contactPerson={...graves,contacts:{routes:[route,{...route,target:'expired@example.com',reviewed_at:'2026-01-01'},{...route,target:'wrong@example.com',person_id:'other'},{...route,scope:'COMPANY_CHANNEL',person_id:undefined,target:'office@example.com'}]}};
 const handoff=I.packet([graves.id],{...c,records:[contactPerson]},now),contactCsv=I.csv(handoff);
 assert.equal(handoff.schema_version,2);assert.equal(handoff.records[0].professional_contacts.routes.length,2);assert.ok(contactCsv.includes('test@example.com'));assert.ok(contactCsv.includes('office@example.com'));assert.ok(!contactCsv.includes('expired@example.com'));assert.ok(!contactCsv.includes('wrong@example.com'));assert.equal(handoff.records[0].professional_contacts.consent,'UNKNOWN');
+
+async function checkDownload(){
+  const app=fs.readFileSync('app.js','utf8'),vm=require('node:vm');
+  const helper=app.slice(app.indexOf('function savePreparedFile('),app.indexOf('function saveFeedback('));
+  const controls=app.slice(app.indexOf('function clearIntegrationExport('),app.indexOf('function watchlistExport('));
+  const nodes=Object.fromEntries(['integrationText','integrationTextLabel','selectIntegrationExport','downloadIntegration','integrationStatus','integrationFormat','exportSelectedIntegration','exportSavedIntegration'].map(id=>[id,{}]));
+  const subject={...graves,id:'synthetic-crm-1',person_name:'Demo Person'};
+  const source={...c,records:[subject]};
+  let blob,filename,removed,revoked;
+  const context={$:id=>nodes[id],ProjectIntegrations:I,catalog:source,selected:subject,
+    saved:new Set([subject.id]),Blob,URL:{createObjectURL(b){blob=b;return 'blob:synthetic';},revokeObjectURL(url){revoked=url;}},
+    document:{body:{appendChild(){}},createElement(){return {click(){filename=this.download;},remove(){removed=true;}};}},
+    setTimeout(fn){fn();}};
+  vm.runInNewContext(helper+controls,context);
+  for(const format of ['CSV','JSON']){
+    nodes.integrationFormat.value=format;
+    nodes.integrationFormat.onchange();
+    assert.equal(nodes.downloadIntegration.hidden,true);
+    assert.equal(nodes.downloadIntegration.onclick,null);
+    nodes.exportSelectedIntegration.onclick();
+    nodes.downloadIntegration.onclick();
+    assert.equal(filename,'mocean-research.'+format.toLowerCase());
+    assert.equal(await blob.text(),nodes.integrationText.value);
+    assert.ok(removed&&revoked==='blob:synthetic');
+    assert.match(nodes.integrationStatus.textContent,/Download requested/);
+    if(format==='JSON'){
+      const packet=JSON.parse(await blob.text()),target=new Map();
+      for(const row of [...packet.records,...packet.records])target.set(row.person_id,row);
+      assert.equal(target.size,1);
+      const imported=target.get(subject.id);
+      assert.equal(imported.research_priority.available_funds,'UNKNOWN');
+      assert.ok(imported.source_events.every(e=>e.source_url.startsWith('https://')));
+    }
+  }
+}
+checkDownload().catch(error=>{console.error(error);process.exitCode=1;});
