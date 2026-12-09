@@ -85,4 +85,17 @@ class ContactIntegrity(unittest.TestCase):
    with self.assertRaises(ValueError):contacts.validate({**g,key:value},today=today)
   fake={**g['routes'][0],'anchor':'516-555-0100','value':'516-555-0100','target':'+15165550100'}
   with self.assertRaises(ValueError):contacts.validate({**g,'routes':[fake]},today=today)
+ def test_five_star_named_batch_rejects_alias_issuer_and_switchboard_swaps(self):
+  groups=[g for g in json.loads((ROOT/'reviewed-contacts.json').read_text())['groups']
+          if g['issuer_cik']=='0001275168']
+  self.assertEqual(len(groups),3)
+  today=date(2026,12,9)
+  for group in groups:
+   route,=contacts.validate(group,today=today)
+   self.assertEqual(route['person_id'],group['person_ids'][0])
+   for patch in ({'subject_name':'Different Person'},{'issuer_cik':'0000000001'},
+                 {'source_url':'https://www.fivestarbank.com/meet-our-executive-leadership'}):
+    with self.assertRaises(ValueError):contacts.validate({**group,**patch},today=today)
+   switched={**group['routes'][0],'anchor':'916.626.5012','target':'+19166265012','value':'+1 916-626-5012'}
+   with self.assertRaises(ValueError):contacts.validate({**group,'routes':[switched]},today=today)
 if __name__=='__main__':unittest.main()
