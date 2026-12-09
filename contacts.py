@@ -16,6 +16,8 @@ NAMED_AUTHORITIES={
  'person-1436880-issuer-1653477':'https://www.ingevity.com/about/leadership/dave-li/',
  'person-2017486-issuer-1653477':'https://www.ingevity.com/about/leadership/ryan-fisher/'
 }
+FUSION_FOUNDER='reviewed-business-6c90c599e41eddbf0c7847ce'
+NAMED_AUTHORITIES[FUSION_FOUNDER]='https://waverly-advisors.com/people/jonathan-blau/'
 AUTHORITIES.update({'0001140859':{'www.cencora.com'},'0000890926':{'www.radian.com'},'0000037785':{'www.fmc.com'},'0001166691':{'www.cmcsa.com'},'0000794170':{'investors.tollbrothers.com'},'0000059558':{'www.sec.gov'}})
 def published_email(body,anchor):
  # Decode only an explicitly published email link, never infer a naming pattern.
@@ -51,7 +53,14 @@ def validate(g,root=ROOT,today=None):
   if r['kind']=='WEBSITE':
    if r['target']!=g['source_url'] or r['value']!=r['target']:raise ValueError('Unverified website')
   elif r['kind']=='PHONE':
-   if named and (g['person_ids'][0]!='person-1243370-issuer-1090009' or not norm(r['anchor']).startswith('call art ')):raise ValueError('Named phone not bound to published person label')
+   if named:
+    person=g['person_ids'][0]
+    if person==FUSION_FOUNDER:
+     links=re.findall(r'<a\b[^>]*href=["\']tel:([0-9]+)["\'][^>]*>(.*?)</a>',body.decode('utf8'),re.S|re.I)
+     if g['subject_name']!='Jonathan Blau' or g['company']!='Fusion Family Wealth' or not any(
+         r['target']=='+1'+number and norm(r['anchor'])==norm(text_content(label.encode())) for number,label in links
+     ):raise ValueError('Named phone not bound to primary profile telephone link')
+    elif person!='person-1243370-issuer-1090009' or not norm(r['anchor']).startswith('call art '):raise ValueError('Named phone not bound to published person label')
    if not re.fullmatch(r'\+1\d{10}',r['target']) or re.sub(r'\D','',r['value'])!=r['target'][1:]:raise ValueError('Invalid business phone')
    if re.sub(r'\D','',r['anchor'])[-10:]!=r['target'][-10:]:raise ValueError('Phone does not match evidence')
   elif r['kind']=='EMAIL':

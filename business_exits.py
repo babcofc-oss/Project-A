@@ -70,6 +70,15 @@ def validate(entry, root=ROOT):
     primary = next((s for s,t in evidence if s['authority_domain']==entry['identity_authority'] and all(normalize(a) in t for a in anchors) and any(re.search(r"(?<!\d)" + re.escape(normalize(d)) + r"(?!\d)", t) for d in dates)),None)
     if not primary or normalize(entry['subject_name']) not in normalize(entry['relationship_anchor']) or normalize(entry['company']) not in normalize(entry['completion_anchor']):
         raise ValueError('Named relationship, company completion and geography not established')
+    closing = None
+    if 'closing_date' in entry:
+        closing = date.fromisoformat(entry['closing_date'])
+        if closing > published:
+            raise ValueError('Closing date after publication')
+        primary_text = next(text for source, text in evidence if source is primary)
+        human_date = normalize(f'{closing:%B} {closing.day}, {closing.year}')
+        if not re.search(r'\b(?:the transaction|the acquisition) closed on ' + re.escape(human_date) + r'(?!\d)', primary_text):
+            raise ValueError('Exact closing date not established in retained primary evidence')
     city = normalize(entry['market_city'])
     state = entry['market_state']
     market = normalize(entry['market_anchor'])
@@ -79,18 +88,18 @@ def validate(entry, root=ROOT):
         raise ValueError('Company market not established')
     identity=entity_id(entry)
     source_ledger=[{k:v for k,v in s.items() if k!='required_terms'} for s,_ in evidence]
-    acquired = entry['company'] if legacy_market else entry['completion_anchor'].removeprefix('acquisition of ')
+    acquired = entry['company'] if legacy_market else entry['completion_anchor'].removeprefix('acquisition of ').removeprefix('has acquired ')
     acquisition_fact = f"{entry['buyer']} reported acquiring {acquired}"
     if normalize(entry['completion_anchor']).startswith('has acquired a controlling interest in '):
         acquisition_fact = f"{entry['buyer']} reported acquiring a controlling interest in {entry['company']}"
     event={
         'id':identity+':acquisition:'+entry['publication_date'], 'accession':entry['source_id'],
-        'date':entry['publication_date'], 'filed_date':entry['publication_date'],
-        'date_kind':'Announcement publication; completion upper bound',
+        'date':closing.isoformat() if closing else entry['publication_date'], 'filed_date':entry['publication_date'],
+        'date_kind':'Actual closing date confirmed in primary announcement' if closing else 'Announcement publication; completion upper bound',
         'source_class':'COMPANY_ANNOUNCEMENT','trigger_type':'BUSINESS_EXIT',
         'classification':'BUSINESS_EXIT','stage':'COMPLETED','reviewed_trigger':True,
         'fact':f"{acquisition_fact}; {entry['subject_name']} is identified as its founder.",
-        'status':'Acquisition reported completed by '+entry['publication_date']+'. Exact closing date, individual sale participation and current role UNKNOWN.',
+        'status':(f'Acquisition reported closed on {closing.isoformat()}. Individual sale participation and current role UNKNOWN.' if closing else 'Acquisition reported completed by '+entry['publication_date']+'. Exact closing date, individual sale participation and current role UNKNOWN.'),
         'relationship_evidence':'Named founder relationship verified in the primary announcement; ownership percentage and individual consideration UNKNOWN.',
         'amount_context':'Deal price and individual proceeds are not disclosed in the retained announcements. Cash received, retained equity, debt and earn-out terms UNKNOWN.',
         'assertion_class':'VERIFIED PUBLIC FACT','value_class':'UNKNOWN',
@@ -101,8 +110,19 @@ def validate(entry, root=ROOT):
     location={'city':entry['market_city'],'state':entry['market_state'],
         'kind':'Company service market; personal location UNKNOWN','basis':'COMPANY_MARKET',
         'source_url':(market_source or primary)['source_url'],'assertion_class':'VERIFIED PUBLIC FACT','distance_miles':None}
+    if postal := entry.get('market_zip'):
+        if not market_source or not re.fullmatch(r'[0-9]{5}', postal) or not re.search(
+            r'(?<!\w)' + re.escape(city) + r',\s*' + re.escape(state.casefold()) + r'\s+' + postal + r'(?!\d)', market
+        ):
+            raise ValueError('Company market ZIP not established')
+        location['postal_code'] = postal
     enrich(location,root/'geography.json')
-    location['geo_method']='Census city reference for disclosed company service market; not founder location'
+    if location.get('postal_code'):
+        if location.get('reference_zip') != postal:
+            raise ValueError('Company market ZIP missing from geographic reference')
+        location['geo_method']='Postal reference for source-disclosed company office ZIP; not founder residence'
+    else:
+        location['geo_method']='Census city reference for disclosed company service market; not founder location'
     return {'id':identity,'identity_kind':'REVIEWED_BUSINESS_PERSON',
         'identity_method':'Exact primary-source named founder + company + authority; no SEC or cross-company identity match',
         'person_cik':None,'issuer_cik':None,'person_name':entry['subject_name'],

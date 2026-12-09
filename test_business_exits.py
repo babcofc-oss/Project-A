@@ -14,7 +14,10 @@ class BusinessExitIntegrity(unittest.TestCase):
             self.assertIsNone(person['person_cik'])
             self.assertIsNone(person['issuer_cik'])
             self.assertEqual(person['location']['basis'],'COMPANY_MARKET')
-            self.assertIsNotNone(person['location'].get('place_geoid'))
+            if entry.get('market_zip'):
+                self.assertEqual(person['location']['reference_zip'],entry['market_zip'])
+            else:
+                self.assertIsNotNone(person['location'].get('place_geoid'))
             self.assertEqual(person['liquidity_total'],0)
             event=person['events'][0]
             self.assertIsNone(event['value'])
@@ -27,11 +30,11 @@ class BusinessExitIntegrity(unittest.TestCase):
 
     def test_person_swap_fails(self):
         entry=copy.deepcopy(self.entries[0]);entry['subject_name']='Ken Robinson'
-        with self.assertRaisesRegex(ValueError,'relationship'):validate(entry)
+        with self.assertRaisesRegex(ValueError,'relationship|market source'):validate(entry)
 
     def test_wrong_company_fails(self):
         entry=copy.deepcopy(self.entries[0]);entry['company']='Unsupported company'
-        with self.assertRaisesRegex(ValueError,'relationship'):validate(entry)
+        with self.assertRaisesRegex(ValueError,'relationship|market source'):validate(entry)
 
     def test_invented_market_fails(self):
         entry=copy.deepcopy(self.entries[0]);entry['market_city']='Cincinnati'
@@ -68,5 +71,14 @@ class BusinessExitIntegrity(unittest.TestCase):
         second=merge(records)
         self.assertEqual(first,second);self.assertEqual(ids,[p['id'] for p in records])
         self.assertEqual(len(records),len({entity_id(entry) for entry in self.entries}))
+
+    def test_fusion_date_and_postal_evidence_fail_closed(self):
+        entry=next(row for row in self.entries if row['source_id']=='waverly-fusion-20261204')
+        record=validate(entry)
+        self.assertEqual(record['events'][0]['date'],'2026-12-04')
+        self.assertEqual(record['events'][0]['filed_date'],'2026-12-08')
+        self.assertEqual(record['location']['reference_zip'],'11797')
+        for change,reason in [({'closing_date':'2026-12-03'},'closing date'),({'market_zip':'11746'},'ZIP')]:
+            with self.assertRaisesRegex(ValueError,reason):validate({**entry,**change})
 
 if __name__=='__main__':unittest.main()

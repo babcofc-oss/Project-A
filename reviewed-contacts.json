@@ -2,6 +2,23 @@
   "version": "professional-contacts-v2",
   "groups": [
     {
+      "issuer_cik": null,
+      "company": "Fusion Family Wealth",
+      "organization": "Waverly Advisors",
+      "scope": "NAMED_PROFESSIONAL",
+      "subject_name": "Jonathan Blau",
+      "person_ids": ["reviewed-business-6c90c599e41eddbf0c7847ce"],
+      "company_anchor": "Fusion Family Wealth",
+      "identity_anchors": ["Jonathan Blau", "joined Waverly Advisors", "Partner, Regional Director"],
+      "reviewed_at": "2026-12-08",
+      "source_url": "https://waverly-advisors.com/people/jonathan-blau/",
+      "raw_path": "contact-source-fusion-waverly.txt",
+      "sha256": "2a01386a08c99fea7001053170aa205633415749eda916979e14f18f4f815872",
+      "routes": [
+        {"kind": "PHONE", "target": "+15162061301", "value": "+1 516-206-1301", "anchor": "516-206-1301", "purpose": "Named professional office line; reachability and consent unknown"}
+      ]
+    },
+    {
       "issuer_cik": "0001280058",
       "company": "BLACKBAUD INC",
       "organization": "Blackbaud",

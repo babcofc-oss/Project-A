@@ -1,5 +1,39 @@
 [
   {
+    "subject_name": "Jonathan Blau",
+    "company": "Fusion Family Wealth",
+    "buyer": "Waverly Advisors",
+    "identity_authority": "waverly-advisors.com",
+    "relationship": "FOUNDER",
+    "stage": "COMPLETED",
+    "publication_date": "2026-12-08",
+    "closing_date": "2026-12-04",
+    "source_id": "waverly-fusion-20261204",
+    "relationship_anchor": "Founded in 2013 by Jonathan Blau, Founder, President and CEO of Fusion",
+    "completion_anchor": "has acquired Fusion Family Wealth",
+    "market_anchor": "WOODBURY, NY 11797",
+    "market_city": "Woodbury",
+    "market_state": "NY",
+    "market_zip": "11797",
+    "market_source_url": "https://reports.adviserinfo.sec.gov/reports/individual/individual_1976757.pdf",
+    "sources": [
+      {
+        "source_url": "https://waverly-advisors.com/insights/waverly-advisors-acquires-fusion-family-wealth/",
+        "authority_domain": "waverly-advisors.com",
+        "raw_path": "fusion-waverly-20261208.txt",
+        "sha256": "acb36478bf5a1a01667a6085ce7e583927b6305374013d83628bcfd49f524889",
+        "required_terms": ["has acquired Fusion Family Wealth", "Woodbury, New York", "Jonathan Blau", "The transaction closed on December 4, 2026"]
+      },
+      {
+        "source_url": "https://reports.adviserinfo.sec.gov/reports/individual/individual_1976757.pdf",
+        "authority_domain": "reports.adviserinfo.sec.gov",
+        "raw_path": "fusion-iapd-1976757.txt",
+        "sha256": "c2bb35ddce3acd13555d113e00d63f2b284335f7e79974974999e07db700046a",
+        "required_terms": ["FUSION FAMILY WEALTH, LLC", "WOODBURY, NY 11797", "168254"]
+      }
+    ]
+  },
+  {
     "subject_name": "Lee Hickman",
     "company": "Charleston Grounds Management",
     "buyer": "Bland Landscaping",

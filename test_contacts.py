@@ -61,7 +61,10 @@ class ContactIntegrity(unittest.TestCase):
   self.assertTrue(all(not p['contacts']['routes'] for p in self.catalog['records']))
  def test_new_market_routes_keep_exact_issuer_scope_and_no_named_contact_claim(self):
   current=json.loads((ROOT/'catalog.json').read_text());before=copy.deepcopy(current['records'])
-  report=contacts.merge(current['records'],today=date(2026,10,30));self.assertEqual(report['errors'],[])
+  groups=[g for g in json.loads((ROOT/'reviewed-contacts.json').read_text())['groups'] if g['reviewed_at'] <= '2026-10-30']
+  for g in groups:(self.root/g['raw_path']).write_bytes((ROOT/g['raw_path']).read_bytes())
+  (self.root/'reviewed-contacts.json').write_text(json.dumps({'groups':groups}))
+  report=contacts.merge(current['records'],root=self.root,today=date(2026,10,30));self.assertEqual(report['errors'],[])
   issuers={'0001140859','0000890926','0000037785','0001166691','0000794170','0000059558'}
   added=[p for p in current['records'] if p.get('issuer_cik') in issuers];self.assertGreater(len(added),0)
   for p in added:
@@ -72,4 +75,14 @@ class ContactIntegrity(unittest.TestCase):
   sec=next(g for g in json.loads((ROOT/'reviewed-contacts.json').read_text())['groups'] if g['issuer_cik']=='0000059558')
   sec['source_url']=sec['source_url'].replace('/59558/','/1140859/')
   with self.assertRaisesRegex(ValueError,'issuer mismatch'):contacts.validate(sec,today=date(2026,10,30))
+ def test_fusion_exact_source_link_and_identity(self):
+  g=next(g for g in json.loads((ROOT/'reviewed-contacts.json').read_text())['groups'] if g.get('subject_name')=='Jonathan Blau')
+  today=date(2026,12,8)
+  route,=contacts.validate(g,today=today)
+  self.assertEqual(route['person_id'],contacts.FUSION_FOUNDER)
+  self.assertEqual(route['scope'],'NAMED_PROFESSIONAL')
+  for key,value in [('subject_name','Someone Else'),('person_ids',['another-person'])]:
+   with self.assertRaises(ValueError):contacts.validate({**g,key:value},today=today)
+  fake={**g['routes'][0],'anchor':'516-555-0100','value':'516-555-0100','target':'+15165550100'}
+  with self.assertRaises(ValueError):contacts.validate({**g,'routes':[fake]},today=today)
 if __name__=='__main__':unittest.main()
