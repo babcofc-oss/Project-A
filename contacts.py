@@ -18,6 +18,12 @@ NAMED_AUTHORITIES={
 }
 FUSION_FOUNDER='reviewed-business-6c90c599e41eddbf0c7847ce'
 NAMED_AUTHORITIES[FUSION_FOUNDER]='https://waverly-advisors.com/people/jonathan-blau/'
+FIVE_STAR_PROFILES={
+ 'person-1856096-issuer-1275168':('james-beckwith','James Beckwith','Beckwith James Eugene','916.640.1502'),
+ 'person-2054695-issuer-1275168':('dj-kurtze','DJ Kurtze','Kurtze Don Justin','415.259.5478'),
+ 'person-1857830-issuer-1275168':('lydia-ramirez','Lydia Ramirez','Ramirez-Medina Lydia Ann','916.660.5759'),
+}
+NAMED_AUTHORITIES.update({person:f'https://www.fivestarbank.com/{profile[0]}' for person,profile in FIVE_STAR_PROFILES.items()})
 AUTHORITIES.update({'0001140859':{'www.cencora.com'},'0000890926':{'www.radian.com'},'0000037785':{'www.fmc.com'},'0001166691':{'www.cmcsa.com'},'0000794170':{'investors.tollbrothers.com'},'0000059558':{'www.sec.gov'}})
 def published_email(body,anchor):
  # Decode only an explicitly published email link, never infer a naming pattern.
@@ -60,6 +66,11 @@ def validate(g,root=ROOT,today=None):
      if g['subject_name']!='Jonathan Blau' or g['company']!='Fusion Family Wealth' or not any(
          r['target']=='+1'+number and norm(r['anchor'])==norm(text_content(label.encode())) for number,label in links
      ):raise ValueError('Named phone not bound to primary profile telephone link')
+    elif person in FIVE_STAR_PROFILES:
+     _,display,filing_name,phone=FIVE_STAR_PROFILES[person]
+     if (g['issuer_cik']!='0001275168' or norm(g['subject_name'])!=norm(filing_name)
+         or norm(display) not in content or r['anchor']!=phone):
+      raise ValueError('Named phone not bound to Five Star profile')
     elif person!='person-1243370-issuer-1090009' or not norm(r['anchor']).startswith('call art '):raise ValueError('Named phone not bound to published person label')
    if not re.fullmatch(r'\+1\d{10}',r['target']) or re.sub(r'\D','',r['value'])!=r['target'][1:]:raise ValueError('Invalid business phone')
    if re.sub(r'\D','',r['anchor'])[-10:]!=r['target'][-10:]:raise ValueError('Phone does not match evidence')
