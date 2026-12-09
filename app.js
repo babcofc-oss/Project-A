@@ -37,6 +37,7 @@ let returnToProspect=null;
 let prospectPage=0, prospectFilterKey='';
 const PROSPECT_PAGE_SIZE=50;
 function choose(id,scroll=false,fromList=false){
+  if(selected?.id!==id)clearIntegrationExport();
   selected=people.find(p=>p.id===id)||null;
   returnToProspect=fromList?id:null;
   render();
@@ -220,8 +221,29 @@ function downloadFile(name,text,type){
   let panel=$('textExport');
   if(!panel){panel=document.createElement('div');panel.id='textExport';panel.innerHTML='<h4>Text export</h4><p class="note">Copy this export to share it. It includes evidence sources and uncertainty labels.</p><textarea id="exportText" aria-label="Exported text" readonly rows="8"></textarea><button class="cta secondary" id="copyExport">Select exported text</button><p class="note" id="exportStatus" role="status"></p>';$('brief').appendChild(panel);}
   $('exportText').value=text;
+  if(!$('downloadPreparedText')){
+    const button=document.createElement('button');
+    button.id='downloadPreparedText';button.type='button';button.className='cta secondary';button.textContent='Download prepared file';
+    panel.appendChild(button);
+  }
+  $('downloadPreparedText').onclick=()=>savePreparedFile(name,text,type,$('exportStatus'));
   $('copyExport').onclick=()=>{$('exportText').focus();$('exportText').select();$('exportStatus').textContent='Text selected. Use Copy or Share in your browser to send this export.';};
   panel.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+function savePreparedFile(name,text,type,status){
+  let url,link;
+  try{
+    url=URL.createObjectURL(new Blob([text],{type}));
+    link=document.createElement('a');link.href=url;link.download=name;link.hidden=true;
+    document.body.appendChild(link);link.click();
+    status.textContent='Download requested. If your browser does not save the file, copy the prepared text.';
+  }catch{
+    status.textContent='Download not available in this browser. Copy the prepared text instead.';
+  }finally{
+    if(link)link.remove();
+    if(url)setTimeout(()=>URL.revokeObjectURL(url),30000);
+  }
 }
 
 function saveFeedback(){
@@ -252,15 +274,28 @@ $('importFeedback').onclick=importReviews;
 $('exportAllFeedback').onclick=()=>{$('pilotExport').hidden=false;$('pilotExportText').value=feedbackExport();$('pilotStatus').textContent='Export ready. Select the text and copy it to back up or share your reviews.';};
 $('selectPilotExport').onclick=()=>{$('pilotExportText').focus();$('pilotExportText').select();$('pilotStatus').textContent='Review export selected. Use Copy or Share in your browser.';};
 document.addEventListener('click',event=>{const b=event.target.closest('[data-review-person]');if(b){setRadarPanel('prospects');watchOnly=false;$('search').value='';$('territory').value='all';$('eventType').value='all';$('minimumScore').value='0';$('contactAvailability').value='all';choose(b.dataset.reviewPerson);$('selected').scrollIntoView({behavior:'smooth'});}});
+function clearIntegrationExport(){
+  $('integrationText').value='';
+  $('integrationTextLabel').hidden=true;
+  $('selectIntegrationExport').hidden=true;
+  $('downloadIntegration').hidden=true;
+  $('downloadIntegration').onclick=null;
+  $('integrationStatus').textContent='';
+}
 function integrationExport(ids){
+  clearIntegrationExport();
   if(!catalog)return;
   try{
     const packet=ProjectIntegrations.packet(ids,catalog),format=$('integrationFormat').value;
-    $('integrationText').value=format==='CSV'?ProjectIntegrations.csv(packet):JSON.stringify(packet,null,2);
+    const csv=format==='CSV',text=csv?ProjectIntegrations.csv(packet):JSON.stringify(packet,null,2);
+    $('integrationText').value=text;
     $('integrationTextLabel').hidden=false;$('selectIntegrationExport').hidden=false;
-    $('integrationStatus').textContent=`${format} ready: ${packet.records.length} prospects; ${packet.skipped_unavailable_ids.length} unavailable IDs skipped. Copy into a file or your approved import workflow. Research hypotheses and UNKNOWN values remain labeled; no account is connected.`;
+    $('downloadIntegration').hidden=false;
+    $('downloadIntegration').onclick=()=>savePreparedFile(csv?'mocean-research.csv':'mocean-research.json',text,csv?'text/csv;charset=utf-8':'application/json',$('integrationStatus'));
+    $('integrationStatus').textContent=`${format} ready: ${packet.records.length} prospects; ${packet.skipped_unavailable_ids.length} unavailable IDs skipped. Download the file or copy the export text. Research hypotheses and UNKNOWN values remain labeled; no account is connected.`;
   }catch(error){$('integrationText').value='';$('integrationStatus').textContent=`Export unavailable: ${error.message}`;}
 }
+$('integrationFormat').onchange=clearIntegrationExport;
 $('exportSelectedIntegration').onclick=()=>{if(selected)integrationExport([selected.id]);};
 $('exportSavedIntegration').onclick=()=>integrationExport([...saved]);
 $('selectIntegrationExport').onclick=()=>{$('integrationText').focus();$('integrationText').select();$('integrationStatus').textContent+=' Export text selected; use Copy.';};
