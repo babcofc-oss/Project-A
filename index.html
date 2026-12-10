@@ -358,7 +358,7 @@
         <div class="metrics" aria-live="polite">
           <div class="metric">
             <span class="metric-icon">PEOPLE</span><b id="mCount">—</b
-            ><small>Sourced people in view</small>
+            ><small>Contactable prospects in view</small>
           </div>
           <div class="metric">
             <span class="metric-icon">VALUE</span><b id="mValue">—</b
@@ -392,7 +392,7 @@
         <div class="grid" id="radarGrid" data-mobile-panel="prospects">
           <section class="card" id="prospects">
             <div class="cardhead">
-              <b>Priority prospects</b
+              <b>Prospects and research</b
               ><span class="pill" id="visibleSummary">SEC EVIDENCE</span>
             </div>
             <details class="filter-drawer" id="filterDrawer">
@@ -504,7 +504,8 @@
               </p>
             </details>
             <div class="filters">
-              <button id="allView" class="filter on">All prospects</button
+              <button id="allView" class="filter on" aria-pressed="true">Contactable prospects</button
+              ><button id="researchView" class="filter" aria-pressed="false">Research records</button
               ><button id="watchView" class="filter">★ Watchlist</button
               ><button id="reset" class="filter">Reset controls</button>
             </div>
