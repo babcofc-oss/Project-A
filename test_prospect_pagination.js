@@ -8,7 +8,7 @@ const start=source.indexOf('  const filterKey=JSON.stringify(');
 const end=source.indexOf('  const cards=pagePeople.map',start);
 assert.ok(start>=0&&end>start);
 const controls={search:{value:''},territory:{value:'all'},eventType:{value:'Planning'},minimumScore:{value:'0'},contactAvailability:{value:'all'}};
-const ctx=vm.createContext({$:id=>controls[id],watchOnly:false,territoryOrigin:{zip:'29412',state:'SC'},prospectPage:0,prospectFilterKey:'',PROSPECT_PAGE_SIZE:50,visible:Array.from({length:123},(_,id)=>({id}))});
+const ctx=vm.createContext({$:id=>controls[id],watchOnly:false,researchOnly:false,territoryOrigin:{zip:'29412',state:'SC'},prospectPage:0,prospectFilterKey:'',PROSPECT_PAGE_SIZE:50,visible:Array.from({length:123},(_,id)=>({id}))});
 const run=()=>vm.runInContext('(()=>{'+source.slice(start,end)+';return {offset,pageCount,ids:pagePeople.map(p=>p.id)};})()',ctx);
 assert.equal(run().ids.length,50);
 ctx.prospectPage=1;assert.equal(run().ids[0],50);
