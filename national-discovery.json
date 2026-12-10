@@ -14,17 +14,23 @@
     {
       "date": "2026-12-07",
       "directory_url": "https://www.sec.gov/Archives/edgar/daily-index/2026/QTR4/index.json",
-      "directory_sha256": "1dc8b8fc1b053218dc64174aa97ca9e16daefac6661e93d50c74a5c847953b2b",
+      "directory_sha256": "a90930112d5860bcb6e05278813cb9058eddc607e1f38ddfd8ec9c554a2071b9",
       "status": "NO_PUBLISHED_INDEX"
     },
     {
       "date": "2026-12-08",
       "directory_url": "https://www.sec.gov/Archives/edgar/daily-index/2026/QTR4/index.json",
-      "directory_sha256": "1dc8b8fc1b053218dc64174aa97ca9e16daefac6661e93d50c74a5c847953b2b",
+      "directory_sha256": "a90930112d5860bcb6e05278813cb9058eddc607e1f38ddfd8ec9c554a2071b9",
+      "status": "NO_PUBLISHED_INDEX"
+    },
+    {
+      "date": "2026-12-09",
+      "directory_url": "https://www.sec.gov/Archives/edgar/daily-index/2026/QTR4/index.json",
+      "directory_sha256": "a90930112d5860bcb6e05278813cb9058eddc607e1f38ddfd8ec9c554a2071b9",
       "status": "NO_PUBLISHED_INDEX"
     }
   ],
-  "checked_at": "2026-12-09T20:47:02.124230+00:00",
+  "checked_at": "2026-12-10T17:37:01.605711+00:00",
   "retention_days": 90,
   "geographic_seed": {
     "source_url": "https://www.sec.gov/files/datastandardsinnovation/data/insider-transactions-data-sets/2026q3_form345.zip",
@@ -1499,19 +1505,6 @@
       "issuer_cik": "0000029534",
       "status": "VALIDATED",
       "person_id": "person-1727210-issuer-29534"
-    },
-    {
-      "accession": "0000029644-26-000077",
-      "form": "4",
-      "filed_date": "2026-09-10",
-      "filename": "edgar/data/29644/0000029644-26-000077.txt",
-      "source_url": "https://www.sec.gov/Archives/edgar/data/29644/0000029644-26-000077.txt",
-      "discovery_method": "SEC quarterly geographic seed; individual XML required",
-      "raw_path": "0000029644-26-000077.xml",
-      "sha256": "713c60dafc6e0ef0dff75b676a729b9bf9b6ee6a770ba275d4d94b10c6332742",
-      "issuer_cik": "0000029644",
-      "status": "VALIDATED",
-      "person_id": "person-1441791-issuer-29644"
     },
     {
       "accession": "0000035527-26-000235",
@@ -4757,19 +4750,6 @@
       "person_id": "person-1486096-issuer-91440"
     },
     {
-      "accession": "0000093389-26-000091",
-      "form": "4",
-      "filed_date": "2026-09-10",
-      "filename": "edgar/data/93389/0000093389-26-000091.txt",
-      "source_url": "https://www.sec.gov/Archives/edgar/data/93389/0000093389-26-000091.txt",
-      "discovery_method": "SEC quarterly geographic seed; individual XML required",
-      "raw_path": "0000093389-26-000091.xml",
-      "sha256": "b2bdef6a29e4a889cffaa649bbcc9c46da747221718f374bbfcb12db0cec7af9",
-      "issuer_cik": "0000093389",
-      "status": "VALIDATED",
-      "person_id": "person-1351057-issuer-93389"
-    },
-    {
       "accession": "0000093389-26-000101",
       "form": "4",
       "filed_date": "2026-11-03",
@@ -6498,19 +6478,6 @@
       "issuer_cik": "0000318300",
       "status": "VALIDATED",
       "person_id": "person-1801924-issuer-318300"
-    },
-    {
-      "accession": "0000320187-26-000167",
-      "form": "4",
-      "filed_date": "2026-09-10",
-      "filename": "edgar/data/320187/0000320187-26-000167.txt",
-      "source_url": "https://www.sec.gov/Archives/edgar/data/320187/0000320187-26-000167.txt",
-      "discovery_method": "SEC quarterly geographic seed; individual XML required",
-      "raw_path": "0000320187-26-000167.xml",
-      "sha256": "053f7ee195949050cfa53fdf36a4604bd5b971e10853948ddada399f83a0dede",
-      "issuer_cik": "0000320187",
-      "status": "VALIDATED",
-      "person_id": "person-2074830-issuer-320187"
     },
     {
       "accession": "0000320187-26-000201",
@@ -27916,19 +27883,6 @@
       "person_id": "person-1065168-issuer-1527753"
     },
     {
-      "accession": "0001065280-26-000271",
-      "form": "4",
-      "filed_date": "2026-09-10",
-      "filename": "edgar/data/1065280/0001065280-26-000271.txt",
-      "source_url": "https://www.sec.gov/Archives/edgar/data/1065280/0001065280-26-000271.txt",
-      "discovery_method": "SEC quarterly geographic seed; individual XML required",
-      "raw_path": "0001065280-26-000271.xml",
-      "sha256": "bd54606c4476f3c9ffd915cf57387db36dec45cb4149a3486eb7fd231b08561a",
-      "issuer_cik": "0001065280",
-      "status": "VALIDATED",
-      "person_id": "person-1184230-issuer-1065280"
-    },
-    {
       "accession": "0001065280-26-000294",
       "form": "4",
       "filed_date": "2026-11-03",
@@ -30357,19 +30311,6 @@
       "issuer_cik": "0001101239",
       "status": "VALIDATED",
       "person_id": "person-2039256-issuer-1101239"
-    },
-    {
-      "accession": "0001104659-26-106831",
-      "form": "4",
-      "filed_date": "2026-09-10",
-      "filename": "edgar/data/1377121/0001104659-26-106831.txt",
-      "source_url": "https://www.sec.gov/Archives/edgar/data/1377121/0001104659-26-106831.txt",
-      "discovery_method": "SEC quarterly geographic seed; individual XML required",
-      "raw_path": "0001104659-26-106831.xml",
-      "sha256": "709d13d13786ecd2838624481ff636cf4f68701f15052bdbb95cd8e0e97e4306",
-      "issuer_cik": "0001377121",
-      "status": "VALIDATED",
-      "person_id": "person-1120477-issuer-1377121"
     },
     {
       "accession": "0001104659-26-106986",
@@ -71003,19 +70944,6 @@
       "person_id": "person-1213596-issuer-1295810"
     },
     {
-      "accession": "0001213900-26-098834",
-      "form": "4",
-      "filed_date": "2026-09-10",
-      "filename": "edgar/data/1838987/0001213900-26-098834.txt",
-      "source_url": "https://www.sec.gov/Archives/edgar/data/1838987/0001213900-26-098834.txt",
-      "discovery_method": "SEC quarterly geographic seed; individual XML required",
-      "raw_path": "0001213900-26-098834.xml",
-      "sha256": "276978f69526ccbc3ebcaa0c88ddc1535c7d3b27c72cfbcb581ff664788756a5",
-      "issuer_cik": "0001838987",
-      "status": "VALIDATED",
-      "person_id": "person-1846826-issuer-1838987"
-    },
-    {
       "accession": "0001213900-26-099694",
       "form": "4",
       "filed_date": "2026-09-14",
@@ -94688,19 +94616,6 @@
       "person_id": "person-1715126-issuer-1423902"
     },
     {
-      "accession": "0001425450-26-000087",
-      "form": "4",
-      "filed_date": "2026-09-10",
-      "filename": "edgar/data/1425450/0001425450-26-000087.txt",
-      "source_url": "https://www.sec.gov/Archives/edgar/data/1425450/0001425450-26-000087.txt",
-      "discovery_method": "SEC quarterly geographic seed; individual XML required",
-      "raw_path": "0001425450-26-000087.xml",
-      "sha256": "79a6a7f0c416e41f197f19b4546be6373ad5081828b2e4de0cb74a232e125a27",
-      "issuer_cik": "0001425450",
-      "status": "VALIDATED",
-      "person_id": "person-1719217-issuer-1425450"
-    },
-    {
       "accession": "0001425450-26-000098",
       "form": "4",
       "filed_date": "2026-12-01",
@@ -104731,19 +104646,6 @@
       "person_id": "person-1492994-issuer-891166"
     },
     {
-      "accession": "0001493152-26-042236",
-      "form": "4",
-      "filed_date": "2026-09-10",
-      "filename": "edgar/data/1812727/0001493152-26-042236.txt",
-      "source_url": "https://www.sec.gov/Archives/edgar/data/1812727/0001493152-26-042236.txt",
-      "discovery_method": "SEC quarterly geographic seed; individual XML required",
-      "raw_path": "0001493152-26-042236.xml",
-      "sha256": "3cfba3e310af35a6e100eaed2af066041009a750714cfb51d3d0c278cec6f433",
-      "issuer_cik": "0001812727",
-      "status": "VALIDATED",
-      "person_id": "person-1953618-issuer-1812727"
-    },
-    {
       "accession": "0001493152-26-042796",
       "form": "4",
       "filed_date": "2026-09-15",
@@ -110160,19 +110062,6 @@
       "issuer_cik": "0001527753",
       "status": "VALIDATED",
       "person_id": "person-1501545-issuer-1527753"
-    },
-    {
-      "accession": "0001502299-26-000006",
-      "form": "4",
-      "filed_date": "2026-09-10",
-      "filename": "edgar/data/1875444/0001502299-26-000006.txt",
-      "source_url": "https://www.sec.gov/Archives/edgar/data/1875444/0001502299-26-000006.txt",
-      "discovery_method": "SEC quarterly geographic seed; individual XML required",
-      "raw_path": "0001502299-26-000006.xml",
-      "sha256": "c184ba659c42572fadfe4aba1c7071ba651ec9d9b1bb7f8a226c131e9b2b3777",
-      "issuer_cik": "0001875444",
-      "status": "VALIDATED",
-      "person_id": "person-1502299-issuer-1875444"
     },
     {
       "accession": "0001502370-26-000017",
@@ -117600,19 +117489,6 @@
       "person_id": "person-1587067-issuer-1811414"
     },
     {
-      "accession": "0001587484-26-000004",
-      "form": "4",
-      "filed_date": "2026-09-10",
-      "filename": "edgar/data/1418135/0001587484-26-000004.txt",
-      "source_url": "https://www.sec.gov/Archives/edgar/data/1418135/0001587484-26-000004.txt",
-      "discovery_method": "SEC quarterly geographic seed; individual XML required",
-      "raw_path": "0001587484-26-000004.xml",
-      "sha256": "d8ab290c7d35c30ba82593f374338560cbdb83211fc9a497d85dc17cd9f68a00",
-      "issuer_cik": "0001418135",
-      "status": "VALIDATED",
-      "person_id": "person-1587484-issuer-1418135"
-    },
-    {
       "accession": "0001587528-26-000006",
       "form": "4",
       "filed_date": "2026-11-03",
@@ -120556,19 +120432,6 @@
       "issuer_cik": "0001006281",
       "status": "HELD",
       "reason": "Mailing geography outside supported US states, DC and Puerto Rico"
-    },
-    {
-      "accession": "0001615302-26-000005",
-      "form": "4",
-      "filed_date": "2026-09-10",
-      "filename": "edgar/data/916907/0001615302-26-000005.txt",
-      "source_url": "https://www.sec.gov/Archives/edgar/data/916907/0001615302-26-000005.txt",
-      "discovery_method": "SEC quarterly geographic seed; individual XML required",
-      "raw_path": "0001615302-26-000005.xml",
-      "sha256": "0ba756975931644c14520de538ed3d2816df517e4be653055fdf6e83c6d37318",
-      "issuer_cik": "0000916907",
-      "status": "VALIDATED",
-      "person_id": "person-1615302-issuer-916907"
     },
     {
       "accession": "0001615382-26-000002",
@@ -156182,19 +156045,6 @@
       "issuer_cik": "0001527166",
       "status": "VALIDATED",
       "person_id": "person-1822283-issuer-1527166"
-    },
-    {
-      "accession": "0001822492-26-000148",
-      "form": "4",
-      "filed_date": "2026-09-10",
-      "filename": "edgar/data/1822492/0001822492-26-000148.txt",
-      "source_url": "https://www.sec.gov/Archives/edgar/data/1822492/0001822492-26-000148.txt",
-      "discovery_method": "SEC quarterly geographic seed; individual XML required",
-      "raw_path": "0001822492-26-000148.xml",
-      "sha256": "d04f0ba906a3aa6cdc4dab9c26e5e4f1004f6f7201b58c6993f25227c09b50c2",
-      "issuer_cik": "0001822492",
-      "status": "VALIDATED",
-      "person_id": "person-1870351-issuer-1822492"
     },
     {
       "accession": "0001822557-26-000005",

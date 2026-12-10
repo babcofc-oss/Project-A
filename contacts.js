@@ -32,6 +32,13 @@
   const rs=routes(person,asOf);
   return (rs.length?rs.map(r=>`${r.organization} — ${r.label}: ${r.value}. ${r.scope}. ${r.purpose} Reviewed ${r.reviewed_at}; source ${r.source_url}.`).join(' '):'No current verified professional contact evidence.')+' Publication is verified; deliverability, reachability and consent UNKNOWN. Company channels and biographies do not establish direct person contact. No private email or phone is asserted.';
  }
- const api={current,routes,status,matches,brief,freshness};
+ function prospectReady(person,actionable,asOf=new Date()){
+  return (person.events||[]).some(e=>{
+   const when=Date.parse(e.date);
+   return Number.isFinite(when)&&when<=asOf.getTime()&&actionable(e)&&safeHttps(e.source_url)&&/^[a-f0-9]{64}$/.test(e.sha256||'');
+  })&&routes(person,asOf).some(r=>r.person_id===person.id&&r.scope==='NAMED_PROFESSIONAL'&&
+   ['PHONE','EMAIL'].includes(r.kind)&&/^[a-f0-9]{64}$/.test(r.sha256||''));
+ }
+ const api={current,routes,status,matches,brief,freshness,prospectReady};
  if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.ProjectContacts=api;
 })(typeof window!=='undefined'?window:globalThis);

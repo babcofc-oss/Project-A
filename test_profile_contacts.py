@@ -1,0 +1,21 @@
+import unittest
+from datetime import date
+import json
+import contacts
+from profile_contacts import extract
+
+class ReviewedProfile(unittest.TestCase):
+    def test_exact_record_and_both_field_types(self):
+        groups = json.loads((contacts.ROOT/'reviewed-contacts.json').read_text())['groups']
+        group = next(g for g in groups if contacts.FTI_LINTON in g['person_ids'])
+        routes = contacts.validate(group, today=date(2026,12,10))
+        self.assertEqual({r['kind'] for r in routes}, {'PHONE','EMAIL'})
+        self.assertTrue(all(r['person_id']==contacts.FTI_LINTON for r in routes))
+        with self.assertRaises(ValueError):
+            contacts.validate({**group, 'subject_name':'Another Person'}, today=date(2026,12,10))
+
+    def test_rejects_ambiguous_or_mis_scoped_evidence(self):
+        for block in ('Contact\nx@wrong.example', 'Contact\nx@fti.com\ny@fti.com',
+                      'Contact\nFax: +1 202 555 0100', 'x@fti.com'):
+            with self.assertRaises(ValueError):
+                extract(block, 'fti.com')

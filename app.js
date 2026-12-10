@@ -19,12 +19,20 @@ const ProjectAdvisor={guide(person){
   const date=event?.date||event?.filed_date||'the disclosed date',company=person.company||'the organization';
   return {basis,opener:`I noticed a public filing or announcement involving ${company} dated ${date}. I do not want to assume it created available funds or a planning need. Would it be useful to compare what is verified with the decisions that may still be open?`,questions:questions[basis],guardrail:'Do not claim net proceeds, investable assets, current role, advisor need or willingness to engage unless separately verified.'};
 }};
+let researchOnly=false;
+const isContactable=p=>ProjectContacts.prospectReady(p,ProjectTriggers.actionable);
+function setContactView(mode){
+  watchOnly=mode==='watchlist';researchOnly=mode==='research';
+  $('contactAvailability').value='all';
+  render();
+}
 function rows(){
   const q=$('search').value.trim().toLowerCase(),territory=$('territory').value,type=$('eventType').value,min=Number($('minimumScore').value);
   return people.filter(p=>{
     const city=p.location||{};
     if(!ProjectTerritory.inMarket(p,territoryOrigin,territory,territoryIndex))return false;
     if(watchOnly&&!saved.has(p.id))return false;
+    if(!watchOnly&&isContactable(p)===researchOnly)return false;
     if(p.computed.value<min)return false;
     if(!ProjectContacts.matches(p,$('contactAvailability').value))return false;
     if(type==='Hot'&&!p.priority.hot)return false;
@@ -65,14 +73,17 @@ function render(){
   if(!visible.some(p=>p.id===selected?.id))selected=visible[0]||null;
   $('territoryStatus').textContent=`Center: ${territoryOrigin.name}, ${territoryOrigin.state}${territoryOrigin.zip?` · ZIP ${territoryOrigin.zip}`:''}. ${visible.length} matching people in the validated snapshot (${catalog.issuer_count||7} issuers with Form 4 evidence + ${catalog.business_exits?.validated_people||0} business founders + ${catalog.leadership?.validated_people||0} reviewed leaders). Territory availability does not imply prospect coverage; empty markets need source discovery and validation.`;
   $('contactStatus').textContent=`In this view: ${visible.filter(p=>ProjectContacts.status(p)==='named').length} with published named business email / phone; ${visible.filter(p=>ProjectContacts.status(p)==='profile').length} with identity-research profiles; ${visible.filter(p=>ProjectContacts.status(p)==='company').length} with company channels only. Contact evidence does not change financial scores. ${catalog.contact_enrichment?.errors?.length||0} contact source(s) withheld after validation errors.`;
-  $('mCount').textContent=visible.length;
+  $('mCount').textContent=visible.filter(isContactable).length;
   $('mValue').textContent=!visible.length?'—':!visible.some(p=>p.computed.sales)?'UNKNOWN':new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',notation:'compact',maximumFractionDigits:2}).format(visible.reduce((n,p)=>n+p.computed.total,0));
   $('mHigh').textContent=visible.filter(p=>p.computed.value>=70).length;
   $('mFresh').textContent=visible.filter(p=>p.computed.age!==null&&p.computed.age<=30).length;
-  $('visibleSummary').textContent=`${visible.length} PEOPLE · ${watchOnly?'WATCHLIST':'PUBLIC EVIDENCE'}`;
-  $('allView').classList.toggle('on',!watchOnly);$('watchView').classList.toggle('on',watchOnly);
+  const viewLabel=watchOnly?'saved records':researchOnly?'research records':'contactable prospects';
+  $('visibleSummary').textContent=`${visible.length} ${viewLabel.toUpperCase()}`;
+  for(const [id,active] of [['allView',!watchOnly&&!researchOnly],['researchView',!watchOnly&&researchOnly],['watchView',watchOnly]]){
+    $(id).classList.toggle('on',active);$(id).setAttribute('aria-pressed',String(active));
+  }
   const wasOpen=$('leads').querySelector('details')?.open;
-  const filterKey=JSON.stringify(['search','territory','eventType','minimumScore','contactAvailability'].map(id=>$(id).value).concat(watchOnly,territoryOrigin.zip||territoryOrigin.name,territoryOrigin.state));
+  const filterKey=JSON.stringify(['search','territory','eventType','minimumScore','contactAvailability'].map(id=>$(id).value).concat(watchOnly,researchOnly,territoryOrigin.zip||territoryOrigin.name,territoryOrigin.state));
   if(filterKey!==prospectFilterKey){prospectPage=0;prospectFilterKey=filterKey;}
   const pageCount=Math.max(1,Math.ceil(visible.length/PROSPECT_PAGE_SIZE));
   prospectPage=Math.max(0,Math.min(prospectPage,pageCount-1));
@@ -82,7 +93,7 @@ function render(){
     const {date,labels}=prospectListFacts(p,$('eventType').value);
     return `<button type="button" class="lead prospect-row ${selected?.id===p.id?'active':''}" data-person="${esc(p.id)}" aria-controls="detail" aria-pressed="${selected?.id===p.id}"><span class="prospect-ref"><span>Ref#</span> ${esc(p.id)}</span><span class="prospect-name">${esc(displayName(p))}${saved.has(p.id)?' <span aria-label="Saved">★</span>':''}</span><span class="prospect-date">${date?'<time datetime="'+esc(date)+'">'+esc(date)+'</time>':'Date unknown'}</span><span class="prospect-triggers">${esc(labels.join(' · ')||'Monitoring / audit only')}</span></button>`;
   });
-  $('leads').innerHTML=cards.length?cards.slice(0,5).join('')+(cards.length>5?`<details ${wasOpen?'open':''}><summary>Show ${cards.length-5} more prospects</summary>${cards.slice(5).join('')}</details>`:'')+`<nav aria-label="Prospect pages"><p class="note" role="status">Showing ${offset+1}–${offset+cards.length} of ${visible.length} matching prospects · Page ${prospectPage+1} of ${pageCount}</p><div class="actions"><button type="button" class="cta secondary" data-prospect-page="-1" ${prospectPage===0?'disabled':''}>Previous</button><button type="button" class="cta secondary" data-prospect-page="1" ${prospectPage+1===pageCount?'disabled':''}>Next</button></div></nav>`:'<p class="empty" role="status">No sourced records match these controls. This market may not have ingested evidence yet. Try all territories or reset controls; no prospects are invented.</p>';
+  $('leads').innerHTML=cards.length?cards.slice(0,5).join('')+(cards.length>5?`<details ${wasOpen?'open':''}><summary>Show ${cards.length-5} more records</summary>${cards.slice(5).join('')}</details>`:'')+`<nav aria-label="Result pages"><p class="note" role="status">Showing ${offset+1}–${offset+cards.length} of ${visible.length} matching ${viewLabel} · Page ${prospectPage+1} of ${pageCount}</p><div class="actions"><button type="button" class="cta secondary" data-prospect-page="-1" ${prospectPage===0?'disabled':''}>Previous</button><button type="button" class="cta secondary" data-prospect-page="1" ${prospectPage+1===pageCount?'disabled':''}>Next</button></div></nav>`:'<p class="empty" role="status">No records match this view. Use Research records to search for evidence that does not yet have a qualifying named contact.</p>';
   const selectedType=$('eventType').value;
   const feed=visible.flatMap(p=>p.events.filter(e=>['Converged','Hot'].includes(selectedType)?eventMatches(e,'Planning'):eventMatches(e,selectedType)).map(e=>({p,e}))).sort((a,b)=>b.e.date.localeCompare(a.e.date)).slice(0,8);
   $('signalFeed').innerHTML=feed.map(({p,e})=>`<button class="signal" data-person="${esc(p.id)}"><i class="dot"></i><div><b>${esc(displayName(p))} · ${esc(e.classification.replaceAll('_',' '))}</b><p>${esc(e.date)} · ${esc(p.company)}<br>${e.code==='S'?money(e.value)+' gross calculated':e.status?esc(e.source_class)+' · '+esc(e.status):'Code '+esc(e.code)+' · no ordinary sale value'}${e.planned?' · 10b5-1':''}</p></div></button>`).join('')||'<p class="empty">No signals in this view.</p>';
@@ -346,7 +357,7 @@ document.addEventListener('click',event=>{
   const button=event.target.closest('[data-person]');if(button)choose(button.dataset.person,true,!!button.closest('#leads'));
 });
 for(const id of ['search','territory','eventType','minimumScore','contactAvailability'])$(id).addEventListener(id==='search'?'input':'change',()=>{if(id==='territory')persistMarket();render();});
-$('allView').onclick=()=>{watchOnly=false;render();};$('watchView').onclick=()=>{watchOnly=true;render();};$('reset').onclick=reset;
+$('allView').onclick=()=>setContactView('prospects');$('researchView').onclick=()=>setContactView('research');$('watchView').onclick=()=>setContactView('watchlist');$('reset').onclick=()=>{researchOnly=false;reset();};
 $('contactButton').onclick=()=>{$('contacts').scrollIntoView({behavior:'smooth',block:'start'});};
 $('briefButton').onclick=generateBrief;$('saveButton').onclick=save;$('backButton').onclick=()=>{setRadarPanel('prospects');const row=[...$('leads').querySelectorAll('[data-person]')].find(b=>b.dataset.person===returnToProspect); if(row){const group=row.closest('details');if(group)group.open=true;row.focus();}else $('prospects').scrollIntoView({block:'start'});};
 $('evidenceButton').onclick=()=>{const open=$('evidenceDrawer').hidden;$('evidenceDrawer').hidden=!open;$('evidenceButton').setAttribute('aria-expanded',String(open));$('evidenceButton').textContent=open?'Close evidence details':'Open evidence details';};

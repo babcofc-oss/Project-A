@@ -17,6 +17,10 @@ jobs:
       - run: node --check app.js
       - run: node test_prospect_pagination.js
       - run: node test_contact_freshness.js
+      - run: node test_prospect_contact_gate.js
 
       - run: node test_integrations.js
       - run: python3 -m unittest -v test_contacts
+      - run: python3 -m unittest -v test_profile_contacts
+      - run: node test_find_contact_sources.js
+      - run: python3 -m unittest -v test_retrieve_profile_contacts
