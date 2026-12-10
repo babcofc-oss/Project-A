@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const contacts = require('../contacts');
 const triggers = require('../triggers');
 
-function buildQueue(catalog, asOf = new Date(catalog.validated_at)) {
+function buildQueue(catalog, asOf = new Date(catalog.validated_at), {includePartial=false} = {}) {
   if (!Number.isFinite(asOf.getTime()) || !Array.isArray(catalog.records)) {
     throw new Error('Expected a catalog with records and a valid review date');
   }
@@ -23,9 +23,12 @@ function buildQueue(catalog, asOf = new Date(catalog.validated_at)) {
       researchOnly.push(person.id);
       continue;
     }
-    if (contacts.status(person, asOf) === 'named') {
+    const named = contacts.routes(person,asOf).filter(r=>r.scope==='NAMED_PROFESSIONAL'&&
+      r.person_id===person.id&&/^[a-f0-9]{64}$/.test(r.sha256||''));
+    const missing_fields=['EMAIL','PHONE'].filter(kind=>!named.some(r=>r.kind===kind));
+    if (missing_fields.length<2) {
       advisorReady++;
-      continue;
+      if(!includePartial||!missing_fields.length)continue;
     }
     const event = qualifyingEvents[0];
     queue.push({
@@ -34,11 +37,14 @@ function buildQueue(catalog, asOf = new Date(catalog.validated_at)) {
       priority: (asOf - Date.parse(event.date)) / 864e5 <= 30 ? 'RECENT' : 'BACKFILL',
       trigger_date: event.date, trigger_source: event.source_url,
       trigger_type: event.trigger_type || event.classification,
+      missing_fields,
       contact_status: contacts.status(person, asOf),
       expired_routes: contacts.freshness(person, asOf).expired
     });
   }
-  queue.sort((a, b) => Date.parse(b.trigger_date) - Date.parse(a.trigger_date) || a.id.localeCompare(b.id));
+  queue.sort((a, b) => (a.priority==='RECENT'?0:1)-(b.priority==='RECENT'?0:1) ||
+    b.missing_fields.length-a.missing_fields.length ||
+    Date.parse(b.trigger_date) - Date.parse(a.trigger_date) || a.id.localeCompare(b.id));
   return {as_of: asOf.toISOString(), total: seen.size, advisor_ready: advisorReady,
     recent_needing_contact: queue.filter(row => row.priority === 'RECENT').length,
     backfill_needing_contact: queue.filter(row => row.priority === 'BACKFILL').length,
