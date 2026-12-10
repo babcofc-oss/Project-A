@@ -54,16 +54,16 @@ button,input,select{font:inherit}button,a,input,select{touch-action:manipulation
 
 /* Premium product surface: restrained enterprise polish without obscuring evidence limits. */
 :root{
-  --bg:#06110f;
-  --panel:#0b1916;
-  --panel2:#10241e;
-  --line:#244239;
-  --line-strong:#356554;
-  --text:#f3f8f5;
-  --muted:#91aaa0;
-  --green:#64e5aa;
-  --green-soft:#9af2ca;
-  --gold:#d8b96f;
+  --bg:#081b2b;
+  --panel:#102637;
+  --panel2:#142e40;
+  --line:#304d60;
+  --line-strong:#476c80;
+  --text:#edf5fa;
+  --muted:#a9c0cf;
+  --green:#65dfcf;
+  --green-soft:#a3f0e6;
+  --gold:#d8bb85;
   --shadow:0 24px 60px rgba(0,0,0,.22);
 }
 html{scroll-behavior:smooth}
@@ -172,3 +172,26 @@ body{
 @media(max-width:470px){
   .h1{max-width:100%;font-size:32px}.product-line{max-width:100%}.hero-actions .cta,.hero-actions .text-cta{width:100%;text-align:center}.trust-row{display:grid;grid-template-columns:1fr}.trust-row span{justify-content:center}.metrics{grid-template-columns:1fr 1fr}.market-search .zip-search{grid-template-columns:1fr}.market-search .zip-search button{grid-column:auto}
 }
+
+/* Ocean surface: scoped overrides retain semantic warning/error colors. */
+body{color-scheme:dark;background:radial-gradient(ellipse at 80% 0%,#17394d 0,transparent 40rem),var(--bg)}
+.side{background:linear-gradient(180deg,#091c2b,#0b2131);border-color:var(--line)}
+.sub,.nav button,.product-line,.product-proof span,.metric small,.metric-icon,.note,.footer{color:var(--muted)}
+.nav button.active,.nav button:hover,.lead.active{background:#193b4b;border-color:#476c80}
+.brand-mark{border-color:var(--green);box-shadow:0 0 18px #65dfcf30}
+#radar.top{background:radial-gradient(ellipse at 76% 50%,#20536780,transparent 65%),linear-gradient(135deg,#102c40,#0b2031);border-color:#476c80}
+#radar.top::after{background:radial-gradient(ellipse,#65dfcf18,transparent 68%)}
+.eyebrow,.source{color:var(--green)}
+.cta{background:linear-gradient(135deg,#8aebde,#65dfcf);color:#09242e;border-color:#a3f0e6;box-shadow:0 8px 24px #65dfcf18}
+.cta.secondary{background:#102637;color:var(--text);border-color:#476c80;box-shadow:none}
+.metric,.card,.hero,.product-proof,.feed-health{background:linear-gradient(155deg,#142e40,#102637);border-color:var(--line)}
+.market-search{background:linear-gradient(120deg,#193b4b,#102637)!important;border-color:#527c90!important}
+.market-search-copy p,.market-search .zip-search label{color:var(--muted)}
+.market-search .zip-search input,#radar .search,select,.brief textarea,.pilot textarea{background:#0b2031;color:var(--text);border-color:#527c90}
+.market-search .zip-search input:focus,summary:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.lead:hover,.signal:hover{background:#193b4b}.pill,.tag,.filter.on{background:#193b4b;color:var(--green);border-color:#527c90}
+.trust-row span{background:#102637;color:var(--muted);border-color:var(--line)}
+.product-proof b{color:var(--gold)}
+@media(max-width:1180px){#radar.top{grid-template-columns:minmax(0,1fr) 128px}}
+@media(max-width:850px){.mobile-menu,.radar-switch{background:#102637;border-color:var(--line)}.radar-switch button.on{background:#193b4b;color:var(--green)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.radar-sweep{animation:none!important}.nav button,.cta,.lead,.pilot-nav{transition:none}.cta:hover,.lead:hover,.pilot-nav:hover{transform:none}}
