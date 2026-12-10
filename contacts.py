@@ -24,6 +24,8 @@ FTI_LINTON='person-1617579-issuer-887936'
 NAMED_AUTHORITIES[FTI_LINTON]='https://www.fticonsulting.com/experts/paul-linton'
 RFE_FOSTER='person-1145246-issuer-1492298'
 NAMED_AUTHORITIES[RFE_FOSTER]='https://www.rfeip.com/peoples/michael-foster/'
+ATLAS_BOOTH='person-1451612-issuer-1815442'
+NAMED_AUTHORITIES[ATLAS_BOOTH]='https://www.forbes.com/sites/brucebooth/'
 FIVE_STAR_PROFILES={
  'person-1856096-issuer-1275168':('james-beckwith','James Beckwith','Beckwith James Eugene','916.640.1502'),
  'person-2054695-issuer-1275168':('dj-kurtze','DJ Kurtze','Kurtze Don Justin','415.259.5478'),
@@ -94,6 +96,12 @@ def validate(g,root=ROOT,today=None):
   elif r['kind']=='EMAIL':
    if reviewed_profile is not None:
     supported=reviewed_profile.get('EMAIL')==r['target']
+   elif named and g['person_ids'][0]==ATLAS_BOOTH:
+    supported=(g['issuer_cik']=='0001815442' and norm(g['subject_name'])=='booth bruce'
+               and r['target']=='bruce@atlasventure.com'
+               and r['anchor']=='Email me at bruce@atlasventure.com.'
+               and 'https://atlasventure.com/team/bruce-booth-dphil/' in body.decode().splitlines()
+               and r['anchor'] in body.decode().splitlines())
    elif named and g['person_ids'][0]=='person-2054695-issuer-1275168':
     expected='dkurtze@fivestarbank.com'
     supported=(g['issuer_cik']=='0001275168' and norm(g['subject_name'])=='kurtze don justin'
