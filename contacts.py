@@ -26,6 +26,8 @@ RFE_FOSTER='person-1145246-issuer-1492298'
 NAMED_AUTHORITIES[RFE_FOSTER]='https://www.rfeip.com/peoples/michael-foster/'
 ATLAS_BOOTH='person-1451612-issuer-1815442'
 NAMED_AUTHORITIES[ATLAS_BOOTH]='https://www.forbes.com/sites/brucebooth/'
+URBN_ANTOIAN='person-1221848-issuer-912615'
+NAMED_AUTHORITIES[URBN_ANTOIAN]='https://www.urbn.com/contact-us'
 FIVE_STAR_PROFILES={
  'person-1856096-issuer-1275168':('james-beckwith','James Beckwith','Beckwith James Eugene','916.640.1502'),
  'person-2054695-issuer-1275168':('dj-kurtze','DJ Kurtze','Kurtze Don Justin','415.259.5478'),
@@ -96,6 +98,10 @@ def validate(g,root=ROOT,today=None):
   elif r['kind']=='EMAIL':
    if reviewed_profile is not None:
     supported=reviewed_profile.get('EMAIL')==r['target']
+   elif named and g['person_ids'][0]==URBN_ANTOIAN:
+    expected='edward.antoian@urbanout.com'
+    supported=(g['issuer_cik']=='0000912615' and norm(g['subject_name'])=='antoian edward n'
+               and r['target']==r['anchor']==expected and expected in body.decode().splitlines())
    elif named and g['person_ids'][0]==ATLAS_BOOTH:
     supported=(g['issuer_cik']=='0001815442' and norm(g['subject_name'])=='booth bruce'
                and r['target']=='bruce@atlasventure.com'
