@@ -5,6 +5,16 @@ import contacts
 from profile_contacts import extract
 
 class ReviewedProfile(unittest.TestCase):
+    def test_booth_direct_email_requires_exact_issuer_and_route(self):
+        groups = json.loads((contacts.ROOT/'reviewed-contacts.json').read_text())['groups']
+        group = next(g for g in groups if contacts.ATLAS_BOOTH in g['person_ids'])
+        route, = contacts.validate(group,today=date(2026,12,10))
+        self.assertEqual((route['person_id'],route['kind']),(contacts.ATLAS_BOOTH,'EMAIL'))
+        for changed in ({**group,'issuer_cik':'0000000123'},
+                        {**group,'routes':[{**group['routes'][0],'target':'info@atlasventure.com','value':'info@atlasventure.com'}]}):
+            with self.assertRaises(ValueError):
+                contacts.validate(changed,today=date(2026,12,10))
+
     def test_foster_work_email_exact_issuer_and_source(self):
         groups = json.loads((contacts.ROOT/'reviewed-contacts.json').read_text())['groups']
         group = next(g for g in groups if contacts.RFE_FOSTER in g['person_ids'])
