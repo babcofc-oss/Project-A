@@ -8,6 +8,7 @@ from datetime import date
 from urllib.parse import urlparse
 from transitions import text_content
 from profile_contacts import extract as extract_profile_contacts
+from retrieve_profile_contacts import retrieve as retrieve_reviewed_profile
 ROOT=Path(__file__).resolve().parent
 AUTHORITIES={'0001280058':{'www.blackbaud.com'},'0000918965':{'www.scansource.com'},'0000857855':{'www.ucbi.com'},'0001090009':{'ir.southernfirst.com'},'0000932781':{'www.firstcommunitybankers.com'},'0001653477':{'www.ingevity.com'},'0000910638':{'www.3dsystems.com'},'Charleston Grounds Management':{'charlestongroundsmanagement.com'},'Clear Lakes and Wetland Services':{'blandlandscaping.com'}}
 NAMED_AUTHORITIES={
@@ -21,6 +22,8 @@ FUSION_FOUNDER='reviewed-business-6c90c599e41eddbf0c7847ce'
 NAMED_AUTHORITIES[FUSION_FOUNDER]='https://waverly-advisors.com/people/jonathan-blau/'
 FTI_LINTON='person-1617579-issuer-887936'
 NAMED_AUTHORITIES[FTI_LINTON]='https://www.fticonsulting.com/experts/paul-linton'
+RFE_FOSTER='person-1145246-issuer-1492298'
+NAMED_AUTHORITIES[RFE_FOSTER]='https://www.rfeip.com/peoples/michael-foster/'
 FIVE_STAR_PROFILES={
  'person-1856096-issuer-1275168':('james-beckwith','James Beckwith','Beckwith James Eugene','916.640.1502'),
  'person-2054695-issuer-1275168':('dj-kurtze','DJ Kurtze','Kurtze Don Justin','415.259.5478'),
@@ -61,6 +64,10 @@ def validate(g,root=ROOT,today=None):
   if g['issuer_cik']!='0000887936' or norm(g['subject_name'])!='linton paul alderman':
    raise ValueError('FTI profile identity mismatch')
   reviewed_profile=extract_profile_contacts(body.decode(), 'fticonsulting.com')
+ if named and g['person_ids'][0]==RFE_FOSTER:
+  if g['issuer_cik']!='0001492298' or norm(g['subject_name'])!='foster michael j':
+   raise ValueError('RFE profile identity mismatch')
+  reviewed_profile=retrieve_reviewed_profile(RFE_FOSTER,body)['candidates']
  for r in g['routes']:
   if g['scope']=='PROFESSIONAL_PROFILE' and r['kind']!='WEBSITE':raise ValueError('A biography does not publish a contact')
   if norm(r['anchor']) not in content and norm(r['anchor']) not in raw:raise ValueError('Published route anchor missing')

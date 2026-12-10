@@ -5,6 +5,16 @@ import contacts
 from profile_contacts import extract
 
 class ReviewedProfile(unittest.TestCase):
+    def test_foster_work_email_exact_issuer_and_source(self):
+        groups = json.loads((contacts.ROOT/'reviewed-contacts.json').read_text())['groups']
+        group = next(g for g in groups if contacts.RFE_FOSTER in g['person_ids'])
+        route, = contacts.validate(group,today=date(2026,12,10))
+        self.assertEqual((route['kind'],route['person_id']),('EMAIL',contacts.RFE_FOSTER))
+        for changed in ({**group,'issuer_cik':'0000001111'},
+                        {**group,'routes':[{**group['routes'][0],'target':'guess@rfeip.com','value':'guess@rfeip.com'}]}):
+            with self.assertRaises(ValueError):
+                contacts.validate(changed,today=date(2026,12,10))
+
     def test_exact_record_and_both_field_types(self):
         groups = json.loads((contacts.ROOT/'reviewed-contacts.json').read_text())['groups']
         group = next(g for g in groups if contacts.FTI_LINTON in g['person_ids'])
