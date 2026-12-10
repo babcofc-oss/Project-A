@@ -75,8 +75,18 @@ def validate(g,root=ROOT,today=None):
    if not re.fullmatch(r'\+1\d{10}',r['target']) or re.sub(r'\D','',r['value'])!=r['target'][1:]:raise ValueError('Invalid business phone')
    if re.sub(r'\D','',r['anchor'])[-10:]!=r['target'][-10:]:raise ValueError('Phone does not match evidence')
   elif r['kind']=='EMAIL':
-   if named and (g['person_ids'][0]!='person-1243370-issuer-1090009' or r['anchor']!='Email Art'):raise ValueError('Named email not bound to published person label')
-   if r['target']!=r['value'] or (published_email(body,r['anchor']).casefold()!=r['value'].casefold() if named else r['value'].casefold() not in content) or not re.fullmatch(r'[^\s@]+@[^\s@]+\.[^\s@]+',r['target']):raise ValueError('Unverified email')
+   if named and g['person_ids'][0]=='person-2054695-issuer-1275168':
+    expected='dkurtze@fivestarbank.com'
+    if (g['issuer_cik']!='0001275168' or norm(g['subject_name'])!='kurtze don justin'
+        or r['target']!=expected or r['anchor']!=expected or expected not in body.decode().splitlines()):
+     raise ValueError('Named email not bound to Five Star profile')
+    supported=True
+   elif named:
+    if g['person_ids'][0]!='person-1243370-issuer-1090009' or r['anchor']!='Email Art':raise ValueError('Named email not bound to published person label')
+    supported=published_email(body,r['anchor']).casefold()==r['value'].casefold()
+   else:
+    supported=r['value'].casefold() in content
+   if r['target']!=r['value'] or not supported or not re.fullmatch(r'[^\s@]+@[^\s@]+\.[^\s@]+',r['target']):raise ValueError('Unverified email')
   else:raise ValueError('Unsupported contact type')
   if not r['purpose']:raise ValueError('Missing contact purpose')
  return [{**r,'scope':g['scope'],'organization':g['organization'],'classification':'VERIFIED PUBLIC FACT','person_id':g['person_ids'][0] if named else None,'subject_name':g.get('subject_name'),'confidence':'HIGH — publication / identity verified; reachability UNKNOWN','reviewed_at':g['reviewed_at'],'source_url':g['source_url'],'raw_path':g['raw_path'],'sha256':g['sha256']} for r in g['routes']]
