@@ -8,9 +8,11 @@ async function discover(catalog, {limit=10, search} = {}) {
   if (!Number.isInteger(limit) || limit < 1 || limit > 50) throw Error('limit must be 1–50');
   const records = new Map(catalog.records.map(p => [p.id,p]));
   const results = [];
-  for (const row of buildQueue(catalog).queue.slice(0,limit)) {
+  for (const row of buildQueue(catalog,new Date(catalog.validated_at),{includePartial:true}).queue.slice(0,limit)) {
     const query = [clean(row.name), clean(row.company), clean(records.get(row.id).role),
-      'work email office phone official profile contact'].filter(Boolean).join(' ');
+      row.missing_fields.includes('EMAIL')?'work email':'',
+      row.missing_fields.includes('PHONE')?'office phone':'',
+      'official profile contact'].filter(Boolean).join(' ');
     const matches = search ? await search(query) : [];
     const candidate_urls = [...new Set(matches.flatMap(match => {
       try {
@@ -19,7 +21,7 @@ async function discover(catalog, {limit=10, search} = {}) {
       } catch { return []; }
     }))].slice(0,5);
     results.push({id:row.id, issuer_cik:row.issuer_cik, priority:row.priority,
-      query, candidate_urls, state:!search ? 'SEARCH_NOT_RUN' :
+      missing_fields:row.missing_fields, query, candidate_urls, state:!search ? 'SEARCH_NOT_RUN' :
         candidate_urls.length ? 'NEEDS_SOURCE_REVIEW' : 'NO_CANDIDATE_URL'});
   }
   return results;
