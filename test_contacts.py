@@ -89,10 +89,14 @@ class ContactIntegrity(unittest.TestCase):
   groups=[g for g in json.loads((ROOT/'reviewed-contacts.json').read_text())['groups']
           if g['issuer_cik']=='0001275168']
   self.assertEqual(len(groups),3)
-  today=date(2026,12,9)
+  today=date(2026,12,10)
   for group in groups:
-   route,=contacts.validate(group,today=today)
+   route,*others=contacts.validate(group,today=today)
    self.assertEqual(route['person_id'],group['person_ids'][0])
+   if group['person_ids']==['person-2054695-issuer-1275168']:
+    self.assertEqual([(r['kind'],r['target']) for r in others],[('EMAIL','dkurtze@fivestarbank.com')])
+    guessed={**others[0],'target':'don@fivestarbank.com','value':'don@fivestarbank.com'}
+    with self.assertRaises(ValueError):contacts.validate({**group,'routes':[guessed]},today=today)
    for patch in ({'subject_name':'Different Person'},{'issuer_cik':'0000000001'},
                  {'source_url':'https://www.fivestarbank.com/meet-our-executive-leadership'}):
     with self.assertRaises(ValueError):contacts.validate({**group,**patch},today=today)
