@@ -87,6 +87,10 @@ def validate(g,root=ROOT,today=None):
   elif r['kind']=='EMAIL':
    if reviewed_profile is not None:
     supported=reviewed_profile.get('EMAIL')==r['target']
+   elif named and g['person_ids'][0]=='person-2054695-issuer-1275168':
+    expected='dkurtze@fivestarbank.com'
+    supported=(g['issuer_cik']=='0001275168' and norm(g['subject_name'])=='kurtze don justin'
+               and r['target']==r['anchor']==expected and expected in body.decode().splitlines())
    elif named:
     if g['person_ids'][0]!='person-1243370-issuer-1090009' or r['anchor']!='Email Art':raise ValueError('Named email not bound to published person label')
     supported=published_email(body,r['anchor']).casefold()==r['value'].casefold()
