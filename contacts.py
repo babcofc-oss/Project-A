@@ -7,6 +7,7 @@ from pathlib import Path
 from datetime import date
 from urllib.parse import urlparse
 from transitions import text_content
+from profile_contacts import extract as extract_profile_contacts
 ROOT=Path(__file__).resolve().parent
 AUTHORITIES={'0001280058':{'www.blackbaud.com'},'0000918965':{'www.scansource.com'},'0000857855':{'www.ucbi.com'},'0001090009':{'ir.southernfirst.com'},'0000932781':{'www.firstcommunitybankers.com'},'0001653477':{'www.ingevity.com'},'0000910638':{'www.3dsystems.com'},'Charleston Grounds Management':{'charlestongroundsmanagement.com'},'Clear Lakes and Wetland Services':{'blandlandscaping.com'}}
 NAMED_AUTHORITIES={
@@ -18,6 +19,8 @@ NAMED_AUTHORITIES={
 }
 FUSION_FOUNDER='reviewed-business-6c90c599e41eddbf0c7847ce'
 NAMED_AUTHORITIES[FUSION_FOUNDER]='https://waverly-advisors.com/people/jonathan-blau/'
+FTI_LINTON='person-1617579-issuer-887936'
+NAMED_AUTHORITIES[FTI_LINTON]='https://www.fticonsulting.com/experts/paul-linton'
 FIVE_STAR_PROFILES={
  'person-1856096-issuer-1275168':('james-beckwith','James Beckwith','Beckwith James Eugene','916.640.1502'),
  'person-2054695-issuer-1275168':('dj-kurtze','DJ Kurtze','Kurtze Don Justin','415.259.5478'),
@@ -53,6 +56,11 @@ def validate(g,root=ROOT,today=None):
  content=norm(text_content(body));raw=norm(body.decode())
  if norm(g['company_anchor']) not in content:raise ValueError('Company anchor missing')
  if named and (not g.get('subject_name') or len(g.get('identity_anchors',[]))<3 or not all(norm(a) in content for a in g['identity_anchors'])):raise ValueError('Named identity / role / company anchors missing')
+ reviewed_profile=None
+ if named and g['person_ids'][0]==FTI_LINTON:
+  if g['issuer_cik']!='0000887936' or norm(g['subject_name'])!='linton paul alderman':
+   raise ValueError('FTI profile identity mismatch')
+  reviewed_profile=extract_profile_contacts(body.decode(), 'fticonsulting.com')
  for r in g['routes']:
   if g['scope']=='PROFESSIONAL_PROFILE' and r['kind']!='WEBSITE':raise ValueError('A biography does not publish a contact')
   if norm(r['anchor']) not in content and norm(r['anchor']) not in raw:raise ValueError('Published route anchor missing')
@@ -66,6 +74,8 @@ def validate(g,root=ROOT,today=None):
      if g['subject_name']!='Jonathan Blau' or g['company']!='Fusion Family Wealth' or not any(
          r['target']=='+1'+number and norm(r['anchor'])==norm(text_content(label.encode())) for number,label in links
      ):raise ValueError('Named phone not bound to primary profile telephone link')
+    elif reviewed_profile is not None:
+     if reviewed_profile.get('PHONE')!=r['target']:raise ValueError('Phone not in reviewed person contact block')
     elif person in FIVE_STAR_PROFILES:
      _,display,filing_name,phone=FIVE_STAR_PROFILES[person]
      if (g['issuer_cik']!='0001275168' or norm(g['subject_name'])!=norm(filing_name)
@@ -75,8 +85,14 @@ def validate(g,root=ROOT,today=None):
    if not re.fullmatch(r'\+1\d{10}',r['target']) or re.sub(r'\D','',r['value'])!=r['target'][1:]:raise ValueError('Invalid business phone')
    if re.sub(r'\D','',r['anchor'])[-10:]!=r['target'][-10:]:raise ValueError('Phone does not match evidence')
   elif r['kind']=='EMAIL':
-   if named and (g['person_ids'][0]!='person-1243370-issuer-1090009' or r['anchor']!='Email Art'):raise ValueError('Named email not bound to published person label')
-   if r['target']!=r['value'] or (published_email(body,r['anchor']).casefold()!=r['value'].casefold() if named else r['value'].casefold() not in content) or not re.fullmatch(r'[^\s@]+@[^\s@]+\.[^\s@]+',r['target']):raise ValueError('Unverified email')
+   if reviewed_profile is not None:
+    supported=reviewed_profile.get('EMAIL')==r['target']
+   elif named:
+    if g['person_ids'][0]!='person-1243370-issuer-1090009' or r['anchor']!='Email Art':raise ValueError('Named email not bound to published person label')
+    supported=published_email(body,r['anchor']).casefold()==r['value'].casefold()
+   else:
+    supported=r['value'].casefold() in content
+   if r['target']!=r['value'] or not supported or not re.fullmatch(r'[^\s@]+@[^\s@]+\.[^\s@]+',r['target']):raise ValueError('Unverified email')
   else:raise ValueError('Unsupported contact type')
   if not r['purpose']:raise ValueError('Missing contact purpose')
  return [{**r,'scope':g['scope'],'organization':g['organization'],'classification':'VERIFIED PUBLIC FACT','person_id':g['person_ids'][0] if named else None,'subject_name':g.get('subject_name'),'confidence':'HIGH — publication / identity verified; reachability UNKNOWN','reviewed_at':g['reviewed_at'],'source_url':g['source_url'],'raw_path':g['raw_path'],'sha256':g['sha256']} for r in g['routes']]
