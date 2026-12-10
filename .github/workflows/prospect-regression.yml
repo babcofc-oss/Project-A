@@ -20,3 +20,5 @@ jobs:
 
       - run: node test_integrations.js
       - run: python3 -m unittest -v test_contacts
+      - run: python3 -m unittest -v test_profile_contacts
+      - run: node test_find_contact_sources.js
