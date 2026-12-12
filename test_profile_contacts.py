@@ -5,6 +5,16 @@ import contacts
 from profile_contacts import extract
 
 class ReviewedProfile(unittest.TestCase):
+    def test_urbn_board_route_is_research_only(self):
+        groups = json.loads((contacts.ROOT/'reviewed-contacts.json').read_text())['groups']
+        self.assertFalse(any(contacts.URBN_ANTOIAN in g['person_ids'] for g in groups))
+        self.assertTrue((contacts.ROOT/'contact-source-urbn-edward-antoian.txt').is_file())
+        group = {'scope':'NAMED_PROFESSIONAL','person_ids':[contacts.URBN_ANTOIAN],
+                 'reviewed_at':'2026-12-10','source_url':'https://www.urbn.com/contact-us',
+                 'issuer_cik':'0000912615','company':'URBAN OUTFITTERS INC'}
+        with self.assertRaisesRegex(ValueError, 'Board-duty route'):
+            contacts.validate(group,today=date(2026,12,10))
+
     def test_booth_direct_email_requires_exact_issuer_and_route(self):
         groups = json.loads((contacts.ROOT/'reviewed-contacts.json').read_text())['groups']
         group = next(g for g in groups if contacts.ATLAS_BOOTH in g['person_ids'])
