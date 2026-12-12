@@ -52,6 +52,7 @@ def validate(g,root=ROOT,today=None):
  if g['scope'] not in ('COMPANY_CHANNEL','ACQUIRER_CHANNEL','NAMED_PROFESSIONAL','PROFESSIONAL_PROFILE'):raise ValueError('Unsupported direct-person assertion')
  url=urlparse(g['source_url']);key=g['issuer_cik'] or g['company']
  named=g['scope'] in ('NAMED_PROFESSIONAL','PROFESSIONAL_PROFILE')
+ if named and g['person_ids']==[URBN_ANTOIAN] and g['scope']=='NAMED_PROFESSIONAL':raise ValueError('Board-duty route is not a general professional contact')
  if named:
   if len(g.get('person_ids',[]))!=1 or NAMED_AUTHORITIES.get(g['person_ids'][0])!=g['source_url']:raise ValueError('Unapproved person / primary profile binding')
  elif url.scheme!='https' or url.username or url.password or url.hostname not in AUTHORITIES.get(key,set()):raise ValueError('Wrong contact authority')
