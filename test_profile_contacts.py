@@ -5,6 +5,15 @@ import contacts
 from profile_contacts import extract
 
 class ReviewedProfile(unittest.TestCase):
+    def test_urbn_named_board_route_rejects_colleague(self):
+        groups = json.loads((contacts.ROOT/'reviewed-contacts.json').read_text())['groups']
+        group = next(g for g in groups if contacts.URBN_ANTOIAN in g['person_ids'])
+        route, = contacts.validate(group,today=date(2026,12,10))
+        self.assertEqual((route['person_id'],route['kind']),(contacts.URBN_ANTOIAN,'EMAIL'))
+        for changes in ({'subject_name':'Another Director'},{'issuer_cik':'0000000001'}):
+            with self.assertRaises(ValueError):
+                contacts.validate({**group,**changes},today=date(2026,12,10))
+
     def test_booth_direct_email_requires_exact_issuer_and_route(self):
         groups = json.loads((contacts.ROOT/'reviewed-contacts.json').read_text())['groups']
         group = next(g for g in groups if contacts.ATLAS_BOOTH in g['person_ids'])
