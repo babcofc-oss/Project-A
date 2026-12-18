@@ -1,0 +1,90 @@
+<?xml version="1.0"?>
+<ownershipDocument>
+
+    <schemaVersion>X0609</schemaVersion>
+
+    <documentType>4</documentType>
+
+    <periodOfReport>2026-12-15</periodOfReport>
+
+    <issuer>
+        <issuerCik>0000720005</issuerCik>
+        <issuerName>RAYMOND JAMES FINANCIAL INC</issuerName>
+        <issuerTradingSymbol>RJF</issuerTradingSymbol>
+        <issuerForeignTradingSymbol></issuerForeignTradingSymbol>
+    </issuer>
+
+    <reportingOwner>
+        <reportingOwnerId>
+            <rptOwnerCik>0001806224</rptOwnerCik>
+            <rptOwnerName>Weatherford William</rptOwnerName>
+        </reportingOwnerId>
+        <reportingOwnerAddress>
+            <rptOwnerNonUSAddressFlag>false</rptOwnerNonUSAddressFlag>
+            <rptOwnerStreet1>880 CARILLON PARKWAY</rptOwnerStreet1>
+            <rptOwnerStreet2></rptOwnerStreet2>
+            <rptOwnerCity>ST. PETERSBURG</rptOwnerCity>
+            <rptOwnerState>FL</rptOwnerState>
+            <rptOwnerZipCode>33716</rptOwnerZipCode>
+            <rptOwnerStateDescription></rptOwnerStateDescription>
+        </reportingOwnerAddress>
+        <reportingOwnerRelationship>
+            <isDirector>1</isDirector>
+        </reportingOwnerRelationship>
+    </reportingOwner>
+
+    <aff10b5One>0</aff10b5One>
+
+    <nonDerivativeTable>
+        <nonDerivativeTransaction>
+            <securityTitle>
+                <value>Common Stock</value>
+            </securityTitle>
+            <transactionDate>
+                <value>2026-12-15</value>
+            </transactionDate>
+            <transactionCoding>
+                <transactionFormType>4</transactionFormType>
+                <transactionCode>A</transactionCode>
+                <equitySwapInvolved>0</equitySwapInvolved>
+            </transactionCoding>
+            <transactionAmounts>
+                <transactionShares>
+                    <value>232.0000</value>
+                    <footnoteId id="F1"/>
+                </transactionShares>
+                <transactionPricePerShare>
+                    <value>0.0000</value>
+                </transactionPricePerShare>
+                <transactionAcquiredDisposedCode>
+                    <value>A</value>
+                </transactionAcquiredDisposedCode>
+            </transactionAmounts>
+            <postTransactionAmounts>
+                <sharesOwnedFollowingTransaction>
+                    <value>232.0000</value>
+                    <footnoteId id="F2"/>
+                </sharesOwnedFollowingTransaction>
+            </postTransactionAmounts>
+            <ownershipNature>
+                <directOrIndirectOwnership>
+                    <value>D</value>
+                </directOrIndirectOwnership>
+            </ownershipNature>
+        </nonDerivativeTransaction>
+    </nonDerivativeTable>
+
+    <derivativeTable></derivativeTable>
+
+    <footnotes>
+        <footnote id="F1">Consists of a grant of Deferred Restricted Stock Units (&quot;DRSUs&quot;) as part of compensation for service on the registrant's Board of Directors. Upon vesting, the DRSUs convert to the right to receive shares of common stock on a one-to-one basis, together with accrued cash in lieu of dividends. The DRSUs vest at the date of the next succeeding annual shareholders meeting following the grant date, but no later than March 15 of the calendar year following grant. Pursuant to an irrevocable election by the reporting person, settlement of the DRSUs will be deferred following vesting until the date the reporting person terminates his or her service on the Board of Directors.</footnote>
+        <footnote id="F2">Includes DRSUs.</footnote>
+    </footnotes>
+
+    <remarks>This Form 4 reports the grant of DRSUs under the issuer's Amended and Restated 2012 Stock Incentive Plan. The award represents a prorated portion of the annual grant to the registrant's directors for part-year service on the Board of Directors.</remarks>
+
+    <ownerSignature>
+        <signatureName>/s/ William Weatherford by Jonathan J. Doyle as Attorney-in-Fact</signatureName>
+        <signatureDate>2026-12-16</signatureDate>
+    </ownerSignature>
+</ownershipDocument>

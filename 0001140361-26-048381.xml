@@ -1,0 +1,122 @@
+<?xml version="1.0"?>
+<ownershipDocument>
+
+    <schemaVersion>X0609</schemaVersion>
+
+    <documentType>4</documentType>
+
+    <periodOfReport>2026-12-14</periodOfReport>
+
+    <issuer>
+        <issuerCik>0002082119</issuerCik>
+        <issuerName>KRAKacquisition Corp</issuerName>
+        <issuerTradingSymbol>KRAQ</issuerTradingSymbol>
+        <issuerForeignTradingSymbol></issuerForeignTradingSymbol>
+    </issuer>
+
+    <reportingOwner>
+        <reportingOwnerId>
+            <rptOwnerCik>0002092123</rptOwnerCik>
+            <rptOwnerName>TANUKU RAVIKANT</rptOwnerName>
+        </reportingOwnerId>
+        <reportingOwnerAddress>
+            <rptOwnerNonUSAddressFlag>false</rptOwnerNonUSAddressFlag>
+            <rptOwnerStreet1>C/O KRAKACQUISITION CORP</rptOwnerStreet1>
+            <rptOwnerStreet2>1455 ADAMS DR #1630</rptOwnerStreet2>
+            <rptOwnerCity>MENLO PARK</rptOwnerCity>
+            <rptOwnerState>CA</rptOwnerState>
+            <rptOwnerZipCode>94025</rptOwnerZipCode>
+            <rptOwnerStateDescription></rptOwnerStateDescription>
+        </reportingOwnerAddress>
+        <reportingOwnerRelationship>
+            <isDirector>true</isDirector>
+            <isOfficer>true</isOfficer>
+            <isTenPercentOwner>false</isTenPercentOwner>
+            <isOther>false</isOther>
+            <officerTitle>Chief Executive Officer</officerTitle>
+        </reportingOwnerRelationship>
+    </reportingOwner>
+
+    <aff10b5One>false</aff10b5One>
+
+    <derivativeTable>
+        <derivativeTransaction>
+            <securityTitle>
+                <value>Class B Ordinary Shares</value>
+                <footnoteId id="F1"/>
+            </securityTitle>
+            <conversionOrExercisePrice>
+                <footnoteId id="F2"/>
+                <footnoteId id="F3"/>
+            </conversionOrExercisePrice>
+            <transactionDate>
+                <value>2026-12-14</value>
+            </transactionDate>
+            <deemedExecutionDate>
+                <footnoteId id="F2"/>
+                <footnoteId id="F3"/>
+            </deemedExecutionDate>
+            <transactionCoding>
+                <transactionFormType>4</transactionFormType>
+                <transactionCode>J</transactionCode>
+                <equitySwapInvolved>false</equitySwapInvolved>
+                <footnoteId id="F2"/>
+                <footnoteId id="F3"/>
+            </transactionCoding>
+            <transactionAmounts>
+                <transactionShares>
+                    <value>0</value>
+                </transactionShares>
+                <transactionPricePerShare>
+                    <footnoteId id="F1"/>
+                </transactionPricePerShare>
+                <transactionAcquiredDisposedCode>
+                    <value>A</value>
+                </transactionAcquiredDisposedCode>
+            </transactionAmounts>
+            <exerciseDate>
+                <footnoteId id="F1"/>
+            </exerciseDate>
+            <expirationDate>
+                <footnoteId id="F1"/>
+            </expirationDate>
+            <underlyingSecurity>
+                <underlyingSecurityTitle>
+                    <value>Class A Ordinary Shares</value>
+                </underlyingSecurityTitle>
+                <underlyingSecurityShares>
+                    <value>8505000</value>
+                    <footnoteId id="F1"/>
+                </underlyingSecurityShares>
+            </underlyingSecurity>
+            <postTransactionAmounts>
+                <sharesOwnedFollowingTransaction>
+                    <value>8505000</value>
+                    <footnoteId id="F4"/>
+                </sharesOwnedFollowingTransaction>
+            </postTransactionAmounts>
+            <ownershipNature>
+                <directOrIndirectOwnership>
+                    <value>I</value>
+                </directOrIndirectOwnership>
+                <natureOfOwnership>
+                    <value>NCTK Sponsor LLC</value>
+                    <footnoteId id="F2"/>
+                    <footnoteId id="F3"/>
+                </natureOfOwnership>
+            </ownershipNature>
+        </derivativeTransaction>
+    </derivativeTable>
+
+    <footnotes>
+        <footnote id="F1">The Class B Ordinary Shares will automatically convert into the Issuer's Class A Ordinary Shares at the time of the Issuer's initial business combination on a one-for-one basis, subject to adjustment, as described under the heading &quot;Description of Securities&quot; in the Issuer's registration statement on Form S-1 (File No. 333-292681) and have no expiration date.</footnote>
+        <footnote id="F2">This Form 4 is filed in connection with a reorganization completed by NCTK Sponsor LLC, a Delaware limited liability company (the &quot;Sponsor&quot;), pursuant to which, among other things, (a) the Sponsor redeemed all of the Class A units of the Sponsor owned by Payward, Inc. (d/b/a Kraken) (&quot;Kraken&quot;) (the &quot;Redemption&quot;), (b) in consideration for the Redemption, the Sponsor transferred to Kraken 750,000 of Issuer's private placement warrants, and (c) Kraken sold all of the Class B units of the Sponsor owned by Kraken to NC Sponsor 2 LLC, a Delaware limited liability company, for an aggregate purchase price of $8,333, as described in more detail in Issuer's Current Report on Form 8-K filed with the Securities and Exchange Commission on December 15, 2026. The Reporting Person did not personally acquire or dispose of any of the Issuer's securities.</footnote>
+        <footnote id="F3">The Reporting Person is one of two members of the Sponsor's Board of Managers and may therefore be deemed to be a beneficial owner of the securities held by the Sponsor. The Reporting Person disclaims any beneficial ownership of the securities held by the Sponsor, other than to the extent of any pecuniary interest the Reporting Person may have therein, directly or indirectly.</footnote>
+        <footnote id="F4">Does not include warrants to purchase 1,500,000 Class A Ordinary Shares since these are not exercisable within 60 days of the date hereof.</footnote>
+    </footnotes>
+
+    <ownerSignature>
+        <signatureName>/s/Tanuku Ravikant</signatureName>
+        <signatureDate>2026-12-16</signatureDate>
+    </ownerSignature>
+</ownershipDocument>
