@@ -1,0 +1,165 @@
+/* Presentation only. Palette tokens, app bindings and data remain unchanged. */
+.mocean-preview {
+  background: radial-gradient(ellipse at 50% 5%, var(--panel2), transparent 50rem), var(--bg);
+}
+.mocean-preview .shell { display: block; }
+.mocean-preview .side {
+  position: relative;
+  top: auto;
+  height: auto;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  max-width: 1440px;
+  margin: 18px auto 0;
+  width: calc(100% - 48px);
+  padding: 9px 12px 9px 18px;
+  border: 1px solid var(--line-strong);
+  border-radius: 18px;
+  background: var(--panel);
+  box-shadow: 0 12px 32px #0003;
+}
+.mocean-preview .brandline { flex: none; }
+.mocean-preview .brand { letter-spacing: .12em; }
+.mocean-preview .sub {
+  margin: 0;
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: .07em;
+}
+.mocean-preview .nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  margin: 0 0 0 auto;
+  gap: 2px;
+}
+.mocean-preview .nav button {
+  padding: 8px 8px;
+  text-align: center;
+  white-space: nowrap;
+  border-radius: 999px;
+  font-size: 12px;
+}
+.mocean-preview .nav button::before { content: none; }
+.mocean-preview .pilot-nav {
+  margin: 0 0 0 4px;
+  padding: 11px 15px;
+  border-radius: 999px;
+  background: var(--green);
+  border-color: transparent;
+  color: var(--bg);
+  white-space: nowrap;
+}
+.mocean-preview .main {
+  max-width: 1280px;
+  padding: 0 clamp(16px, 3.25vw, 44px) 48px;
+}
+.mocean-preview #radar.top {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 18px;
+  min-height: 430px;
+  margin: 0;
+  padding: 46px 16px 27px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  text-align: center;
+}
+.mocean-preview #radar.top::after { content: none; }
+.mocean-preview .hero-copy { display: grid; justify-items: center; max-width: 780px; }
+.mocean-preview .h1 {
+  max-width: none;
+  margin: 12px 0 0;
+  font-size: clamp(38px, 6.1vw, 82px);
+  line-height: 1;
+  letter-spacing: -.066em;
+  font-weight: 680;
+}
+.mocean-preview .product-line { max-width: 48ch; margin: 16px 0 0; }
+.mocean-preview .hero-actions { justify-content: center; gap: 10px; margin-top: 20px; }
+.mocean-preview .cta { border-radius: 999px; }
+.mocean-preview .text-cta {
+  padding: 11px 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  min-height: 44px;
+  text-decoration: none;
+}
+.mocean-preview .text-cta:hover { background: var(--panel2); }
+.mocean-preview .trust-row { display: flex; justify-content: center; margin: 18px 0 0; gap: 6px; }
+.mocean-preview .trust-row span { color: var(--muted); white-space: nowrap; }
+.mocean-preview .signal-prism {
+  position: absolute;
+  z-index: 0;
+  bottom: -85px;
+  right: -58px;
+  width: min(43vw, 520px);
+  opacity: .58;
+  pointer-events: none;
+}
+.mocean-preview #radar .search {
+  margin: 0 !important;
+  width: min(100%, 430px);
+  max-width: none;
+  border-radius: 999px;
+  background: var(--panel);
+  font-size: 16px;
+}
+.mocean-preview .product-proof { margin: 0 0 14px; border-radius: 18px; background: var(--panel); }
+.mocean-preview .product-proof article { min-width: 0; gap: 12px; }
+.mocean-preview .product-proof b { color: var(--green-soft); font-size: 16px; }
+.mocean-preview .product-proof span { color: var(--muted); }
+.mocean-preview .market-search {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  gap: 10px clamp(16px, 3vw, 44px);
+  background: linear-gradient(110deg, var(--panel2), var(--panel)) !important;
+  border-radius: 22px;
+}
+.mocean-preview .market-search .zip-search { grid-template-columns: minmax(0,1fr) minmax(90px,.65fr) auto; }
+.mocean-preview .market-search-copy h2 { font-size: clamp(20px, 2.4vw, 28px) !important; }
+.mocean-preview .market-search>#zipStatus { grid-column: 2; }
+.mocean-preview .card, .mocean-preview .metric { border-radius: 18px; }
+.mocean-preview .metric::after { border-radius: 22%; transform: rotate(30deg); }
+.mocean-preview .side button:focus-visible, .mocean-preview .text-cta:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+@media (max-width: 1200px) {
+  .mocean-preview .side { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 4px 12px; }
+  .mocean-preview .brandline { grid-column: 1 / -1; }
+  .mocean-preview .mobile-menu { display: block; }
+  .mocean-preview .side .nav { display: none; }
+  .mocean-preview .side.nav-open .nav {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(3, minmax(0,1fr));
+    justify-content: stretch;
+    gap: 4px;
+    margin: 6px 0 0;
+  }
+  .mocean-preview .nav button { text-align: left; white-space: normal; padding-left: 10px; }
+  .mocean-preview .pilot-nav { grid-column: 1/-1; margin: 4px 0; text-align: center; }
+}
+@media (max-width: 850px) {
+  .mocean-preview .side { width: calc(100% - 32px); margin-top: 12px; }
+  .mocean-preview #radar.top { min-height: 0; padding: 32px 0 22px; gap: 15px; }
+  .mocean-preview .signal-prism { right: -85px; bottom: -34px; min-width: 280px; opacity: .26; }
+  .mocean-preview .product-line { max-width: 38ch; font-size: 14px; }
+  .mocean-preview .product-proof { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .mocean-preview .product-proof article { grid-template-columns: 1fr; gap: 5px; padding: 12px 8px; border-bottom: 0; border-right: 1px solid var(--line); }
+  .mocean-preview .product-proof span { font-size: 11px; }
+  .mocean-preview .market-search .zip-search { grid-template-columns: minmax(0,1fr) minmax(0,.75fr); }
+  .mocean-preview .market-search .zip-search button { grid-column: 1/-1; }
+  .mocean-preview .market-search input { font-size: 16px; }
+}
+@media (max-width: 470px) {
+  .mocean-preview .hero-actions .cta, .mocean-preview .hero-actions .text-cta { width: auto; font-size: 12px; padding-inline: 13px; }
+  .mocean-preview .trust-row span { padding: 5px 6px; font-size: 8px; }
+  .mocean-preview .side.nav-open .nav { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mocean-preview .cta, .mocean-preview .lead, .mocean-preview .nav button { transition: none; }
+  .mocean-preview .lead:hover, .mocean-preview .cta:hover, .mocean-preview .pilot-nav:hover { transform: none; }
+}
