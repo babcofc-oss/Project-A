@@ -26,6 +26,8 @@ RFE_FOSTER='person-1145246-issuer-1492298'
 NAMED_AUTHORITIES[RFE_FOSTER]='https://www.rfeip.com/peoples/michael-foster/'
 ATLAS_BOOTH='person-1451612-issuer-1815442'
 NAMED_AUTHORITIES[ATLAS_BOOTH]='https://www.forbes.com/sites/brucebooth/'
+EPAM_SHEKHTER='person-1662857-issuer-1352010'
+NAMED_AUTHORITIES[EPAM_SHEKHTER]='https://investors.epam.com/files/doc_downloads/2026/EPAM_Elaina-Shekhter-Bio-March_2026.pdf'
 FIVE_STAR_PROFILES={
  'person-1856096-issuer-1275168':('james-beckwith','James Beckwith','Beckwith James Eugene','916.640.1502'),
  'person-2054695-issuer-1275168':('dj-kurtze','DJ Kurtze','Kurtze Don Justin','415.259.5478'),
@@ -106,6 +108,13 @@ def validate(g,root=ROOT,today=None):
     expected='dkurtze@fivestarbank.com'
     supported=(g['issuer_cik']=='0001275168' and norm(g['subject_name'])=='kurtze don justin'
                and r['target']==r['anchor']==expected and expected in body.decode().splitlines())
+   elif named and g['person_ids'][0]==EPAM_SHEKHTER:
+    lines=body.decode().splitlines()
+    expected='Elaina_Shekhter@epam.com'
+    supported=(g['issuer_cik']=='0001352010' and g['company']=='EPAM Systems, Inc.'
+               and norm(g['subject_name'])=='shekhter elaina' and r['target']==r['anchor']==expected
+               and len(lines)>=8 and lines[4:8]==['Elaina Shekhter',
+                    'Chief Strategy & Transformation Officer, SVP','CONTACT',expected])
    elif named:
     if g['person_ids'][0]!='person-1243370-issuer-1090009' or r['anchor']!='Email Art':raise ValueError('Named email not bound to published person label')
     supported=published_email(body,r['anchor']).casefold()==r['value'].casefold()
