@@ -25,6 +25,9 @@ by the employer can supply a separately reviewed email. Retain only approved
 identity fields and the work email; exclude mobile numbers and unrelated fields
 from excerpts. Do not count generic
 switchboards, board-duty routes or stale filings as current person contacts.
+An office line with a published, person-specific extension can qualify when
+the exact extension is verified on the employer's named profile. The base
+number alone never inherits that verification.
 
 For a batch of reviewed employer cards, run
 `python3 retrieve_profile_contacts.py --reviewed-cards bindings.json`.
@@ -35,6 +38,23 @@ published on the card, after checking current role and issuer relationship.
 The batch reads local snapshots only, checks the named profile links to the
 same-host card, and emits review candidates or visible rejects. Do not commit
 full cards or candidate output. A candidate is not a verified contact or consent.
+
+If a profile has no card, `--reviewed-markup bindings.json` checks a
+same-employer profile snapshot for a work email explicitly published on its
+JSON-LD Person record. Use the same binding identity fields, with `organization`
+set to the current employer name; card fields are not used. Reject organization
+emails, ambiguous people, outdated roles, personal domains and guessed emails.
+
+For approved data sources, `node scripts/evaluate-contact-waterfall.js private.json`
+scores overlapping vendor exports in order on one frozen cohort. The JSON
+contains `asOf`, `cohort` (the benchmark's sample, including issuer and
+missing fields), ordered `providers`, `bindings`, `candidates`, and
+`decisions` as exercised in `test_contact_waterfall.js`. Independently review
+an exact public employer source and retain its evidence privately before
+recording a confirmed decision. A vendor match, provider deliverability label,
+or two vendors agreeing does not verify the contact. Unconfirmed and conflicting
+routes cannot increase coverage. Use only permitted exports; do not upload or
+commit the input file or treat it as permission to publish or contact anyone.
 
 Measure lift on a pinned cohort rather than comparing changing totals:
 `node scripts/contact-review-queue.js --compare before.json after.json --recent-only`.

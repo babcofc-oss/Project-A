@@ -106,8 +106,12 @@ def validate(g,root=ROOT,today=None):
          or norm(display) not in content or r['anchor']!=phone):
       raise ValueError('Named phone not bound to Five Star profile')
     elif person!='person-1243370-issuer-1090009' or not norm(r['anchor']).startswith('call art '):raise ValueError('Named phone not bound to published person label')
-   if not re.fullmatch(r'\+1\d{10}',r['target']) or re.sub(r'\D','',r['value'])!=r['target'][1:]:raise ValueError('Invalid business phone')
-   if re.sub(r'\D','',r['anchor'])[-10:]!=r['target'][-10:]:raise ValueError('Phone does not match evidence')
+   base,sep,extension=r['target'].partition(';ext=')
+   if sep and (not named or g['person_ids'][0]!=RFE_FOSTER or not re.fullmatch(r'\d{1,8}',extension)):
+    raise ValueError('Extension is not bound to a reviewed named profile')
+   if not re.fullmatch(r'\+1\d{10}',base) or re.sub(r'\D','',r['value'])!=base[1:]+extension:
+    raise ValueError('Invalid business phone')
+   if not re.sub(r'\D','',r['anchor']).endswith(base[-10:]+extension):raise ValueError('Phone does not match evidence')
   elif r['kind']=='EMAIL':
    if reviewed_profile is not None:
     supported=reviewed_profile.get('EMAIL')==r['target']
