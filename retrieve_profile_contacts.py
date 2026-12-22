@@ -12,7 +12,7 @@ from pathlib import Path
 import re
 from urllib.request import Request, HTTPRedirectHandler, build_opener
 
-from profile_contacts import extract
+from profile_contacts import extract, linked_card_candidates
 from transitions import text_content
 
 MAX_BYTES = 1_000_000
@@ -124,12 +124,42 @@ def fetch(person_id):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('person_id',choices=sorted(PROFILES))
+    parser.add_argument('person_id',nargs='?')
     parser.add_argument('--snapshot',type=Path,help='Replay a previously saved employer HTML file')
+    parser.add_argument('--reviewed-cards',type=Path,help='Run a local, reviewer-bound list of profile/card snapshots')
     args=parser.parse_args()
-    if args.snapshot:
-        with args.snapshot.open('rb') as f:
-            body=f.read(MAX_BYTES+1)
+    if args.reviewed_cards:
+        if args.person_id or args.snapshot:
+            parser.error('--reviewed-cards takes no other inputs')
+        def read(path):
+            with Path(path).open('rb') as handle:
+                contents=handle.read(MAX_BYTES+1)
+            if len(contents)>MAX_BYTES:raise ValueError('Snapshot exceeds byte limit')
+            return contents
+        rows=json.loads(read(args.reviewed_cards))
+        if not isinstance(rows,list) or not 1<=len(rows)<=200:parser.error('Expected 1–200 reviewed bindings')
+        if len({row['person_id'] for row in rows})!=len(rows):parser.error('Duplicate reviewed person')
+        def verify_row(row):
+            profile=read(row['profile_path'])
+            card=read(row['card_path'])
+            result=linked_card_candidates(profile.decode('utf-8-sig'),row['profile_url'],
+                card.decode('utf-8-sig'),row['card_url'],name=row['name'],organization=row['organization'],
+                title=row['title'],domain=row['domain'],company_phones=row.get('company_phones',[]))
+            return {**result,'person_id':row['person_id'],'profile_sha256':hashlib.sha256(profile).hexdigest(),
+                    'source_sha256':hashlib.sha256(card).hexdigest()}
+        output=[]
+        for row in rows:
+            try:
+                output.append(verify_row(row))
+            except (ValueError,OSError,KeyError) as error:
+                output.append({'person_id':row['person_id'],'state':'REJECTED','reason':type(error).__name__})
+        print(json.dumps(output,indent=2))
+        if any(item['state']=='REJECTED' for item in output):raise SystemExit(1)
     else:
-        body=fetch(args.person_id)
-    print(json.dumps(retrieve(args.person_id,body),indent=2))
+        if args.person_id not in PROFILES:parser.error('A known person_id is required')
+        if args.snapshot:
+            with args.snapshot.open('rb') as f:
+                body=f.read(MAX_BYTES+1)
+        else:
+            body=fetch(args.person_id)
+        print(json.dumps(retrieve(args.person_id,body),indent=2))

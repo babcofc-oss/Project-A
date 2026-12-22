@@ -1,6 +1,6 @@
 'use strict';
 const assert = require('node:assert/strict');
-const {buildQueue} = require('./scripts/contact-review-queue');
+const {buildQueue,measureLift} = require('./scripts/contact-review-queue');
 const event = date => ({date, classification: 'LIQUIDITY',
   source_url: 'https://www.sec.gov/example', sha256: 'a'.repeat(64)});
 const row = (id, date) => ({id, events: [event(date)]});
@@ -24,4 +24,18 @@ const partial=buildQueue(catalog,new Date(catalog.validated_at),{includePartial:
 assert.deepEqual(partial.queue.find(x=>x.id==='verified').missing_fields,['EMAIL']);
 assert.deepEqual(partial.queue.find(x=>x.id==='wrong-person').missing_fields,['EMAIL','PHONE']);
 assert.throws(() => buildQueue({...catalog, records: [catalog.records[0], catalog.records[0]]}), /duplicate/);
+const workEmail={...named,kind:'EMAIL',target:'work@example.com'};
+const withBoth=structuredClone(catalog);
+withBoth.records.find(p=>p.id==='verified').contacts.routes.push(workEmail);
+withBoth.records.find(p=>p.id==='wrong-person').contacts.routes.push({...workEmail,person_id:'wrong-person'});
+withBoth.records.push({...row('new', '2026-12-08'),contacts:{routes:[{...workEmail,person_id:'new'}]}});
+const lift=measureLift(catalog,withBoth,{recentOnly:true});
+assert.equal(lift.cohort,3);
+assert.deepEqual(lift.baseline,{any:1,both:0});
+assert.deepEqual(lift.candidate,{any:2,both:1});
+assert.deepEqual(lift.met,{any:false,both:false});
+withBoth.records.find(p=>p.id==='verified').issuer_cik='wrong-issuer';
+assert.deepEqual(measureLift(catalog,withBoth).candidate,{any:1,both:0});
+withBoth.validated_at='2026-01-01';
+assert.throws(()=>measureLift(catalog,withBoth),/timestamp/);
 console.log('Contact review queue checks passed');

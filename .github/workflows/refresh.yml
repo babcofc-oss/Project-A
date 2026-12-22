@@ -58,28 +58,7 @@ jobs:
           key: sec-national-raw-v1-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Report company-route changes for provenance review
         if: steps.refresh.outcome == 'success'
-        run: |
-          node <<'NODE'
-          const fs = require('node:fs');
-          const {execFileSync} = require('node:child_process');
-          const api = require('./contacts');
-          const asOf = new Date('2026-10-05T12:00:00Z'); // Match the legacy gate exactly.
-          const before = JSON.parse(execFileSync('git', ['show', 'HEAD:catalog.json'], {maxBuffer: 64 * 1024 * 1024}));
-          const after = JSON.parse(fs.readFileSync('catalog.json', 'utf8'));
-          const previous = new Set(before.records.filter(p => api.matches(p, 'company', asOf)).map(p => p.id));
-          const current = after.records.filter(p => api.matches(p, 'company', asOf));
-          console.log(JSON.stringify({
-            before: previous.size, after: current.length,
-            added: current.filter(p => !previous.has(p.id)).map(p => ({
-              id: p.id, issuer_cik: p.issuer_cik,
-              routes: api.routes(p, asOf).map(r => ({
-                scope: r.scope, kind: r.kind, organization: r.organization,
-                source_url: r.source_url, raw_path: r.raw_path,
-                reviewed_at: r.reviewed_at, sha256: r.sha256
-              }))
-            }))
-          }, null, 2));
-          NODE
+        run: node scripts/company-route-diagnostic.js catalog.json
       - name: Verify retained evidence and priority rules
         if: steps.refresh.outcome == 'success'
         run: |

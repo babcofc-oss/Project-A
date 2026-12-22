@@ -26,6 +26,22 @@ identity fields and the work email; exclude mobile numbers and unrelated fields
 from excerpts. Do not count generic
 switchboards, board-duty routes or stale filings as current person contacts.
 
+For a batch of reviewed employer cards, run
+`python3 retrieve_profile_contacts.py --reviewed-cards bindings.json`.
+Each private binding contains `person_id`, `name`, `organization`, `title`,
+`domain`, `profile_url`, `profile_path`, `card_url`, `card_path`, and any
+known `company_phones` to exclude. Use the exact organization and title as
+published on the card, after checking current role and issuer relationship.
+The batch reads local snapshots only, checks the named profile links to the
+same-host card, and emits review candidates or visible rejects. Do not commit
+full cards or candidate output. A candidate is not a verified contact or consent.
+
+Measure lift on a pinned cohort rather than comparing changing totals:
+`node scripts/contact-review-queue.js --compare before.json after.json --recent-only`.
+This separately tracks profiles with any named professional channel and both
+channels. Additional triggers cannot inflate the result; a missing baseline
+profile does not count as a success.
+
 Keep contact evidence separate from permission. The public catalog must not
 contain personal email addresses, personal phone numbers, or permission records.
 A future private CRM flow can accept a consumer's preferred contact channel
