@@ -44,7 +44,8 @@ async function discover(catalog, {limit=10, search, affiliations={}, zip, radius
       ? [clean(row.name),affiliationName,targetFields,'official staff profile'].join(' ')
       : [clean(row.name),clean(row.company),'current employer executive biography board affiliation'].join(' ');
     const organization = affiliationSource ? affiliationName : clean(row.company);
-    const queries = [...new Set([query,followup,...row.missing_fields.map(kind =>
+    const bioQuery=[clean(row.name),organization,'leadership biography contact filetype:pdf'].join(' ');
+    const queries = [...new Set([query,followup,bioQuery,...row.missing_fields.map(kind =>
       [clean(row.name), organization, kind==='EMAIL'?'work email':'direct office phone', 'official staff directory'].join(' ')
     )])];
     const matches = search ? await Promise.all(queries.map(q => search(q))) : [];

@@ -10,7 +10,10 @@ node scripts/find-contact-sources.js catalog.json 10 --zip 18901 --radius 50 --r
 
 This dry run is free and does not search the web. With the existing authorized
 search credential, `--search` looks up the queries. Separate queries for missing
-work email and office phone can surface different official sources. A result URL
+work email and office phone can surface different official sources. The worklist
+also searches for downloadable leadership biographies: open the issuer's
+leadership page to confirm it links to the PDF, then compare any displayed phone
+with the issuer's headquarters number. A result URL
 is a research lead, not an approval. A reviewer checks exact person, issuer,
 current role, provenance, published purpose and recency. Do not count generic
 switchboards, board-duty routes or stale filings as current person contacts.

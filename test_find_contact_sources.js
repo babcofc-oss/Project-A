@@ -16,6 +16,7 @@ const catalog={validated_at:'2026-12-10T20:00:00Z',records:[{
   assert.equal(rows[0].state,'NEEDS_SOURCE_REVIEW');
   assert.ok(rows[0].queries.some(q=>/work email official staff directory/.test(q)));
   assert.ok(rows[0].queries.some(q=>/direct office phone official staff directory/.test(q)));
+  assert.ok(rows[0].queries.some(q=>/leadership biography contact filetype:pdf/.test(q)));
   assert.equal(rows[0].trigger_date,'2026-12-09');
   assert.ok(!JSON.stringify(rows).includes('unverified@example.com'));
   const verified=await discover(catalog,{affiliations:{'person-1':{
