@@ -203,16 +203,6 @@
               advisors can inspect, prioritize and carry into a better planning
               conversation.
             </p>
-            <div class="hero-actions">
-              <button class="cta" id="demoResearch">
-                Explore a verified prospect ↗
-              </button>
-              <a class="text-cta" href="pilot.html">See the firm pilot</a>
-            </div>
-            <div class="trust-row" aria-label="Product safeguards">
-              <span>SEC-sourced</span><span>Person-resolved</span
-              ><span>Audit-ready evidence</span>
-            </div>
           </div>
           <svg class="signal-prism" viewBox="0 0 520 390" aria-hidden="true" focusable="false">
             <defs>
@@ -239,48 +229,17 @@
               <path d="m66 239 260-36 133 21M273 31l53 172-76 154" fill="none"/>
             </g>
             <g fill="#9af2ca"><circle cx="326" cy="203" r="4"/><circle cx="111" cy="254" r="3"/><circle cx="371" cy="257" r="3"/></g>
-          </svg
-          ><input
-            type="search"
-            id="search"
-            class="search"
-            aria-label="Search prospects"
-            placeholder="Search name, company, or event…"
-          />
+          </svg>
         </header>
-        <section class="product-proof" aria-label="MOCEAN workflow">
-          <article>
-            <b>01</b>
-            <div>
-              <strong>Detect</strong
-              ><span>Surface public events with planning relevance.</span>
-            </div>
-          </article>
-          <article>
-            <b>02</b>
-            <div>
-              <strong>Verify</strong
-              ><span>Resolve the person, issuer and primary source.</span>
-            </div>
-          </article>
-          <article>
-            <b>03</b>
-            <div>
-              <strong>Prepare</strong
-              ><span>Export facts, unknowns and next questions.</span>
-            </div>
-          </article>
-        </section>
         <section
           class="card market-search"
           aria-labelledby="market-search-title"
         >
           <div class="market-search-copy">
             <div class="eyebrow">TERRITORY SEARCH</div>
-            <h2 id="market-search-title">Start with a market you know.</h2>
+            <h2 id="market-search-title">Search by U.S. ZIP code</h2>
             <p>
-              Search the current sourced snapshot by ZIP radius. Empty results
-              mean no matching reviewed evidence—not no opportunity.
+              Look for reviewed records within your radius.
             </p>
           </div>
           <div class="controls zip-search">
@@ -310,6 +269,33 @@
           <p class="note" id="zipStatus" role="status" aria-live="polite">
             Enter a ZIP code and radius to find nearby prospects.
           </p>
+          <a class="market-results-link" href="#prospects">Go to search results ↓</a>
+        </section>
+        <div class="hero-actions landing-actions">
+          <button class="cta secondary" id="demoResearch">
+            Inspect a sourced example ↗
+          </button>
+          <a class="text-cta" href="pilot.html">See the firm pilot</a>
+        </div>
+        <section class="product-proof" aria-label="MOCEAN workflow">
+          <article>
+            <b>01</b>
+            <div>
+              <strong>Detect</strong><span>Find public disclosures worth reviewing.</span>
+            </div>
+          </article>
+          <article>
+            <b>02</b>
+            <div>
+              <strong>Verify</strong><span>Check the person, issuer, and primary source.</span>
+            </div>
+          </article>
+          <article>
+            <b>03</b>
+            <div>
+              <strong>Prepare</strong><span>Export verified facts and open questions.</span>
+            </div>
+          </article>
         </section>
         <div id="error" hidden class="error-panel" role="alert"></div>
         <section class="card feed-health" id="dataHealth">
@@ -397,11 +383,18 @@
           </button>
         </div>
         <div class="grid" id="radarGrid" data-mobile-panel="prospects">
-          <section class="card" id="prospects">
+          <section class="card" id="prospects" tabindex="-1">
             <div class="cardhead">
               <b>Prospects and research</b
               ><span class="pill" id="visibleSummary">SEC EVIDENCE</span>
             </div>
+            <input
+              type="search"
+              id="search"
+              class="search"
+              aria-label="Search prospects"
+              placeholder="Search name, company, or event…"
+            />
             <details class="filter-drawer" id="filterDrawer">
               <summary>
                 City and advanced filters <span aria-hidden="true">⌄</span>

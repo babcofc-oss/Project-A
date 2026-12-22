@@ -62,7 +62,7 @@
   justify-items: center;
   align-content: center;
   gap: 18px;
-  min-height: 430px;
+  min-height: 0;
   margin: 0;
   padding: 46px 16px 27px;
   border: 0;
@@ -103,12 +103,12 @@
   opacity: .58;
   pointer-events: none;
 }
-.mocean-preview #radar .search {
-  margin: 0 !important;
+.mocean-preview #prospects .search {
+  margin: 0 0 12px;
   width: min(100%, 430px);
   min-width: 0;
   max-width: none;
-  border-radius: 999px;
+  border-radius: 10px;
   background: var(--panel);
   font-size: 16px;
 }
@@ -125,6 +125,14 @@
 .mocean-preview .market-search .zip-search { grid-template-columns: minmax(0,1fr) minmax(90px,.65fr) auto; }
 .mocean-preview .market-search-copy h2 { font-size: clamp(20px, 2.4vw, 28px) !important; }
 .mocean-preview .market-search>#zipStatus { grid-column: 2; }
+.mocean-preview .market-results-link {
+  color: var(--green-soft);
+  font-size: 13px;
+  grid-column: 2;
+  justify-self: start;
+  text-underline-offset: 3px;
+}
+.mocean-preview .landing-actions { flex-wrap: wrap; margin: 0 0 18px; }
 .mocean-preview .card, .mocean-preview .metric { border-radius: 18px; }
 .mocean-preview .metric::after { border-radius: 22%; transform: rotate(30deg); }
 .mocean-preview .side button:focus-visible, .mocean-preview .text-cta:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
@@ -146,9 +154,12 @@
 }
 @media (max-width: 850px) {
   .mocean-preview .side { width: calc(100% - 32px); margin-top: 12px; }
-  .mocean-preview #radar.top { min-height: 0; padding: 32px 0 22px; gap: 15px; }
+  .mocean-preview #radar.top { min-height: 0; padding: 26px 0 22px; gap: 15px; }
   .mocean-preview .signal-prism { right: -85px; bottom: -34px; min-width: 280px; opacity: .26; }
   .mocean-preview .product-line { max-width: 38ch; font-size: 14px; }
+  .mocean-preview .market-search { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .mocean-preview .market-search-copy { margin-bottom: 0; }
+  .mocean-preview .market-search>#zipStatus, .mocean-preview .market-results-link { grid-column: 1; }
   .mocean-preview .product-proof { grid-template-columns: repeat(3,minmax(0,1fr)); }
   .mocean-preview .product-proof article { grid-template-columns: 1fr; gap: 5px; padding: 12px 8px; border-bottom: 0; border-right: 1px solid var(--line); }
   .mocean-preview .product-proof span { font-size: 11px; }
