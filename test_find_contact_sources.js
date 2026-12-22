@@ -14,12 +14,29 @@ const catalog={validated_at:'2026-12-10T20:00:00Z',records:[{
   }});
   assert.deepEqual(rows[0].candidate_urls,['https://example.com/people/alex']);
   assert.equal(rows[0].state,'NEEDS_SOURCE_REVIEW');
+  assert.ok(rows[0].queries.some(q=>/work email official staff directory/.test(q)));
+  assert.ok(rows[0].queries.some(q=>/direct office phone official staff directory/.test(q)));
+  assert.equal(rows[0].trigger_date,'2026-12-09');
   assert.ok(!JSON.stringify(rows).includes('unverified@example.com'));
   const verified=await discover(catalog,{affiliations:{'person-1':{
     organization:'Other Firm',source_url:'https://other.example/team/alex'}}});
   assert.match(verified[0].followup_query,/Alex Example Other Firm work email office phone/);
   const unverified=await discover(catalog,{affiliations:{'person-1':{organization:'Guess'}}});
   assert.doesNotMatch(unverified[0].followup_query,/Guess/);
+  const local={...catalog,records:[
+    {...catalog.records[0],id:'local',location:{state:'PA',city:'Doylestown'}},
+    {...catalog.records[0],id:'far',location:{state:'CA',city:'Los Angeles'}},
+    {...catalog.records[0],id:'old',location:{state:'PA',city:'Doylestown'},
+      events:[{...catalog.records[0].events[0],date:'2026-10-01'}]}
+  ]};
+  assert.deepEqual((await discover(local,{zip:'18901',radius:50,recentOnly:true})).map(r=>r.id),['local']);
+  assert.deepEqual((await discover(local,{zip:'18901',radius:50})).map(r=>r.id),['local','old']);
+  await assert.rejects(discover(local,{zip:'00000'}),/ZIP/);
+  await assert.rejects(discover(local,{radius:-1}),/radius/);
+  const fair=(await discover(catalog,{search:async q=>q.includes('direct office phone')
+    ? [{url:'https://example.com/directory/phone'}]
+    : Array.from({length:5},(_,i)=>({url:`https://example.com/p/${i}`}))}))[0];
+  assert.ok(fair.candidate_urls.includes('https://example.com/directory/phone'));
   await assert.rejects(discover(catalog,{search:async()=>{throw Error('HTTP 429');}}),/429/);
   console.log('Contact source discovery checks passed');
 })().catch(e=>{console.error(e);process.exitCode=1;});
