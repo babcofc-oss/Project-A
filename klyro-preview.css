@@ -58,6 +58,7 @@
 }
 .mocean-preview #radar.top {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: center;
   align-content: center;
   gap: 18px;
@@ -105,6 +106,7 @@
 .mocean-preview #radar .search {
   margin: 0 !important;
   width: min(100%, 430px);
+  min-width: 0;
   max-width: none;
   border-radius: 999px;
   background: var(--panel);
@@ -158,6 +160,8 @@
   .mocean-preview .hero-actions .cta, .mocean-preview .hero-actions .text-cta { width: auto; font-size: 12px; padding-inline: 13px; }
   .mocean-preview .trust-row span { padding: 5px 6px; font-size: 8px; }
   .mocean-preview .side.nav-open .nav { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .mocean-preview #prospects .filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mocean-preview #prospects .filters .filter { white-space: normal; min-height: 44px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .mocean-preview .cta, .mocean-preview .lead, .mocean-preview .nav button { transition: none; }
