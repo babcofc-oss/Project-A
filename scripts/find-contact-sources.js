@@ -13,6 +13,22 @@ function httpsUrl(value) {
   return null;
 }
 
+function prioritize(queue) {
+  // A finite search budget must finish partial profiles as well as find new
+  // contacts. Keep recent evidence ahead of backfill in both lanes.
+  return ['RECENT','BACKFILL'].flatMap(priority => {
+    const rows=queue.filter(row=>row.priority===priority);
+    const partial=rows.filter(row=>row.missing_fields.length===1);
+    const untouched=rows.filter(row=>row.missing_fields.length===2);
+    const ordered=[];
+    for(let i=0;i<Math.max(partial.length,untouched.length);i++){
+      if(partial[i]) ordered.push(partial[i]);
+      if(untouched[i]) ordered.push(untouched[i]);
+    }
+    return ordered;
+  });
+}
+
 async function discover(catalog, {limit=10, search, affiliations={}, zip, radius=50, recentOnly=false} = {}) {
   if (!Number.isInteger(limit) || limit < 1 || limit > 50) throw Error('limit must be 1–50');
   if (!Number.isFinite(radius) || radius <= 0 || radius > 250) throw Error('radius must be greater than 0 and no more than 250 miles');
@@ -28,7 +44,7 @@ async function discover(catalog, {limit=10, search, affiliations={}, zip, radius
       return miles !== null && miles <= radius;
     });
   const results = [];
-  for (const row of queue.slice(0,limit)) {
+  for (const row of prioritize(queue).slice(0,limit)) {
     const query = [clean(row.name), clean(row.company), clean(records.get(row.id).role),
       row.missing_fields.includes('EMAIL')?'work email':'',
       row.missing_fields.includes('PHONE')?'office phone':'',
@@ -45,10 +61,19 @@ async function discover(catalog, {limit=10, search, affiliations={}, zip, radius
       : [clean(row.name),clean(row.company),'current employer executive biography board affiliation'].join(' ');
     const organization = affiliationSource ? affiliationName : clean(row.company);
     const bioQuery=[clean(row.name),organization,'leadership biography contact filetype:pdf'].join(' ');
-    const queries = [...new Set([query,followup,bioQuery,...row.missing_fields.map(kind =>
+    const scoped = affiliationSource && [clean(row.name),organization,targetFields,'site:'+affiliationSource.hostname].join(' ');
+    const cardQuery=row.missing_fields.includes('EMAIL') &&
+      [clean(row.name),organization,'official profile virtual business card vCard'].join(' ');
+    const queries = [...new Set([scoped,query,followup,cardQuery,bioQuery,...row.missing_fields.map(kind =>
       [clean(row.name), organization, kind==='EMAIL'?'work email':'direct office phone', 'official staff directory'].join(' ')
-    )])];
-    const matches = search ? await Promise.all(queries.map(q => search(q))) : [];
+    )].filter(Boolean))];
+    const outcomes = search ? await Promise.allSettled(queries.map(async q => {
+      const hits=await search(q);
+      if(!Array.isArray(hits)) throw Error('Invalid search result');
+      return hits;
+    })) : [];
+    const matches=outcomes.filter(item=>item.status==='fulfilled').map(item=>item.value);
+    const failed=outcomes.length-matches.length;
     // Give each query a chance to surface a candidate; don't let one broad
     // query take the entire review budget. Never consume snippet contact data.
     const candidates = new Set();
@@ -63,8 +88,13 @@ async function discover(catalog, {limit=10, search, affiliations={}, zip, radius
     results.push({id:row.id, issuer_cik:row.issuer_cik, priority:row.priority,
       trigger_date:row.trigger_date, trigger_source:row.trigger_source,
       ...(origin ? {market_zip:zip,radius_miles:radius} : {}),
-      missing_fields:row.missing_fields, query, followup_query:followup, queries, candidate_urls, state:!search ? 'SEARCH_NOT_RUN' :
-        candidate_urls.length ? 'NEEDS_SOURCE_REVIEW' : 'NO_CANDIDATE_URL'});
+      missing_fields:row.missing_fields, query, followup_query:followup, queries, candidate_urls,
+      search_queries_succeeded:matches.length, search_queries_failed:failed,
+      state:!search ? 'SEARCH_NOT_RUN' : failed===outcomes.length ? 'SEARCH_FAILED' :
+        candidate_urls.length ? 'NEEDS_SOURCE_REVIEW' : failed ? 'SEARCH_INCOMPLETE' : 'NO_CANDIDATE_URL'});
+    // Do not keep spending requests during a completely failed provider batch.
+    // The CLI retains this row, stops, and returns a non-zero exit status.
+    if(search && failed===outcomes.length) break;
   }
   return results;
 }
@@ -105,5 +135,6 @@ if (require.main === module) {
     const results = await discover(catalog, {limit:Number(positional[1] || 10),
       ...options,search:live ? q=>brave(q,key) : undefined});
     console.log(JSON.stringify(results,null,2));
+    if(results.some(row=>row.state==='SEARCH_FAILED')) process.exitCode=1;
   })().catch(error=>{console.error(error.message);process.exitCode=1;});
 }

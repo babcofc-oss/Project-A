@@ -76,7 +76,8 @@ class ContactIntegrity(unittest.TestCase):
   sec['source_url']=sec['source_url'].replace('/59558/','/1140859/')
   with self.assertRaisesRegex(ValueError,'issuer mismatch'):contacts.validate(sec,today=date(2026,10,30))
  def test_fusion_exact_source_link_and_identity(self):
-  g=next(g for g in json.loads((ROOT/'reviewed-contacts.json').read_text())['groups'] if g.get('subject_name')=='Jonathan Blau')
+  g=next(g for g in json.loads((ROOT/'reviewed-contacts.json').read_text())['groups']
+         if g.get('subject_name')=='Jonathan Blau' and g['source_url']!=contacts.FUSION_WORK_CARD)
   today=date(2026,12,8)
   route,=contacts.validate(g,today=today)
   self.assertEqual(route['person_id'],contacts.FUSION_FOUNDER)
@@ -85,6 +86,19 @@ class ContactIntegrity(unittest.TestCase):
    with self.assertRaises(ValueError):contacts.validate({**g,key:value},today=today)
   fake={**g['routes'][0],'anchor':'516-555-0100','value':'516-555-0100','target':'+15165550100'}
   with self.assertRaises(ValueError):contacts.validate({**g,'routes':[fake]},today=today)
+ def test_fusion_work_card_exact_binding_and_no_other_channels(self):
+  g=next(g for g in json.loads((ROOT/'reviewed-contacts.json').read_text())['groups']
+         if g['source_url']==contacts.FUSION_WORK_CARD)
+  today=date(2026,12,22)
+  route,=contacts.validate(g,today=today)
+  self.assertEqual((route['person_id'],route['kind']),(contacts.FUSION_FOUNDER,'EMAIL'))
+  self.assertNotIn('TEL;CELL',(ROOT/g['raw_path']).read_text())
+  for patch in ({'issuer_cik':'0000000001'},{'person_ids':['wrong-id']},
+                {'organization':'Another organization'},{'company':'Another firm'},
+                {'routes':[{**g['routes'][0],'kind':'PHONE'}]},
+                {'routes':[{**g['routes'][0],'target':'unpublished@waverly-advisors.com',
+                            'value':'unpublished@waverly-advisors.com'}]}):
+   with self.assertRaises(ValueError):contacts.validate({**g,**patch},today=today)
  def test_five_star_named_batch_rejects_alias_issuer_and_switchboard_swaps(self):
   groups=[g for g in json.loads((ROOT/'reviewed-contacts.json').read_text())['groups']
           if g['issuer_cik']=='0001275168']

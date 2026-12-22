@@ -23,4 +23,6 @@ jobs:
       - run: python3 -m unittest -v test_contacts
       - run: python3 -m unittest -v test_profile_contacts
       - run: node test_find_contact_sources.js
+      - run: node test_contact_review_queue.js
+      - run: node scripts/company-route-diagnostic.js catalog.json
       - run: python3 -m unittest -v test_retrieve_profile_contacts

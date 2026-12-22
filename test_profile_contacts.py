@@ -1,4 +1,26 @@
 import unittest
+from profile_contacts import linked_card_candidates
+
+class EmployerCardIntegrity(unittest.TestCase):
+ def test_profile_link_identity_and_contact_scope(self):
+  profile='https://firm.example/people/alex'
+  card='https://firm.example/cards/alex.vcf'
+  html='<h1>Alex Example</h1><a href="/cards/alex.vcf">Business card</a>'
+  text=('BEGIN:VCARD\r\nFN:Alex Example\r\nORG:Example LLC\r\nTITLE:Partner\r\n'
+        'EMAIL;TYPE=WORK:alex@firm.example\r\nTEL;TYPE=WORK,VOICE:+1 202 555 0100\r\n'
+        'TEL;TYPE=WORK,CELL:+1 202 555 0101\r\nTEL;HOME:+1 202 555 0102\r\nEND:VCARD')
+  def check(page=html,body=text,url=card):
+   return linked_card_candidates(page,profile,body,url,name='Alex Example',organization='Example LLC',
+                                 title='Partner',domain='firm.example',company_phones=['202-555-0100'])
+  self.assertEqual(check()['candidates'],{'EMAIL':'alex@firm.example'})
+  self.assertEqual(check(body=text.replace('alex@firm.example','info@firm.example'))['candidates'],{})
+  for patch in ({'page':html.replace('/cards/alex.vcf','/cards/other.vcf')},
+                {'page':html.replace('Alex Example','Alex Other')},
+                {'body':text.replace('Partner','Retired')},
+                {'body':text.replace('alex@firm.example','alex@personal.example')},
+                {'body':text.replace('END:VCARD','EMAIL;TYPE=WORK:other@firm.example\r\nEND:VCARD')},
+                {'url':'https://other.example/cards/alex.vcf'}):
+   with self.subTest(patch=patch),self.assertRaises(ValueError):check(**patch)
 from datetime import date
 import json
 import contacts
