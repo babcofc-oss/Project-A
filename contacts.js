@@ -2,6 +2,9 @@
  'use strict';
  const scopes=new Set(['COMPANY_CHANNEL','ACQUIRER_CHANNEL','NAMED_PROFESSIONAL','PROFESSIONAL_PROFILE']);
  function safeHttps(value){try{const u=new URL(value);return u.protocol==='https:'&&!u.username&&!u.password;}catch{return false;}}
+ function isWorkPhone(r){
+  return /^\+1\d{10}$/.test(r.target)||r.scope==='NAMED_PROFESSIONAL'&&/^\+1\d{10};ext=\d{1,8}$/.test(r.target);
+ }
  function reviewAge(r,asOf=new Date()){
   if(!r||!/^\d{4}-\d{2}-\d{2}$/.test(r.reviewed_at||''))return null;
   const parsed=Date.parse(r.reviewed_at);
@@ -12,7 +15,7 @@
  function current(r,asOf=new Date()){
   if(!r||!/^\d{4}-\d{2}-\d{2}$/.test(r.reviewed_at||''))return false;
   const age=reviewAge(r,asOf);
-  return age!==null&&age<=90&&r.classification==='VERIFIED PUBLIC FACT'&&scopes.has(r.scope)&&safeHttps(r.source_url)&&/^contact-source-[a-z0-9-]+\.txt$/.test(r.raw_path||'')&&((r.kind==='WEBSITE'&&r.target===r.source_url)||(r.kind==='PHONE'&&/^\+1\d{10}$/.test(r.target))||(r.kind==='EMAIL'&&/^[^\s@?&#]+@[^\s@?&#]+\.[^\s@?&#]+$/.test(r.target)))&&(!['NAMED_PROFESSIONAL','PROFESSIONAL_PROFILE'].includes(r.scope)||typeof r.person_id==='string');
+  return age!==null&&age<=90&&r.classification==='VERIFIED PUBLIC FACT'&&scopes.has(r.scope)&&safeHttps(r.source_url)&&/^contact-source-[a-z0-9-]+\.txt$/.test(r.raw_path||'')&&((r.kind==='WEBSITE'&&r.target===r.source_url)||(r.kind==='PHONE'&&isWorkPhone(r))||(r.kind==='EMAIL'&&/^[^\s@?&#]+@[^\s@?&#]+\.[^\s@?&#]+$/.test(r.target)))&&(!['NAMED_PROFESSIONAL','PROFESSIONAL_PROFILE'].includes(r.scope)||typeof r.person_id==='string');
  }
  function routes(person,asOf=new Date()){
   return (Array.isArray(person.contacts?.routes)?person.contacts.routes:[]).filter(r=>current(r,asOf)&&(!r.person_id||r.person_id===person.id)).sort((a,b)=>Number(['NAMED_PROFESSIONAL','PROFESSIONAL_PROFILE'].includes(b.scope))-Number(['NAMED_PROFESSIONAL','PROFESSIONAL_PROFILE'].includes(a.scope)));

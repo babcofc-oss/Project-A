@@ -1,6 +1,7 @@
 'use strict';
 const assert=require('node:assert/strict');
 const {evaluate}=require('./scripts/evaluate-contact-waterfall');
+const contacts=require('./contacts');
 const a='2026-12-22', digest='a'.repeat(64);
 const names=['Alex Example','Drew Example','Quinn Example','Sam Example','Rory Example','Casey Example'];
 const people=names.map((name,i)=>({id:'p'+i,name,issuer_cik:'001',company:'Issuer',missing_fields:i===0?['PHONE']:['PHONE','EMAIL']}));
@@ -42,4 +43,10 @@ assert.deepEqual(result.stages.map(x=>[x.new_contactable,x.new_complete,x.review
 assert.doesNotMatch(JSON.stringify(result),/@example.com|1202555/);
 assert.throws(()=>evaluate({...packets,decisions:[...packets.decisions,packets.decisions[0]]}),/duplicate/i);
 assert.deepEqual(evaluate({...packets,decisions:[]}).after,result.before);
+const route={target:'+12025550100;ext=6508',kind:'PHONE',scope:'NAMED_PROFESSIONAL',
+  person_id:'p0',classification:'VERIFIED PUBLIC FACT',source_url:'https://example.com/team/p0',
+  raw_path:'contact-source-example.txt',reviewed_at:a};
+assert.equal(contacts.current(route,new Date(a)),true);
+assert.equal(contacts.current({...route,scope:'COMPANY_CHANNEL'},new Date(a)),false);
+assert.equal(contacts.current({...route,target:'+12025550100;ext=6508;phone-context=bad'},new Date(a)),false);
 console.log('Waterfall: collisions, stale data, work-only routes, identity, independent review, and incremental yield passed');

@@ -25,6 +25,9 @@ by the employer can supply a separately reviewed email. Retain only approved
 identity fields and the work email; exclude mobile numbers and unrelated fields
 from excerpts. Do not count generic
 switchboards, board-duty routes or stale filings as current person contacts.
+An office line with a published, person-specific extension can qualify when
+the exact extension is verified on the employer's named profile. The base
+number alone never inherits that verification.
 
 For a batch of reviewed employer cards, run
 `python3 retrieve_profile_contacts.py --reviewed-cards bindings.json`.
