@@ -645,6 +645,30 @@
       ],
       "source_representation": "Plain-text extraction of the SEC-hosted issuer disclosure",
       "upstream_sha256": "be17496257704e699a33e8297ace9dae7c30b4ca72ae63663a0ba38103f6a88e"
+    },
+    {
+      "issuer_cik": "0001352010",
+      "company": "EPAM Systems, Inc.",
+      "organization": "EPAM Systems, Inc.",
+      "scope": "NAMED_PROFESSIONAL",
+      "person_ids": ["person-1662857-issuer-1352010"],
+      "subject_name": "Shekhter Elaina",
+      "reviewed_at": "2026-12-22",
+      "company_anchor": "EPAM Systems, Inc.",
+      "identity_anchors": ["Elaina Shekhter", "Chief Strategy & Transformation Officer, SVP", "EPAM Systems, Inc."],
+      "source_url": "https://investors.epam.com/files/doc_downloads/2026/EPAM_Elaina-Shekhter-Bio-March_2026.pdf",
+      "raw_path": "contact-source-epam-elaina-shekhter.txt",
+      "sha256": "2ad40c7d4396d1f84939a992e9c29169709333224f5562b6ee5ad3209dfc0545",
+      "upstream_sha256": "c4cabb2b59c7d332f01f7b66965d0ace0482d733086775a0d3fd20cd4734bbc0",
+      "source_representation": "Reviewed employer-linked biography contact excerpt. The phone is headquarters, not a named line.",
+      "routes": [{
+        "kind": "EMAIL",
+        "label": "Named work email published in employer biography",
+        "value": "Elaina_Shekhter@epam.com",
+        "target": "Elaina_Shekhter@epam.com",
+        "anchor": "Elaina_Shekhter@epam.com",
+        "purpose": "Published in the employer's leadership biography contact section. Delivery, consent and suitability for financial solicitation are unknown."
+      }]
     }
   ]
 }
