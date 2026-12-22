@@ -12,7 +12,7 @@ from pathlib import Path
 import re
 from urllib.request import Request, HTTPRedirectHandler, build_opener
 
-from profile_contacts import extract, linked_card_candidates
+from profile_contacts import extract, linked_card_candidates, employer_markup_email
 from transitions import text_content
 
 MAX_BYTES = 1_000_000
@@ -127,20 +127,26 @@ if __name__=='__main__':
     parser.add_argument('person_id',nargs='?')
     parser.add_argument('--snapshot',type=Path,help='Replay a previously saved employer HTML file')
     parser.add_argument('--reviewed-cards',type=Path,help='Run a local, reviewer-bound list of profile/card snapshots')
+    parser.add_argument('--reviewed-markup',type=Path,help='Run a local, reviewer-bound list of employer JSON-LD profile snapshots')
     args=parser.parse_args()
-    if args.reviewed_cards:
-        if args.person_id or args.snapshot:
-            parser.error('--reviewed-cards takes no other inputs')
+    if args.reviewed_cards or args.reviewed_markup:
+        if args.person_id or args.snapshot or (args.reviewed_cards and args.reviewed_markup):
+            parser.error('Provide one reviewed-input mode and no other inputs')
         def read(path):
             with Path(path).open('rb') as handle:
                 contents=handle.read(MAX_BYTES+1)
             if len(contents)>MAX_BYTES:raise ValueError('Snapshot exceeds byte limit')
             return contents
-        rows=json.loads(read(args.reviewed_cards))
+        rows=json.loads(read(args.reviewed_cards or args.reviewed_markup))
         if not isinstance(rows,list) or not 1<=len(rows)<=200:parser.error('Expected 1–200 reviewed bindings')
         if len({row['person_id'] for row in rows})!=len(rows):parser.error('Duplicate reviewed person')
         def verify_row(row):
             profile=read(row['profile_path'])
+            if args.reviewed_markup:
+                result=employer_markup_email(profile.decode('utf-8-sig'),row['profile_url'],
+                    name=row['name'],employer=row['organization'],title=row['title'],domain=row['domain'])
+                return {'person_id':row['person_id'],'state':'NEEDS_SOURCE_REVIEW' if result else 'NO_DIRECT_WORK_EMAIL',
+                        'source_url':row['profile_url'],'source_sha256':hashlib.sha256(profile).hexdigest(),'candidates':result}
             card=read(row['card_path'])
             result=linked_card_candidates(profile.decode('utf-8-sig'),row['profile_url'],
                 card.decode('utf-8-sig'),row['card_url'],name=row['name'],organization=row['organization'],

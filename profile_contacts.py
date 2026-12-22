@@ -4,8 +4,59 @@ Input format: identity/role lines, then Contact, then contact lines only.
 Do not pass chat, search snippets, full pages, or company directory headers.
 """
 import re
+import json
 from html.parser import HTMLParser
 from urllib.parse import urljoin, urlsplit
+
+class PersonMarkup(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.payloads=[]
+        self.current=None
+
+    def handle_starttag(self,tag,attrs):
+        if tag=='script' and (dict(attrs).get('type') or '').lower()=='application/ld+json':
+            self.current=[]
+
+    def handle_data(self,data):
+        if self.current is not None:self.current.append(data)
+
+    def handle_endtag(self,tag):
+        if tag=='script' and self.current is not None:
+            self.payloads.append(''.join(self.current))
+            self.current=None
+
+def employer_markup_email(html, profile_url, *, name, employer, title, domain):
+    """Read a named employer-profile JSON-LD Person email for manual review."""
+    profile=urlsplit(profile_url)
+    if (profile.scheme!='https' or profile.hostname not in {domain,'www.'+domain} or
+        profile.username or profile.port or profile.fragment or profile.path in ('','/')):
+        raise ValueError('Expected an approved employer profile URL')
+    parser=PersonMarkup()
+    parser.feed(html)
+    nodes=[]
+    for raw in parser.payloads:
+        data=json.loads(raw)
+        for item in data if isinstance(data,list) else [data]:
+            if not isinstance(item,dict):continue
+            nodes.append(item)
+            if isinstance(item.get('@graph'),list):nodes.extend(item['@graph'])
+    matches=[node for node in nodes if isinstance(node,dict) and
+        (node.get('@type')=='Person' or isinstance(node.get('@type'),list) and 'Person' in node['@type']) and
+        node.get('name')==name and node.get('url')==profile_url]
+    if len(matches)!=1:raise ValueError('Expected one exact profile-bound Person node')
+    person=matches[0]
+    if (not isinstance(person.get('worksFor'),dict) or person['worksFor'].get('name')!=employer or
+        person.get('jobTitle')!=title):raise ValueError('Person markup employer or role mismatch')
+    email=person.get('email')
+    if not email:return {}
+    if not isinstance(email,str):raise ValueError('Ambiguous Person email')
+    email=email.removeprefix('mailto:').lower()
+    if not re.fullmatch(r'[a-z0-9._%+-]+@'+re.escape(domain),email):raise ValueError('Email not on employer domain')
+    if re.split(r'[+._-]',email.split('@')[0])[0] in {
+        'info','contact','hello','support','sales','office','reception','admin','investors','ir','press','media','help'}:
+        return {}
+    return {'EMAIL':email}
 
 def card_fields(text, expected_name, expected_org, expected_title):
     lines = re.sub(r'\r?\n[ \t]', '', text).splitlines()

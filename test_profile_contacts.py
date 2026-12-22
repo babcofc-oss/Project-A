@@ -1,5 +1,5 @@
 import unittest
-from profile_contacts import linked_card_candidates
+from profile_contacts import linked_card_candidates, employer_markup_email
 
 class EmployerCardIntegrity(unittest.TestCase):
  def test_profile_link_identity_and_contact_scope(self):
@@ -21,6 +21,25 @@ class EmployerCardIntegrity(unittest.TestCase):
                 {'body':text.replace('END:VCARD','EMAIL;TYPE=WORK:other@firm.example\r\nEND:VCARD')},
                 {'url':'https://other.example/cards/alex.vcf'}):
    with self.subTest(patch=patch),self.assertRaises(ValueError):check(**patch)
+
+class EmployerMarkupIntegrity(unittest.TestCase):
+ def test_exact_person_on_multi_person_profile(self):
+  import json
+  profile='https://firm.example/people/alex'
+  person={'@type':'Person','name':'Alex Example','url':profile,'worksFor':{'name':'Employer Inc'},
+          'jobTitle':'Partner','email':'mailto:alex@firm.example'}
+  organization={'@type':'Organization','name':'Employer Inc','email':'support@firm.example'}
+  other={**person,'name':'Alex Different','email':'other@firm.example'}
+  def check(*nodes):
+   data='<script type="application/ld+json">'+json.dumps({'@graph':nodes})+'</script>'
+   return employer_markup_email(data,profile,name='Alex Example',employer='Employer Inc',
+                                title='Partner',domain='firm.example')
+  self.assertEqual(check(person,organization,other),{'EMAIL':'alex@firm.example'})
+  self.assertEqual(check({**person,'email':None},organization),{})
+  self.assertEqual(check({**person,'email':'sales@firm.example'}),{})
+  for nodes in [(other,organization),(person,person),({**person,'url':profile+'-other'},),
+                ({**person,'jobTitle':'Retired'},),({**person,'email':'alex@gmail.com'},)]:
+   with self.assertRaises(ValueError):check(*nodes)
 from datetime import date
 import json
 import contacts
