@@ -8,6 +8,7 @@ from datetime import date
 from urllib.parse import urlparse
 from transitions import text_content
 from profile_contacts import extract as extract_profile_contacts
+from profile_contacts import vcard_work_email
 from retrieve_profile_contacts import retrieve as retrieve_reviewed_profile
 ROOT=Path(__file__).resolve().parent
 AUTHORITIES={'0001280058':{'www.blackbaud.com'},'0000918965':{'www.scansource.com'},'0000857855':{'www.ucbi.com'},'0001090009':{'ir.southernfirst.com'},'0000932781':{'www.firstcommunitybankers.com'},'0001653477':{'www.ingevity.com'},'0000910638':{'www.3dsystems.com'},'Charleston Grounds Management':{'charlestongroundsmanagement.com'},'Clear Lakes and Wetland Services':{'blandlandscaping.com'}}
@@ -20,6 +21,7 @@ NAMED_AUTHORITIES={
 }
 FUSION_FOUNDER='reviewed-business-6c90c599e41eddbf0c7847ce'
 NAMED_AUTHORITIES[FUSION_FOUNDER]='https://waverly-advisors.com/people/jonathan-blau/'
+FUSION_WORK_CARD='https://waverly-advisors.com/wp-content/uploads/2026/12/Jonathan-Blau.vcf'
 FTI_LINTON='person-1617579-issuer-887936'
 NAMED_AUTHORITIES[FTI_LINTON]='https://www.fticonsulting.com/experts/paul-linton'
 RFE_FOSTER='person-1145246-issuer-1492298'
@@ -52,8 +54,10 @@ def validate(g,root=ROOT,today=None):
  if g['scope'] not in ('COMPANY_CHANNEL','ACQUIRER_CHANNEL','NAMED_PROFESSIONAL','PROFESSIONAL_PROFILE'):raise ValueError('Unsupported direct-person assertion')
  url=urlparse(g['source_url']);key=g['issuer_cik'] or g['company']
  named=g['scope'] in ('NAMED_PROFESSIONAL','PROFESSIONAL_PROFILE')
+ is_fusion_card=(g['source_url']==FUSION_WORK_CARD and g.get('person_ids')==[FUSION_FOUNDER]
+                 and g['scope']=='NAMED_PROFESSIONAL')
  if named:
-  if len(g.get('person_ids',[]))!=1 or NAMED_AUTHORITIES.get(g['person_ids'][0])!=g['source_url']:raise ValueError('Unapproved person / primary profile binding')
+  if not is_fusion_card and (len(g.get('person_ids',[]))!=1 or NAMED_AUTHORITIES.get(g['person_ids'][0])!=g['source_url']):raise ValueError('Unapproved person / primary profile binding')
  elif url.scheme!='https' or url.username or url.password or url.hostname not in AUTHORITIES.get(key,set()):raise ValueError('Wrong contact authority')
  if url.hostname=='www.sec.gov' and not url.path.startswith(f'/Archives/edgar/data/{int(g["issuer_cik"])}/'):raise ValueError('SEC contact disclosure issuer mismatch')
  path=(root/g['raw_path']).resolve()
@@ -64,6 +68,15 @@ def validate(g,root=ROOT,today=None):
  if norm(g['company_anchor']) not in content:raise ValueError('Company anchor missing')
  if named and (not g.get('subject_name') or len(g.get('identity_anchors',[]))<3 or not all(norm(a) in content for a in g['identity_anchors'])):raise ValueError('Named identity / role / company anchors missing')
  reviewed_profile=None
+ if is_fusion_card:
+  if (g['issuer_cik'] is not None or g['company']!='Fusion Family Wealth'
+      or g['subject_name']!='Jonathan Blau' or g['organization']!='Waverly Advisors'
+      or [r['kind'] for r in g['routes']]!=['EMAIL']):
+   raise ValueError('Business card scope or exact identity mismatch')
+  card=body.decode().split('BEGIN:VCARD',1)[1]
+  reviewed_profile={'EMAIL':vcard_work_email('BEGIN:VCARD'+card,'waverly-advisors.com',
+      'Jonathan Blau','Waverly Advisors;Client Service',
+      'Partner, Director of Behavioral Investment Counseling, Regional Director, Wealth Advisor')}
  if named and g['person_ids'][0]==FTI_LINTON:
   if g['issuer_cik']!='0000887936' or norm(g['subject_name'])!='linton paul alderman':
    raise ValueError('FTI profile identity mismatch')
