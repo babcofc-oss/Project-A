@@ -35,13 +35,26 @@
   const rs=routes(person,asOf);
   return (rs.length?rs.map(r=>`${r.organization} — ${r.label}: ${r.value}. ${r.scope}. ${r.purpose} Reviewed ${r.reviewed_at}; source ${r.source_url}.`).join(' '):'No current verified professional contact evidence.')+' Publication is verified; deliverability, reachability and consent UNKNOWN. Company channels and biographies do not establish direct person contact. No private email or phone is asserted.';
  }
- function prospectReady(person,actionable,asOf=new Date()){
-  return (person.events||[]).some(e=>{
+ function eligibleEvent(e,actionable,asOf){
    const when=Date.parse(e.date);
    return Number.isFinite(when)&&when<=asOf.getTime()&&actionable(e)&&safeHttps(e.source_url)&&/^[a-f0-9]{64}$/.test(e.sha256||'');
-  })&&routes(person,asOf).some(r=>r.person_id===person.id&&r.scope==='NAMED_PROFESSIONAL'&&
-   ['PHONE','EMAIL'].includes(r.kind)&&/^[a-f0-9]{64}$/.test(r.sha256||''));
  }
- const api={current,routes,status,matches,brief,freshness,prospectReady};
+ function namedWorkRoutes(person,asOf=new Date()){
+   return routes(person,asOf).filter(r=>r.person_id===person.id&&r.scope==='NAMED_PROFESSIONAL'&&
+     ['PHONE','EMAIL'].includes(r.kind)&&/^[a-f0-9]{64}$/.test(r.sha256||''));
+ }
+ function missingWorkFields(person,asOf){
+   const present=new Set(namedWorkRoutes(person,asOf).map(r=>r.kind));
+   return ['EMAIL','PHONE'].filter(kind=>!present.has(kind));
+ }
+ function profileStage(person,actionable,asOf=new Date()){
+   if(!(person.events||[]).some(e=>eligibleEvent(e,actionable,asOf)))return 'RESEARCH_ONLY';
+   const missing=missingWorkFields(person,asOf).length;
+   return missing===0?'COMPLETE':missing===1?'ONE_VERIFIED_WORK_CHANNEL':'RESEARCH_ONLY';
+ }
+ function prospectReady(person,actionable,asOf=new Date()){
+   return profileStage(person,actionable,asOf)==='COMPLETE';
+ }
+ const api={current,routes,status,matches,brief,freshness,eligibleEvent,namedWorkRoutes,missingWorkFields,profileStage,prospectReady};
  if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.ProjectContacts=api;
 })(typeof window!=='undefined'?window:globalThis);

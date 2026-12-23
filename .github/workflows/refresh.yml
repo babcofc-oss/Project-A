@@ -64,11 +64,12 @@ jobs:
         run: |
           # The regenerated catalog must pass strict manifest and retained-evidence checks.
           for test in test_*.js; do node "$test"; done
-      - name: Count prospective contact reviews
+      - name: Generate contact-enrichment worklist
         if: steps.refresh.outcome == 'success'
         run: |
           set -o pipefail
-          node scripts/contact-review-queue.js catalog.json | jq 'del(.queue, .research_only_ids)'
+          node scripts/contact-review-queue.js catalog.json --worklist > "$RUNNER_TEMP/mocean-contact-worklist.json"
+          jq 'del(.queue, .research_only_ids)' "$RUNNER_TEMP/mocean-contact-worklist.json"
       - name: Publish snapshot or failure status
         run: |
           git config user.name 'github-actions[bot]'
@@ -84,6 +85,17 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           python3 verify_publication.py
+      - name: Check worklist snapshot fingerprint
+        if: steps.refresh.outcome == 'success'
+        run: |
+          test "$(jq -er .catalog_sha256 "$RUNNER_TEMP/mocean-contact-worklist.json")" = "$(sha256sum catalog.json | cut -d ' ' -f 1)"
+      - name: Retain enrichment worklist for the verified public snapshot
+        if: steps.refresh.outcome == 'success'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: contact-enrichment-worklist-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/mocean-contact-worklist.json
+          if-no-files-found: error
       - name: Report failed refresh
         if: ${{ failure() || steps.refresh.outcome == 'failure' }}
         run: |

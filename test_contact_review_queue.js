@@ -16,12 +16,16 @@ const catalog = {validated_at: '2026-12-09T12:00:00Z', records: [
     {...named, person_id: 'expired', reviewed_at: '2026-01-01'}]}}
 ]};
 const result = buildQueue(catalog);
-assert.equal(result.advisor_ready, 1);
+assert.equal(result.advisor_ready, 0);
+assert.deepEqual(result.profile_stages,{RESEARCH_ONLY:4,ONE_VERIFIED_WORK_CHANNEL:1,COMPLETE:0});
 assert.deepEqual(result.queue.map(r => [r.id, r.priority, r.expired_routes]), [
   ['wrong-person', 'RECENT', 0], ['expired', 'RECENT', 1], ['old', 'BACKFILL', 0]]);
 assert.deepEqual(result.research_only_ids, ['future']);
 const partial=buildQueue(catalog,new Date(catalog.validated_at),{includePartial:true});
 assert.deepEqual(partial.queue.find(x=>x.id==='verified').missing_fields,['EMAIL']);
+assert.equal(partial.queue.find(x=>x.id==='verified').current_employer,'UNVERIFIED');
+assert.equal(partial.queue.find(x=>x.id==='verified').trigger_refs[0].source_url,'https://www.sec.gov/example');
+assert.doesNotMatch(JSON.stringify(partial),/12025550123/);
 assert.deepEqual(partial.queue.find(x=>x.id==='wrong-person').missing_fields,['EMAIL','PHONE']);
 assert.throws(() => buildQueue({...catalog, records: [catalog.records[0], catalog.records[0]]}), /duplicate/);
 const workEmail={...named,kind:'EMAIL',target:'work@example.com'};

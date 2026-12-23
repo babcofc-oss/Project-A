@@ -17,10 +17,17 @@ assert.equal(nr.reporting_person_cik,null);assert.equal(nr.research_priority.hot
 assert.equal(nr.research_priority.available_funds,'UNKNOWN');assert.equal(nr.source_events[0].reported_gross_value,null);assert.equal(nr.source_events[0].effective_date,'2026-12-31');assert.equal(nr.source_events[0].cash_received,'UNKNOWN');assert.ok(nr.source_events[0].amount_context.includes('$255,000'));assert.ok(nr.source_events[0].amount_context.includes('conditional'));
 console.log('Retirement compensation exports preserve future dates and conditions without counting scheduled compensation as stock sales or available funds.');
 
-const route={reviewed_at:'2026-10-01',classification:'VERIFIED PUBLIC FACT',scope:'NAMED_PROFESSIONAL',source_url:'https://example.com/contact',raw_path:'contact-source-example.txt',kind:'EMAIL',target:'test@example.com',person_id:graves.id};
+const route={reviewed_at:'2026-10-01',classification:'VERIFIED PUBLIC FACT',scope:'NAMED_PROFESSIONAL',source_url:'https://example.com/contact',raw_path:'contact-source-example.txt',kind:'EMAIL',target:'test@example.com',person_id:graves.id,sha256:'a'.repeat(64)};
 const contactPerson={...graves,contacts:{routes:[route,{...route,target:'expired@example.com',reviewed_at:'2026-01-01'},{...route,target:'wrong@example.com',person_id:'other'},{...route,scope:'COMPANY_CHANNEL',person_id:undefined,target:'office@example.com'}]}};
 const handoff=I.packet([graves.id],{...c,records:[contactPerson]},now),contactCsv=I.csv(handoff);
 assert.equal(handoff.schema_version,2);assert.equal(handoff.records[0].professional_contacts.routes.length,2);assert.ok(contactCsv.includes('test@example.com'));assert.ok(contactCsv.includes('office@example.com'));assert.ok(!contactCsv.includes('expired@example.com'));assert.ok(!contactCsv.includes('wrong@example.com'));assert.equal(handoff.records[0].professional_contacts.consent,'UNKNOWN');
+assert.equal(r.professional_contacts.profile_stage,'RESEARCH_ONLY');
+assert.equal(handoff.records[0].professional_contacts.profile_stage,'ONE_VERIFIED_WORK_CHANNEL');
+assert.deepEqual(handoff.records[0].professional_contacts.missing_work_fields,['PHONE']);
+assert.ok(contactCsv.includes('"Contact profile stage","Missing verified work fields"'));
+assert.ok(contactCsv.includes('"ONE_VERIFIED_WORK_CHANNEL","PHONE"'));
+const complete={...contactPerson,contacts:{routes:[route,{...route,kind:'PHONE',target:'+12025550123'}]}};
+assert.equal(I.packet([graves.id],{...c,records:[complete]},now).records[0].professional_contacts.profile_stage,'COMPLETE');
 
 async function checkDownload(){
   const app=fs.readFileSync('app.js','utf8'),vm=require('node:vm');

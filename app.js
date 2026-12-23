@@ -19,10 +19,13 @@ const ProjectAdvisor={guide(person){
   const date=event?.date||event?.filed_date||'the disclosed date',company=person.company||'the organization';
   return {basis,opener:`I noticed a public filing or announcement involving ${company} dated ${date}. I do not want to assume it created available funds or a planning need. Would it be useful to compare what is verified with the decisions that may still be open?`,questions:questions[basis],guardrail:'Do not claim net proceeds, investable assets, current role, advisor need or willingness to engage unless separately verified.'};
 }};
-let researchOnly=false;
-const isContactable=p=>ProjectContacts.prospectReady(p,ProjectTriggers.actionable);
+let contactView='COMPLETE';
+const profileStage=p=>ProjectContacts.profileStage(p,ProjectTriggers.actionable);
+const isContactable=p=>profileStage(p)==='COMPLETE';
+const stageLabel={COMPLETE:'Complete profile',ONE_VERIFIED_WORK_CHANNEL:'One verified work channel',RESEARCH_ONLY:'Research only'};
 function setContactView(mode){
-  watchOnly=mode==='watchlist';researchOnly=mode==='research';
+  watchOnly=mode==='watchlist';
+  if(!watchOnly)contactView=mode;
   $('contactAvailability').value='all';
   render();
 }
@@ -32,7 +35,7 @@ function rows(){
     const city=p.location||{};
     if(!ProjectTerritory.inMarket(p,territoryOrigin,territory,territoryIndex))return false;
     if(watchOnly&&!saved.has(p.id))return false;
-    if(!watchOnly&&isContactable(p)===researchOnly)return false;
+    if(!watchOnly&&profileStage(p)!==contactView)return false;
     if(p.computed.value<min)return false;
     if(!ProjectContacts.matches(p,$('contactAvailability').value))return false;
     if(type==='Hot'&&!p.priority.hot)return false;
@@ -72,18 +75,20 @@ function render(){
   renderMarketCoverage();
   if(!visible.some(p=>p.id===selected?.id))selected=visible[0]||null;
   $('territoryStatus').textContent=`Center: ${territoryOrigin.name}, ${territoryOrigin.state}${territoryOrigin.zip?` · ZIP ${territoryOrigin.zip}`:''}. ${visible.length} matching people in the validated snapshot (${catalog.issuer_count||7} issuers with Form 4 evidence + ${catalog.business_exits?.validated_people||0} business founders + ${catalog.leadership?.validated_people||0} reviewed leaders). Territory availability does not imply prospect coverage; empty markets need source discovery and validation.`;
-  $('contactStatus').textContent=`In this view: ${visible.filter(p=>ProjectContacts.status(p)==='named').length} with published named business email / phone; ${visible.filter(p=>ProjectContacts.status(p)==='profile').length} with identity-research profiles; ${visible.filter(p=>ProjectContacts.status(p)==='company').length} with company channels only. Contact evidence does not change financial scores. ${catalog.contact_enrichment?.errors?.length||0} contact source(s) withheld after validation errors.`;
+  const stages={COMPLETE:0,ONE_VERIFIED_WORK_CHANNEL:0,RESEARCH_ONLY:0};
+  for(const p of visible)stages[profileStage(p)]++;
+  $('contactStatus').textContent=`In this view: ${stages.COMPLETE} complete · ${stages.ONE_VERIFIED_WORK_CHANNEL} one verified channel · ${stages.RESEARCH_ONLY} research only. Reachability and consent are separate. ${catalog.contact_enrichment?.errors?.length||0} contact source(s) withheld after validation errors.`;
   $('mCount').textContent=visible.filter(isContactable).length;
   $('mValue').textContent=!visible.length?'—':!visible.some(p=>p.computed.sales)?'UNKNOWN':new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',notation:'compact',maximumFractionDigits:2}).format(visible.reduce((n,p)=>n+p.computed.total,0));
   $('mHigh').textContent=visible.filter(p=>p.computed.value>=70).length;
   $('mFresh').textContent=visible.filter(p=>p.computed.age!==null&&p.computed.age<=30).length;
-  const viewLabel=watchOnly?'saved records':researchOnly?'research records':'contactable prospects';
+  const viewLabel=watchOnly?'saved records':{RESEARCH_ONLY:'research records',ONE_VERIFIED_WORK_CHANNEL:'one-channel profiles',COMPLETE:'complete prospects'}[contactView];
   $('visibleSummary').textContent=`${visible.length} ${viewLabel.toUpperCase()}`;
-  for(const [id,active] of [['allView',!watchOnly&&!researchOnly],['researchView',!watchOnly&&researchOnly],['watchView',watchOnly]]){
+  for(const [id,active] of [['allView',!watchOnly&&contactView==='COMPLETE'],['partialView',!watchOnly&&contactView==='ONE_VERIFIED_WORK_CHANNEL'],['researchView',!watchOnly&&contactView==='RESEARCH_ONLY'],['watchView',watchOnly]]){
     $(id).classList.toggle('on',active);$(id).setAttribute('aria-pressed',String(active));
   }
   const wasOpen=$('leads').querySelector('details')?.open;
-  const filterKey=JSON.stringify(['search','territory','eventType','minimumScore','contactAvailability'].map(id=>$(id).value).concat(watchOnly,researchOnly,territoryOrigin.zip||territoryOrigin.name,territoryOrigin.state));
+  const filterKey=JSON.stringify(['search','territory','eventType','minimumScore','contactAvailability'].map(id=>$(id).value).concat(watchOnly,contactView,territoryOrigin.zip||territoryOrigin.name,territoryOrigin.state));
   if(filterKey!==prospectFilterKey){prospectPage=0;prospectFilterKey=filterKey;}
   const pageCount=Math.max(1,Math.ceil(visible.length/PROSPECT_PAGE_SIZE));
   prospectPage=Math.max(0,Math.min(prospectPage,pageCount-1));
@@ -179,9 +184,9 @@ function renderDetail(){
   renderResearch();
 }
 function renderContacts(p){
-  const routes=ProjectContacts.routes(p),state=ProjectContacts.status(p);
+  const routes=ProjectContacts.routes(p);
   const freshness=ProjectContacts.freshness(p);
-  $('contactSummary').textContent={named:'PUBLISHED NAMED BUSINESS CONTACT',profile:'PROFILE + COMPANY CHANNELS',company:'COMPANY CHANNELS ONLY',unknown:'NO CURRENT VERIFIED ROUTES'}[state];
+  $('contactSummary').textContent=stageLabel[profileStage(p)].toUpperCase();
   const groups=[...new Map(routes.map(r=>[r.source_url+'|'+r.scope,r])).values()];
   $('contactRoutes').innerHTML=routes.length?groups.map(g=>{
     const rs=routes.filter(r=>r.source_url===g.source_url&&r.scope===g.scope);
@@ -357,7 +362,7 @@ document.addEventListener('click',event=>{
   const button=event.target.closest('[data-person]');if(button)choose(button.dataset.person,true,!!button.closest('#leads'));
 });
 for(const id of ['search','territory','eventType','minimumScore','contactAvailability'])$(id).addEventListener(id==='search'?'input':'change',()=>{if(id==='territory')persistMarket();render();});
-$('allView').onclick=()=>setContactView('prospects');$('researchView').onclick=()=>setContactView('research');$('watchView').onclick=()=>setContactView('watchlist');$('reset').onclick=()=>{researchOnly=false;reset();};
+$('allView').onclick=()=>setContactView('COMPLETE');$('partialView').onclick=()=>setContactView('ONE_VERIFIED_WORK_CHANNEL');$('researchView').onclick=()=>setContactView('RESEARCH_ONLY');$('watchView').onclick=()=>setContactView('watchlist');$('reset').onclick=()=>{contactView='COMPLETE';reset();};
 $('contactButton').onclick=()=>{$('contacts').scrollIntoView({behavior:'smooth',block:'start'});};
 $('briefButton').onclick=generateBrief;$('saveButton').onclick=save;$('backButton').onclick=()=>{setRadarPanel('prospects');const row=[...$('leads').querySelectorAll('[data-person]')].find(b=>b.dataset.person===returnToProspect); if(row){const group=row.closest('details');if(group)group.open=true;row.focus();}else $('prospects').scrollIntoView({block:'start'});};
 $('evidenceButton').onclick=()=>{const open=$('evidenceDrawer').hidden;$('evidenceDrawer').hidden=!open;$('evidenceButton').setAttribute('aria-expanded',String(open));$('evidenceButton').textContent=open?'Close evidence details':'Open evidence details';};
@@ -398,7 +403,7 @@ async function load(){
     $('feedDate').textContent=`Validated ${new Date(catalog.validated_at).toLocaleString()}. Validated snapshot; not a live stream. ${catalog.errors.length+(catalog.configured_held_filings||[]).length+(catalog.transition_errors||[]).length+(catalog.form144?.errors||[]).length+(catalog.reviewed_triggers?.errors||[]).length+(catalog.business_exits?.errors||[]).length+(catalog.national_discovery?.held_filings||[]).length} filing(s) held after fetch or validation checks.${catalog.leadership?.reviewed_at?' Leadership evidence separately reviewed '+catalog.leadership.reviewed_at+'; this does not refresh the original stock-sale snapshot.':''}`;
     try{feedback=ProjectPilot.validate({product:'Project A',feedback},people);}catch{feedback=[];$('pilotStatus').textContent='Saved reviews could not be validated against this catalog. Original browser storage is unchanged; import a valid export to recover reviews.';}
     const linkedId=new URLSearchParams(location.search).get('person');
-    if(linkedId){const linked=people.find(p=>p.id===linkedId);if(linked){selected=linked;$('territory').value='all';$('eventType').value='all';}else{$('error').hidden=false;$('error').textContent='The linked prospect is unavailable in this evidence snapshot. Showing the current territory instead.';}}
+    if(linkedId){const linked=people.find(p=>p.id===linkedId);if(linked){selected=linked;contactView=profileStage(linked);$('territory').value='all';$('eventType').value='all';}else{$('error').hidden=false;$('error').textContent='The linked prospect is unavailable in this evidence snapshot. Showing the current territory instead.';}}
     $('exportWatchlist').disabled=false;$('importWatchlist').disabled=false;render();renderPilot();
     if(linkedId&&selected?.id===linkedId)$('selected').scrollIntoView({block:'start'});
   }catch(error){catalog=null;people=[];selected=null;$('detail').hidden=true;$('error').hidden=false;$('error').textContent=`Could not load evidence: ${error.message}. No opportunities or scores are asserted. Reload to retry.`;$('leads').innerHTML='<p class="empty">Evidence unavailable. No records released.</p>';$('coverage').textContent='Source coverage unavailable';$('systemStatus').textContent='Evidence unavailable';for(const id of ['mCount','mValue','mHigh','mFresh'])$(id).textContent='UNKNOWN';}
