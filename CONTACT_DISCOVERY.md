@@ -1,5 +1,18 @@
 # Contact sourcing
 
+After a validated and production-verified refresh, the run publishes a
+`contact-enrichment-worklist` artifact keyed to the exact catalog SHA-256.
+It queues each trigger-backed profile lacking either named work channel,
+with all qualifying trigger references, the disclosed role, and missing
+fields. The filing issuer and historical title are not treated as verified
+current employment. The artifact contains no email or phone values and
+does not call providers or assert unverified contacts.
+
+The dashboard, CSV and JSON use three distinct stages: research only, one
+verified work channel, and complete. Complete requires a qualifying trigger
+and both a current named work email and a current named office phone;
+reachability and consent remain separate unknowns.
+
 Generate a recent, review-only worklist for a market using the same bundled
 ZIP and distance logic as the catalog. Locations describe the source-backed
 professional geography, not a residence.

@@ -8,7 +8,7 @@ const start=source.indexOf('  const filterKey=JSON.stringify(');
 const end=source.indexOf('  const cards=pagePeople.map',start);
 assert.ok(start>=0&&end>start);
 const controls={search:{value:''},territory:{value:'all'},eventType:{value:'Planning'},minimumScore:{value:'0'},contactAvailability:{value:'all'}};
-const ctx=vm.createContext({$:id=>controls[id],watchOnly:false,researchOnly:false,territoryOrigin:{zip:'29412',state:'SC'},prospectPage:0,prospectFilterKey:'',PROSPECT_PAGE_SIZE:50,visible:Array.from({length:123},(_,id)=>({id}))});
+const ctx=vm.createContext({$:id=>controls[id],watchOnly:false,contactView:'COMPLETE',territoryOrigin:{zip:'29412',state:'SC'},prospectPage:0,prospectFilterKey:'',PROSPECT_PAGE_SIZE:50,visible:Array.from({length:123},(_,id)=>({id}))});
 const run=()=>vm.runInContext('(()=>{'+source.slice(start,end)+';return {offset,pageCount,ids:pagePeople.map(p=>p.id)};})()',ctx);
 assert.equal(run().ids.length,50);
 ctx.prospectPage=1;assert.equal(run().ids[0],50);
@@ -16,6 +16,7 @@ ctx.prospectPage=2;assert.equal(run().ids.length,23);assert.equal(run().ids[22],
 ctx.prospectPage=99;assert.equal(run().offset,100);
 ctx.prospectPage=-1;assert.equal(run().offset,0);
 ctx.prospectPage=2;controls.search.value='new';assert.equal(run().offset,0);
+ctx.prospectPage=2;ctx.contactView='ONE_VERIFIED_WORK_CHANNEL';assert.equal(run().offset,0);
 ctx.visible=[];assert.equal(run().ids.length,0);assert.equal(run().pageCount,1);
 assert.ok(!source.includes('visible.slice(0,100)'));
 console.log('Prospect pagination regression checks passed');
