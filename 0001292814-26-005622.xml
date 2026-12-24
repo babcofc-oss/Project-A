@@ -1,0 +1,93 @@
+<?xml version="1.0"?>
+<ownershipDocument>
+
+    <schemaVersion>X0609</schemaVersion>
+
+    <documentType>4</documentType>
+
+    <periodOfReport>2026-12-21</periodOfReport>
+
+    <notSubjectToSection16>0</notSubjectToSection16>
+
+    <issuer>
+        <issuerCik>0001119639</issuerCik>
+        <issuerName>PETROBRAS - PETROLEO BRASILEIRO SA</issuerName>
+        <issuerTradingSymbol>PBR</issuerTradingSymbol>
+        <issuerForeignTradingSymbol>PETR3</issuerForeignTradingSymbol>
+    </issuer>
+
+    <reportingOwner>
+        <reportingOwnerId>
+            <rptOwnerCik>0002119592</rptOwnerCik>
+            <rptOwnerName>Melgarejo Fernando Sabbi</rptOwnerName>
+        </reportingOwnerId>
+        <reportingOwnerAddress>
+            <rptOwnerNonUSAddressFlag>true</rptOwnerNonUSAddressFlag>
+            <rptOwnerStreet1>RUA HENRIQUE VALADARES 28</rptOwnerStreet1>
+            <rptOwnerStreet2>19 TH FLOOR, A TOWER</rptOwnerStreet2>
+            <rptOwnerCity>RIO DE JANEIRO</rptOwnerCity>
+            <rptOwnerNonUSStateTerritory>RIO DE JANEIRO</rptOwnerNonUSStateTerritory>
+            <rptOwnerCountry>D5</rptOwnerCountry>
+            <rptOwnerZipCode>20231-030</rptOwnerZipCode>
+            <rptOwnerStateDescription>BRAZIL</rptOwnerStateDescription>
+        </reportingOwnerAddress>
+        <reportingOwnerRelationship>
+            <isDirector>0</isDirector>
+            <isOfficer>1</isOfficer>
+            <isTenPercentOwner>0</isTenPercentOwner>
+            <isOther>0</isOther>
+            <officerTitle>Chief Financial Officer</officerTitle>
+            <otherText></otherText>
+        </reportingOwnerRelationship>
+    </reportingOwner>
+
+    <aff10b5One>0</aff10b5One>
+
+    <derivativeTable>
+        <derivativeHolding>
+            <securityTitle>
+                <value>Phantom Shares</value>
+                <footnoteId id="F1"/>
+            </securityTitle>
+            <conversionOrExercisePrice>
+                <value>8.04</value>
+                <footnoteId id="F2"/>
+            </conversionOrExercisePrice>
+            <exerciseDate>
+                <footnoteId id="F3"/>
+            </exerciseDate>
+            <expirationDate>
+                <footnoteId id="F3"/>
+            </expirationDate>
+            <underlyingSecurity>
+                <underlyingSecurityTitle>
+                    <value>PETR3</value>
+                </underlyingSecurityTitle>
+                <underlyingSecurityShares>
+                    <value>286.84</value>
+                </underlyingSecurityShares>
+            </underlyingSecurity>
+            <postTransactionAmounts>
+                <sharesOwnedFollowingTransaction>
+                    <value>21505.56</value>
+                </sharesOwnedFollowingTransaction>
+            </postTransactionAmounts>
+            <ownershipNature>
+                <directOrIndirectOwnership>
+                    <value>D</value>
+                </directOrIndirectOwnership>
+            </ownershipNature>
+        </derivativeHolding>
+    </derivativeTable>
+
+    <footnotes>
+        <footnote id="F1">Phantom shares are granted pursuant to the Petrobras Performance Award Program. The phantom shares are referenced to the PETR3 common share price and are settled in cash upon vesting. The deferred portion of the award vests in four equal annual instalments. Additional phantom shares are credited proportionally upon the payment of dividends or interest on equity by the company.</footnote>
+        <footnote id="F2">Closing price on December 21st, 2026, less the aggregate gross value of dividends with ex-dividend date on the same day. The price reported in column 2 is a convenience conversion of the 45.61 BRL per share into U.S. dollars based on the Central Bank of Brazil exchange rate of 5.6759 BRL per 1.00 USD on December 21st, 2026.</footnote>
+        <footnote id="F3">Additional phantom shares credited as a result of dividend payment by Petrobras (record date of December 21st, 2026), as provided by Petrobras Performance Award Program's rules.</footnote>
+    </footnotes>
+
+    <ownerSignature>
+        <signatureName>/s/ Fernando Sabbi Melgarejo</signatureName>
+        <signatureDate>2026-12-23</signatureDate>
+    </ownerSignature>
+</ownershipDocument>
