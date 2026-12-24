@@ -69,6 +69,26 @@ or two vendors agreeing does not verify the contact. Unconfirmed and conflicting
 routes cannot increase coverage. Use only permitted exports; do not upload or
 commit the input file or treat it as permission to publish or contact anyone.
 
+To import approved bulk CSVs without manually transcribing candidates:
+
+```sh
+python3 scripts/import-contact-batch.py baseline.json \
+  --provider provider_a provider-map.json vendor-export.csv \
+  --as-of YYYY-MM-DD --bindings identity-review.json --output private-packet.json
+node scripts/evaluate-contact-waterfall.js private-packet.json
+```
+
+Use a private working directory outside the checkout. Repeat `--provider`
+with a different label to compare sources in order. The baseline must contain
+the exact frozen cohort with `match_key` and `id` on every row. Map the export
+headers for `match_key`, `name`, `employer`, `employer_domain`, `role`,
+`observed_at`, and at least one of `work_email` or `office_phone`. A phone
+mapping also requires `phone_type`, explicitly labeled `direct office`,
+`direct work` or `work direct dial`. Do not set missing dates to today's
+date or reclassify a mobile or unknown phone. Append independent reviewer
+decisions via `--decisions` with a fresh output path after review. This is
+an offline import, not a paid lookup, publication, or outreach operation.
+
 Measure lift on a pinned cohort rather than comparing changing totals:
 `node scripts/contact-review-queue.js --compare before.json after.json --recent-only`.
 This separately tracks profiles with any named professional channel and both
