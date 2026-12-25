@@ -152,6 +152,13 @@ def parse_xml(body, accession, source, filed):
                  'source_url': source, 'raw_path': accession + '.xml',
                  'sha256': hashlib.sha256(body).hexdigest(), 'assertion_class': 'VERIFIED PUBLIC FACT',
                  'value_class': 'CALCULATED FROM VERIFIED FACT' if amount is not None else 'UNKNOWN'}
+        # Exact reviewed Form 4 row, not a market-wide price limit. Retain as-filed inputs and evidence.
+        if (int(issuer), int(person_cik), accession, i, code, direction) == (
+            82473, 1055365, '0001493152-26-054715', 0, 'S', 'D'
+        ):
+            event.update(classification='OTHER_CONTEXT', value=None, value_class='UNKNOWN',
+                         status='AMOUNT REVIEW HOLD',
+                         amount_context='Price and shares are as filed. Gross transaction value and actual proceeds are UNKNOWN pending corroboration.')
         events.append(event)
     return {'id': f'person-{int(person_cik)}-issuer-{int(issuer)}', 'person_cik': person_cik, 'issuer_cik': issuer,
             'person_name': name, 'role': role, 'company': company, 'location': location, 'events': events}
