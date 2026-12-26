@@ -24,6 +24,7 @@ GENERIC = {'info', 'contact', 'hello', 'support', 'sales', 'office', 'reception'
            'board', 'privacy', 'careers', 'legal', 'compliance', 'hr'}
 EMAIL = re.compile(r'[a-z0-9][a-z0-9._%+-]*@([a-z0-9.-]+)', re.I | re.ASCII)
 PHONE = re.compile(r'(?:(?:tel:)?\+1[ .-]*)?\(?([2-9]\d{2})\)?[ .-]*([2-9]\d{2})[ .-]*(\d{4})(?:[ ]*(?:;ext=|ext\.?[ ]*|x[ ]*)(\d{1,8}))?', re.I | re.ASCII)
+KINDS = {'EMAIL', 'PHONE'}
 
 
 def unique(rows, key):
@@ -218,6 +219,14 @@ def run(cohort, manifest, root, as_of):
         if any(len(owners[item]) > 1 for item in candidates.items()):
             row['state'] = 'CONFLICT_SHARED_ROUTE'
             row.pop('candidates', None)
+        elif candidates:
+            row['review_keys'] = {
+                kind: hashlib.sha256(json.dumps({
+                    'version': 1, 'receipt': {k: v for k, v in row.items() if k != 'candidates'},
+                    'kind': kind, 'target': target,
+                }, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+                for kind, target in candidates.items()
+            }
     pending = [r['candidates'] for r in rows if r['state'] == 'PENDING_INDEPENDENT_REVIEW']
     return {'cohort_size': len(people), 'snapshots_indexed': len(prepared),
             'statuses': dict(Counter(r['state'] for r in rows)),
@@ -226,16 +235,72 @@ def run(cohort, manifest, root, as_of):
             'independently_verified_added': 0}, rows
 
 
+def score(cohort, rows, decisions, as_of):
+    """Score reviewer decisions on a fresh replay; never read user-provided receipts."""
+    people = unique(cohort, 'id')
+    replay = unique(rows, 'id')
+    if not people or replay.keys() != people.keys():
+        raise ValueError('Replay must match exact frozen cohort')
+    reviewed = unique(decisions, 'review_key')
+    missing = {}
+    for person_id, person in people.items():
+        fields = person['missing_fields']
+        if (not isinstance(fields, list) or not all(isinstance(k, str) and k in KINDS for k in fields)
+                or len(fields) != len(set(fields))):
+            raise ValueError('Invalid frozen missing fields')
+        missing[person_id] = set(fields)
+    filled = {p: KINDS - fields for p, fields in missing.items()}
+    before = {key: sum(len(c) >= n for c in filled.values()) for key, n in [('any', 1), ('both', 2)]}
+    known = set()
+    pending, confirmed, rejected = 0, 0, Counter()
+    for row in replay.values():
+        if row['state'] != 'PENDING_INDEPENDENT_REVIEW':
+            continue
+        for kind, key in row['review_keys'].items():
+            known.add(key)
+            decision = reviewed.get(key)
+            if not decision or decision['status'] == 'UNRESOLVED':
+                pending += 1
+                continue
+            if decision['status'] == 'REJECTED' and decision.get('reason') in {
+                'WRONG_IDENTITY', 'STALE_ROLE', 'RESTRICTED_PURPOSE',
+                'UNVERIFIABLE', 'GENERIC_OR_PERSONAL', 'SUPPRESSED', 'OTHER',
+            }:
+                rejected[decision['reason']] += 1
+                continue
+            if (decision['status'] != 'CONFIRMED' or decision.get('confirmed_identity_role_and_purpose') is not True
+                    or decision.get('matched_target') != row['candidates'][kind]
+                    or decision.get('reviewed_source_sha256') not in {row['source_sha256'], row.get('card_sha256')} - {None}):
+                raise ValueError('Confirmation must attest to identity, role, purpose, exact value and reviewed evidence')
+            latest_capture = max(row['captured_on'], row['binding_reviewed_on'],
+                                 row.get('card_captured_on', row['captured_on']))
+            if not date.fromisoformat(latest_capture) <= date.fromisoformat(decision['reviewed_on']) <= as_of:
+                raise ValueError('Confirmation date is outside the source review window')
+            confirmed += 1
+            filled[row['id']].add(kind)
+    if reviewed.keys() - known:
+        raise ValueError('Unknown or stale review key: replay current evidence before scoring')
+    after = {key: sum(len(c) >= n for c in filled.values()) for key, n in [('any', 1), ('both', 2)]}
+    return {'before': before, 'after': after,
+            'incremental_any': after['any'] - before['any'],
+            'incremental_both': after['both'] - before['both'],
+            'confirmed_routes': confirmed, 'pending_routes': pending, 'rejected_routes': dict(rejected)}
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('cohort', type=Path)
     cli.add_argument('manifest', type=Path)
     cli.add_argument('--as-of', type=date.fromisoformat, default=date.today())
     cli.add_argument('--review-output', type=Path, help='Optional new private file outside Git; contains work contacts')
+    cli.add_argument('--decisions', type=Path, help='Optional private independent reviewer decisions, scored on replay')
     args = cli.parse_args()
     cohort = json.loads(args.cohort.read_text(encoding='utf-8'))['cohort']
     manifest = json.loads(args.manifest.read_text(encoding='utf-8'))
     summary, rows = run(cohort, manifest, args.manifest.parent, args.as_of)
+    if args.decisions:
+        summary.pop('independently_verified_added')
+        summary['review_score'] = score(cohort, rows, json.loads(args.decisions.read_text(encoding='utf-8')), args.as_of)
     if args.review_output:
         path = args.review_output.resolve()
         if any((directory / '.git').exists() for directory in path.parents):

@@ -62,9 +62,19 @@ Only `GENERAL_PROFESSIONAL` source and binding purpose enter extraction.
 
 ### Measure lift without moving the denominator
 
+After an independent reviewer inspects the exact attributed route and published
+purpose, pass a private JSON array with `--decisions /private/decisions.json`.
+Each decision uses a channel-specific `review_key` from the private receipt.
+Use status `UNRESOLVED`, `REJECTED` (with a reason such as
+`RESTRICTED_PURPOSE`), or `CONFIRMED` (with `matched_target`,
+`reviewed_source_sha256`, `reviewed_on`, and
+`confirmed_identity_role_and_purpose: true`). A digest/key binds the review to
+the exact evidence; it does not itself verify a contact. A changed receipt must
+be reviewed again. Include frozen `missing_fields` arrays; the scorer never
+substitutes people or fills missing fields using pending results.
+
 Report frozen cohort size, employer snapshots indexed, reasons for unreviewed
-and rejected rows, candidate any/email/phone/both, then independently verified
-incremental any/both after review. Existing reviewed contacts replayed as positive
-controls are not new yield. This CLI never writes the catalog or increases the
-verified total. A private reviewer decision and the existing release path are
-required before any authorized publication.
+and rejected rows, candidate any/email/phone/both, then incremental any/both
+after independent review. Previously verified fields do not count as lift. The
+score is aggregate-only and never writes the catalog. A separate authorized
+release is required for publication.

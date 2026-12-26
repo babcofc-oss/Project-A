@@ -5,7 +5,7 @@ import unittest
 from datetime import date
 from pathlib import Path
 
-from employer_contact_batch import run
+from employer_contact_batch import run, score
 
 
 class EmployerBatchTests(unittest.TestCase):
@@ -118,6 +118,39 @@ class EmployerBatchTests(unittest.TestCase):
         row['card_url'] = 'https://example.org/team/one.vcf'
         row['card_captured_on'] = '2026-11-01'
         self.assertEqual(run(self.cohort, self.manifest, self.root, self.day)[1][0]['state'], 'STALE_OR_FUTURE_EVIDENCE')
+
+    def test_frozen_score_distinguishes_controls_completion_and_unknowns(self):
+        for i in range(50):
+            key = f'M{i+1:03}'
+            self.cohort.append(dict(id=key, issuer_cik='100', missing_fields=['EMAIL', 'PHONE']))
+        self.cohort = self.cohort[3:]
+        for key, fields in [('M001', []), ('M002', ['PHONE']), ('M003', ['EMAIL', 'PHONE'])]:
+            self.add(key, f'{key.lower()}@example.org', phones=[f'+120255501{key[-2:]}'])
+            self.cohort[-1]['missing_fields'] = fields
+        self.snapshot()
+        _, rows = run(self.cohort, self.manifest, self.root, self.day)
+        receipts = {p['id']: p for p in rows}
+
+        def confirm(key, kind):
+            p = receipts[key]
+            return dict(review_key=p['review_keys'][kind], status='CONFIRMED', reviewed_on='2026-12-26',
+                        confirmed_identity_role_and_purpose=True, matched_target=p['candidates'][kind],
+                        reviewed_source_sha256=p['source_sha256'])
+
+        decisions = [confirm('M001', 'EMAIL'), confirm('M002', 'PHONE'), confirm('M003', 'EMAIL')]
+        result = score(self.cohort, rows, decisions, self.day)
+        self.assertEqual(result['before'], {'any': 2, 'both': 1})
+        self.assertEqual(result['after'], {'any': 3, 'both': 2})
+        self.assertEqual((result['incremental_any'], result['incremental_both']), (1, 1))
+        self.assertEqual(result['pending_routes'], 3)
+        self.assertNotIn('example.org', json.dumps(result))
+        decisions[0]['matched_target'] = 'wrong@example.org'
+        with self.assertRaisesRegex(ValueError, 'exact value'):
+            score(self.cohort, rows, decisions, self.day)
+        decisions[0] = confirm('M001', 'EMAIL')
+        self.source['captured_on'] = '2026-12-26'
+        with self.assertRaisesRegex(ValueError, 'stale review key'):
+            score(self.cohort, run(self.cohort, self.manifest, self.root, self.day)[1], decisions, self.day)
 
 
 if __name__ == '__main__':
