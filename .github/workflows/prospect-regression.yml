@@ -27,3 +27,4 @@ jobs:
       - run: node test_contact_waterfall.js
       - run: node scripts/company-route-diagnostic.js catalog.json
       - run: python3 -m unittest -v test_retrieve_profile_contacts
+      - run: python3 -m unittest -v test_employer_contact_batch
