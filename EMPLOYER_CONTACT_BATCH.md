@@ -16,8 +16,8 @@ or permission to contact someone.
    purpose. Save permitted public source snapshots in a **private directory outside
    Git**; note the capture date and calculate SHA-256. Put the manifest alongside
    the snapshots. Allow only sources with a documented basis for this use.
-3. In the manifest, make one `sources` entry per unique URL, and at most one
-   `bindings` entry per person for this pass. Confirm the exact name, current
+3. In the manifest, make one `sources` entry per unique URL, and one
+   `bindings` entry per person/source pair. Confirm the exact name, current
    title, employer and issuer relationship before approving a binding; filing
    issuer is not necessarily employer. A second professional role is not a
    substitute for this review. Do not mark investor, board, patient, media,
@@ -33,6 +33,9 @@ or permission to contact someone.
    must be new and outside Git; it is created owner-only. Keep it private.
    Duplicated contacts across people go to conflict review; review candidate
    provenance and published purpose before any separately authorized promotion.
+   Repeated listings for the same work channel count once and retain each source.
+   Conflicting targets for a channel are held while another uncontested channel
+   can still be reviewed. Conflicting employer/title evidence is not combined.
    Use the source URL and byte digest to replay receipts. Recheck source and
    binding within 30 days or immediately on a job-change signal.
 

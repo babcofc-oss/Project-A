@@ -152,6 +152,38 @@ class EmployerBatchTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'stale review key'):
             score(self.cohort, run(self.cohort, self.manifest, self.root, self.day)[1], decisions, self.day)
 
+    def test_multiple_sources_merge_channels_without_duplicate_credit(self):
+        row, person = self.add('one', 'one@example.org')
+        self.cohort[0]['missing_fields'] = ['EMAIL', 'PHONE']
+        self.snapshot()
+        self.manifest['sources'].append(dict(self.source, source_id='second',
+            url='https://example.org/team-extended', snapshot='extended.html'))
+        self.manifest['bindings'].append(dict(row, source_id='second'))
+        source = self.manifest['sources'][-1]
+        def second(email):
+            node = dict(person, email=email,
+                        contactPoint=[dict(contactType='Direct office', telephone='+12025550144')])
+            body = ('<script type="application/ld+json">' + json.dumps(node) + '</script>').encode()
+            (self.root / 'extended.html').write_bytes(body)
+            source['sha256'] = hashlib.sha256(body).hexdigest()
+        second('one@example.org')
+        summary, rows = run(self.cohort, self.manifest, self.root, self.day)
+        receipt = rows[0]
+        self.assertEqual((summary['candidate_any'], summary['candidate_both']), (1, 1))
+        self.assertEqual(len(receipt['route_sources']['EMAIL']), 2)
+        self.assertEqual(len(receipt['route_sources']['PHONE']), 1)
+        decisions = [dict(review_key=receipt['review_keys'][kind], status='CONFIRMED',
+                          reviewed_on='2026-12-26', confirmed_identity_role_and_purpose=True,
+                          matched_target=target, reviewed_source_sha256=source['sha256'])
+                     for kind, target in receipt['candidates'].items()]
+        result = score(self.cohort, rows, decisions, self.day)
+        self.assertEqual((result['incremental_any'], result['incremental_both']), (1, 1))
+        second('other@example.org')
+        summary, rows = run(self.cohort, self.manifest, self.root, self.day)
+        self.assertEqual(summary['people_with_source_disagreement'], 1)
+        self.assertEqual(rows[0]['conflicting_channels'], ['EMAIL'])
+        self.assertEqual(set(rows[0]['candidates']), {'PHONE'})
+
 
 if __name__ == '__main__':
     unittest.main()

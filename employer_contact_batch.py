@@ -117,23 +117,62 @@ def filter_candidates(candidates, source):
     return result
 
 
+def combine_source_receipts(receipts):
+    """Keep per-channel evidence; do not choose a winner between disputed routes."""
+    if len(receipts) == 1:
+        return receipts[0]
+    if all(row['state'] == 'SUPPRESSED' for row in receipts):
+        return {'id': receipts[0]['id'], 'state': 'SUPPRESSED'}
+    output = {'id': receipts[0]['id'], 'state': 'NO_QUALIFYING_CHANNEL',
+              'source_statuses': dict(Counter(row['state'] for row in receipts))}
+    pending = [row for row in receipts if row['state'] == 'PENDING_INDEPENDENT_REVIEW']
+    if not pending:
+        return output
+    if len({(row['employer'], row['title']) for row in pending}) != 1:
+        output['state'] = 'CONFLICT_CURRENT_ROLE'
+        return output
+    candidates, source_by_kind, conflicts = {}, {}, []
+    for kind in sorted(KINDS):
+        matches = [row for row in pending if kind in row['candidates']]
+        targets = {row['candidates'][kind] for row in matches}
+        if len(targets) > 1:
+            conflicts.append(kind)
+        elif targets:
+            candidates[kind] = targets.pop()
+            source_by_kind[kind] = [{k: v for k, v in row.items() if k not in {'id', 'state', 'candidates'}}
+                                    for row in sorted(matches, key=lambda row: row['source_url'])]
+    return {**output, 'candidates': candidates, 'route_sources': source_by_kind,
+            'conflicting_channels': conflicts,
+            'state': 'PENDING_INDEPENDENT_REVIEW' if candidates else 'CONFLICT_SAME_CHANNEL'}
+
+
 def run(cohort, manifest, root, as_of):
     root = root.resolve()
     people = unique(cohort, 'id')
     if not people:
         raise ValueError('Frozen cohort cannot be empty')
     sources = unique(manifest['sources'], 'source_id')
-    bindings = unique(manifest['bindings'], 'id')
-    if bindings.keys() - people.keys():
-        raise ValueError('Binding outside frozen cohort')
+    bindings = defaultdict(list)
+    seen_bindings = set()
+    if not isinstance(manifest['bindings'], list) or len(manifest['bindings']) > MAX_ROWS:
+        raise ValueError('Invalid binding count')
+    for row in manifest['bindings']:
+        person_id, source_id = row['id'], row['source_id']
+        if person_id not in people:
+            raise ValueError('Binding outside frozen cohort')
+        if (person_id, source_id) in seen_bindings:
+            raise ValueError('Duplicate person–source binding')
+        seen_bindings.add((person_id, source_id))
+        bindings[person_id].append(row)
     if len({s['url'] for s in sources.values()}) != len(sources):
         raise ValueError('Duplicate source URL')
     prepared = {}
-    rows = []
-    for person_id, person in people.items():
-        row = bindings.get(person_id)
+    source_receipts = defaultdict(list)
+    work = ((person_id, person, row) for person_id, person in people.items()
+            for row in bindings.get(person_id, [None]))
+    for person_id, person, row in work:
         receipt = {'id': person_id, 'state': 'NO_APPROVED_BINDING'}
-        rows.append(receipt)
+        source_receipts[person_id].append(receipt)
         if person_id in manifest.get('suppressed_ids', []):
             receipt['state'] = 'SUPPRESSED'
             continue
@@ -210,16 +249,23 @@ def run(cohort, manifest, root, as_of):
                            binding_reviewed_on=row['reviewed_on'], purpose=GENERAL, candidates=candidates, **evidence)
         except (ValueError, TypeError, AttributeError, OSError, KeyError, RecursionError):
             receipt['state'] = 'REJECTED_INPUT_OR_SOURCE'
+    rows = [combine_source_receipts(receipts) for receipts in source_receipts.values()]
     owners = defaultdict(set)
-    for row in rows:
-        for item in row.get('candidates', {}).items():
-            owners[item].add(row['id'])
+    for receipts in source_receipts.values():
+        for row in receipts:
+            for item in row.get('candidates', {}).items():
+                owners[item].add(row['id'])
     for row in rows:
         candidates = row.get('candidates', {})
-        if any(len(owners[item]) > 1 for item in candidates.items()):
-            row['state'] = 'CONFLICT_SHARED_ROUTE'
-            row.pop('candidates', None)
-        elif candidates:
+        shared = [kind for kind, target in candidates.items() if len(owners[kind, target]) > 1]
+        if shared:
+            row['shared_channels'] = sorted(shared)
+            for kind in shared:
+                del candidates[kind]
+                row.get('route_sources', {}).pop(kind, None)
+            if not candidates:
+                row['state'] = 'CONFLICT_SHARED_ROUTE'
+        if candidates:
             row['review_keys'] = {
                 kind: hashlib.sha256(json.dumps({
                     'version': 1, 'receipt': {k: v for k, v in row.items() if k != 'candidates'},
@@ -229,6 +275,8 @@ def run(cohort, manifest, root, as_of):
             }
     pending = [r['candidates'] for r in rows if r['state'] == 'PENDING_INDEPENDENT_REVIEW']
     return {'cohort_size': len(people), 'snapshots_indexed': len(prepared),
+            'people_with_source_disagreement': sum(bool(r.get('conflicting_channels')) or
+                                                   r['state'] == 'CONFLICT_CURRENT_ROLE' for r in rows),
             'statuses': dict(Counter(r['state'] for r in rows)),
             'candidate_any': len(pending), 'candidate_both': sum(len(c) == 2 for c in pending),
             'candidate_email': sum('EMAIL' in c for c in pending), 'candidate_phone': sum('PHONE' in c for c in pending),
@@ -268,12 +316,14 @@ def score(cohort, rows, decisions, as_of):
             }:
                 rejected[decision['reason']] += 1
                 continue
+            sources = row.get('route_sources', {}).get(kind, [row])
+            matching = [source for source in sources if decision.get('reviewed_source_sha256') in
+                        {source['source_sha256'], source.get('card_sha256')} - {None}]
             if (decision['status'] != 'CONFIRMED' or decision.get('confirmed_identity_role_and_purpose') is not True
-                    or decision.get('matched_target') != row['candidates'][kind]
-                    or decision.get('reviewed_source_sha256') not in {row['source_sha256'], row.get('card_sha256')} - {None}):
+                    or decision.get('matched_target') != row['candidates'][kind] or not matching):
                 raise ValueError('Confirmation must attest to identity, role, purpose, exact value and reviewed evidence')
-            latest_capture = max(row['captured_on'], row['binding_reviewed_on'],
-                                 row.get('card_captured_on', row['captured_on']))
+            latest_capture = max(max(source['captured_on'], source['binding_reviewed_on'],
+                                     source.get('card_captured_on', source['captured_on'])) for source in matching)
             if not date.fromisoformat(latest_capture) <= date.fromisoformat(decision['reviewed_on']) <= as_of:
                 raise ValueError('Confirmation date is outside the source review window')
             confirmed += 1
