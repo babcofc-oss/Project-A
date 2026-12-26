@@ -12,7 +12,7 @@ from datetime import date
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from profile_contacts import PersonMarkup
+from profile_contacts import PersonMarkup, linked_card_candidates
 from retrieve_profile_contacts import PROFILES, retrieve
 
 MAX_BYTES = 1_000_000
@@ -170,12 +170,32 @@ def run(cohort, manifest, root, as_of):
                             index[node['url']].append(node)
                 prepared[source_id] = (data, index, digest)
             data, index, digest = prepared[source_id]
+            evidence = {}
             if source['format'] == 'DIRECTORY_JSONLD':
                 candidates, miss = directory_candidates(index, row)
             elif source['format'] == 'KNOWN_EMPLOYER_PROFILE':
                 if PROFILES.get(person_id) != (source['url'], row['name'], row['title'], source['domain']) or row['profile_url'] != source['url']:
                     raise ValueError('Known profile binding changed')
                 candidates, miss = retrieve(person_id, data)['candidates'], 'NO_QUALIFYING_CHANNEL'
+            elif source['format'] == 'EMPLOYER_LINKED_VCARD':
+                card_url = row['card_url']
+                if row['profile_url'] != source['url'] or not approved_url(card_url, host):
+                    raise ValueError('Card or profile differs from approved source')
+                card = read_snapshot(root, row['card_snapshot'])
+                card_digest = hashlib.sha256(card).hexdigest()
+                if card_digest != row['card_sha256']:
+                    raise ValueError('Business card digest changed')
+                card_age = (as_of - date.fromisoformat(row['card_captured_on'])).days
+                if not 0 <= card_age <= MAX_AGE:
+                    receipt['state'] = 'STALE_OR_FUTURE_EVIDENCE'
+                    continue
+                candidates = linked_card_candidates(
+                    data.decode('utf-8-sig'), source['url'], card.decode('utf-8-sig'), card_url,
+                    name=row['name'], organization=row['employer'], title=row['title'],
+                    domain=source['domain'], company_phones=source['main_lines'])['candidates']
+                evidence = {'card_url': card_url, 'card_sha256': card_digest,
+                            'card_captured_on': row['card_captured_on']}
+                miss = 'NO_QUALIFYING_CHANNEL'
             else:
                 raise ValueError('Unsupported source format')
             if (not isinstance(source['main_lines'], list)
@@ -186,7 +206,7 @@ def run(cohort, manifest, root, as_of):
             receipt.update(state='PENDING_INDEPENDENT_REVIEW' if candidates else miss,
                            source_url=source['url'], source_sha256=digest, captured_on=source['captured_on'],
                            employer=row['employer'], title=row['title'], profile_url=row['profile_url'],
-                           binding_reviewed_on=row['reviewed_on'], purpose=GENERAL, candidates=candidates)
+                           binding_reviewed_on=row['reviewed_on'], purpose=GENERAL, candidates=candidates, **evidence)
         except (ValueError, TypeError, AttributeError, OSError, KeyError, RecursionError):
             receipt['state'] = 'REJECTED_INPUT_OR_SOURCE'
     owners = defaultdict(set)

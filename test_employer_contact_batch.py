@@ -98,6 +98,27 @@ class EmployerBatchTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'outside frozen cohort'):
             run(self.cohort, self.manifest, self.root, self.day)
 
+    def test_linked_vcard_retains_both_artifacts_and_rejects_bad_inputs(self):
+        row, _ = self.add('one')
+        self.source.update(format='EMPLOYER_LINKED_VCARD', url=row['profile_url'])
+        card = b'BEGIN:VCARD\nFN:Test one\nORG:Example;Client Service\nTITLE:Director\nEMAIL:one@example.org\nTEL;TYPE=WORK:+12025550144\nTEL;TYPE=CELL:+12025550155\nEND:VCARD\n'
+        profile = b'<h1>Test one</h1><a href="/team/one.vcf">Work card</a>'
+        (self.root / 'team.html').write_bytes(profile)
+        (self.root / 'one.vcf').write_bytes(card)
+        self.source['sha256'] = hashlib.sha256(profile).hexdigest()
+        row.update(card_url='https://example.org/team/one.vcf', card_snapshot='one.vcf',
+                   card_sha256=hashlib.sha256(card).hexdigest(), card_captured_on='2026-12-26')
+        summary, rows = run(self.cohort, self.manifest, self.root, self.day)
+        self.assertEqual(summary['candidate_both'], 1)
+        self.assertEqual(rows[0]['candidates']['PHONE'], '+12025550144')
+        self.assertEqual(rows[0]['source_sha256'], self.source['sha256'])
+        self.assertEqual(rows[0]['card_sha256'], row['card_sha256'])
+        row['card_url'] = 'https://example.org/team/other.vcf'
+        self.assertEqual(run(self.cohort, self.manifest, self.root, self.day)[1][0]['state'], 'REJECTED_INPUT_OR_SOURCE')
+        row['card_url'] = 'https://example.org/team/one.vcf'
+        row['card_captured_on'] = '2026-11-01'
+        self.assertEqual(run(self.cohort, self.manifest, self.root, self.day)[1][0]['state'], 'STALE_OR_FUTURE_EVIDENCE')
+
 
 if __name__ == '__main__':
     unittest.main()

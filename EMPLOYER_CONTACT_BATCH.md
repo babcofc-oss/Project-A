@@ -51,8 +51,14 @@ Only `GENERAL_PROFESSIONAL` source and binding purpose enter extraction.
   employer-domain named emails and explicitly typed direct-office numbers
   are candidates. An untyped telephone is not a named work phone.
 - `KNOWN_EMPLOYER_PROFILE`: reuse existing scoped FTI and RFE parsers for
-  their exact allowlisted identities. It is not a generic HTML or vCard scraper.
-  Other publisher layouts stay in the manual discovery queue until supported.
+  their exact allowlisted identities.
+- `EMPLOYER_LINKED_VCARD`: store the named profile as the source snapshot
+  and supply `card_url`, `card_snapshot`, `card_sha256`, and
+  `card_captured_on` on its binding. The exact named profile must link to
+  that card on the same approved host; the card must agree on name, employer,
+  and title. The receipt retains both URLs and hashes. Only employer-domain
+  email and explicitly work-typed phone are considered. Other publisher
+  layouts stay in the manual discovery queue until supported.
 
 ### Measure lift without moving the denominator
 
