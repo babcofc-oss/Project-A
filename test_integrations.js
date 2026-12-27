@@ -64,3 +64,53 @@ async function checkDownload(){
   }
 }
 checkDownload().catch(error=>{console.error(error);process.exitCode=1;});
+
+ // Audit regression: unknown/invalid status must not advertise a current feed,
+ // and implicit selection changes must not leave a prepared export attached
+ // to the previously selected person.
+(function checkFeedAndNavigation(){
+  const P=require('./priority.js'), vm=require('node:vm');
+  const at=new Date('2026-12-27T13:00:00Z');
+  for(const [feed_health,expected] of [
+    [null,'UNMONITORED'],
+    [{status:'PENDING',last_success_at:'2026-12-27T12:00:00Z'},'UNKNOWN'],
+    [{status:'OK',last_success_at:null},'UNKNOWN'],
+    [{status:'OK',last_success_at:'invalid'},'UNKNOWN'],
+    [{status:'OK',last_success_at:'2026-12-27T14:00:00Z'},'UNKNOWN'],
+    [{status:'OK',last_success_at:'2026-12-27T12:00:00Z'},'CURRENT'],
+    [{status:'OK',last_success_at:'2026-12-25T12:59:00Z'},'STALE'],
+    [{status:'FAILED',last_success_at:'2026-12-27T12:00:00Z'},'FAILED']
+  ]){
+    const state=P.health({feed_health},at);
+    assert.equal(state.status,expected);
+    assert.equal(state.current,expected==='CURRENT');
+  }
+  const app=fs.readFileSync('app.js','utf8');
+  const section=(from,to)=>{
+    const start=app.indexOf(from),end=app.indexOf(to,start+from.length);
+    assert.ok(start>=0&&end>start,from);
+    return app.slice(start,end);
+  };
+  const records=[{id:'first',stage:'COMPLETE'},{id:'second',stage:'RESEARCH_ONLY'}];
+  const controls=Object.fromEntries(['search','territory','eventType','minimumScore','contactAvailability','selected','saveStatus'].map(id=>[id,{value:'old',scrollIntoView(){}}]));
+  let clears=0;
+  const context=vm.createContext({selected:records[0],people:records,visible:[records[1]],next:records[0],returnToProspect:null,watchOnly:true,contactView:'COMPLETE',saved:new Set(),storageOK:true,
+    $:id=>controls[id],clearIntegrationExport(){clears++;},profileStage:p=>p.stage,setRadarPanel(){},render(){},localStorage:{setItem(){}},document:{}});
+  vm.runInContext(section('function setSelected(','function prospectListFacts(')+section('function openReviewedProspect(','document.addEventListener'),context);
+  vm.runInContext('setSelected(people[0])',context);assert.equal(clears,0);
+  vm.runInContext(section('  if(!visible.some(p=>p.id===selected?.id))','  $(\'territoryStatus\')'),context);
+  assert.equal(context.selected.id,'second');assert.equal(clears,1);
+  vm.runInContext(section('  if(next){setSelected(next);','  render();'),context);
+  assert.equal(context.selected.id,'first');assert.equal(clears,2);
+  vm.runInContext('openReviewedProspect("second")',context);
+  assert.equal(context.contactView,'RESEARCH_ONLY');assert.equal(context.selected.id,'second');assert.equal(context.watchOnly,false);assert.equal(clears,3);
+  assert.equal(controls.eventType.value,'all');assert.equal(controls.territory.value,'all');
+  vm.runInContext('openReviewedProspect("unavailable")',context);
+  assert.equal(context.selected.id,'second');assert.equal(clears,3);
+  vm.runInContext(section('function save(){','function setCenter('),context);
+  vm.runInContext('save()',context);assert.equal(clears,4);assert.ok(context.saved.has('second'));
+  vm.runInContext('save()',context);assert.equal(clears,5);assert.ok(!context.saved.has('second'));
+  context.saved=new Set(Array.from({length:1000},(_,i)=>'saved-'+i));
+  vm.runInContext('save()',context);assert.equal(context.saved.size,1000);assert.equal(clears,5);assert.match(controls.saveStatus.textContent,/limit is 1,000/);
+  console.log('Feed status and prospect export/navigation regressions passed.');
+})();
