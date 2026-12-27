@@ -351,7 +351,7 @@
         <div class="metrics" aria-live="polite">
           <div class="metric">
             <span class="metric-icon">PEOPLE</span><b id="mCount">—</b
-            ><small>Complete prospects in view</small>
+            ><small>Records in view</small>
           </div>
           <div class="metric">
             <span class="metric-icon">VALUE</span><b id="mValue">—</b
@@ -493,7 +493,6 @@
               </div>
               <p class="note trigger-help" id="triggerHelp" role="status"></p>
               <p class="note" id="territoryStatus" role="status"></p>
-              <p class="note" id="contactStatus" role="status"></p>
               <p class="note geo-note">
                 Radius uses the ZIP reference coordinate when searched,
                 otherwise disclosed mailing-ZIP references or Census city
@@ -503,13 +502,17 @@
                 distance. Unknown cities are excluded from radius views.
               </p>
             </details>
-            <div class="filters">
-              <button id="allView" class="filter on" aria-pressed="true">Complete prospects</button
+            <p class="note" id="catalogStatus" role="status">Loading nationwide catalog…</p>
+            <div class="filters" role="group" aria-label="Contact completeness">
+              <button id="allView" class="filter on" aria-pressed="true">All planning opportunities</button
+              ><button id="completeView" class="filter" aria-pressed="false">Complete profiles</button
               ><button id="partialView" class="filter" aria-pressed="false">One verified channel</button
-              ><button id="researchView" class="filter" aria-pressed="false">Research records</button
+              ><button id="researchView" class="filter" aria-pressed="false">Missing both channels</button
+              ><button id="monitoringView" class="filter" aria-pressed="false">Monitoring only</button
               ><button id="watchView" class="filter">★ Watchlist</button
               ><button id="reset" class="filter">Reset controls</button>
             </div>
+            <p class="note" id="contactStatus" role="status"></p>
             <details id="watchlistBackup">
               <summary>Back up / restore watchlist</summary>
               <p class="note">

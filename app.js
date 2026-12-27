@@ -10,7 +10,7 @@ let territoryData=null,territoryIndex=null,territoryOrigin=null,postalReference=
 let catalog=null, people=[], selected=null, watchOnly=false, saved=new Set(), storageOK=true;
 let reviewBaseline,reviewBaselineMessage='';
 try{const raw=JSON.parse(localStorage.getItem('project-a-watchlist-v1')||'[]');if(Array.isArray(raw))saved=new Set(raw.filter(x=>typeof x==='string'));}catch{storageOK=false;}
-function eventMatches(e,type){return type==='all'||(type==='Planning'?ProjectTriggers.actionable(e):type==='Transition'?e.classification==='EXECUTIVE_TRANSITION':type==='Liquidity'?e.classification==='LIQUIDITY':(e.code===type||e.trigger_type===type||e.classification===type));}
+function eventMatches(e,type,asOf=new Date()){return type==='all'||(type==='Planning'?ProjectContacts.eligibleEvent(e,ProjectTriggers.actionable,asOf):type==='Transition'?e.classification==='EXECUTIVE_TRANSITION':type==='Liquidity'?e.classification==='LIQUIDITY':(e.code===type||e.trigger_type===type||e.classification===type));}
 const ProjectAdvisor={guide(person){
   const questions={LIQUIDITY:['How are you thinking about taxes, diversification and near-term cash needs after the disclosed transaction?','What portion, if any, of the proceeds is actually available for planning?','Are there concentration, charitable or estate decisions that now deserve a coordinated review?'],EXECUTIVE_TRANSITION:['What decisions are still open around equity awards, benefits, deferred compensation and retirement timing?','Which announced dates are firm, and what remains conditional or subject to change?','Who should coordinate tax, legal and investment decisions before the transition?'],BUSINESS_EXIT:['What parts of the transaction are complete, and what ownership, proceeds or retained-equity facts still need verification?','What personal, tax, estate or family-governance decisions follow from the business transition?','What liquidity is actually available now versus subject to earn-outs, escrow or other restrictions?'],BOARD_APPOINTMENT:['Does the new board responsibility change compensation, equity exposure, benefits or time-horizon planning?','What compensation terms are documented, and which remain unknown?','Is this a monitoring event only, or does it create a current planning deadline?'],PROPOSED_SALE:['Has the proposed sale occurred, changed or expired?','What execution evidence would be required before treating this as realized liquidity?','Is the filing part of a pre-arranged plan or another constraint that changes the planning timeline?'],DEFAULT:['What changed, and which facts should be reconfirmed before treating it as a planning event?','What financial decisions, if any, are time-sensitive because of this event?','Which amounts, relationships and available-funds assumptions remain unknown?']};
   const types=[...new Set((person.events||[]).flatMap(event=>[event.classification,event.trigger_type,event.source_class==='FORM144'?'PROPOSED_SALE':null]).filter(Boolean))];
@@ -19,28 +19,43 @@ const ProjectAdvisor={guide(person){
   const date=event?.date||event?.filed_date||'the disclosed date',company=person.company||'the organization';
   return {basis,opener:`I noticed a public filing or announcement involving ${company} dated ${date}. I do not want to assume it created available funds or a planning need. Would it be useful to compare what is verified with the decisions that may still be open?`,questions:questions[basis],guardrail:'Do not claim net proceeds, investable assets, current role, advisor need or willingness to engage unless separately verified.'};
 }};
-let contactView='COMPLETE';
-const profileStage=p=>ProjectContacts.profileStage(p,ProjectTriggers.actionable);
-const isContactable=p=>profileStage(p)==='COMPLETE';
-const stageLabel={COMPLETE:'Complete profile',ONE_VERIFIED_WORK_CHANNEL:'One verified work channel',RESEARCH_ONLY:'Research only'};
+// Planning eligibility and contact completeness are independent dimensions.
+// Never hide a verified planning opportunity merely because enrichment is incomplete.
+const DEFAULT_CONTACT_VIEW='ALL';
+let contactView=DEFAULT_CONTACT_VIEW;
+const hasPlanningTrigger=(p,asOf=new Date())=>(p.events||[]).some(e=>ProjectContacts.eligibleEvent(e,ProjectTriggers.actionable,asOf));
+const contactViewStage=(p,asOf=new Date())=>hasPlanningTrigger(p,asOf)?ProjectContacts.profileStage(p,ProjectTriggers.actionable,asOf):'MONITORING';
+const stageLabel={COMPLETE:'Complete profile',ONE_VERIFIED_WORK_CHANNEL:'One verified work channel',RESEARCH_ONLY:'Missing both verified work channels',MONITORING:'Monitoring only'};
+function stageCounts(records,asOf=new Date()){
+  const counts={COMPLETE:0,ONE_VERIFIED_WORK_CHANNEL:0,RESEARCH_ONLY:0,MONITORING:0};
+  for(const p of records)counts[contactViewStage(p,asOf)]++;
+  return {...counts,total:records.length,planning:records.length-counts.MONITORING};
+}
+function matchesContactView(p,asOf){
+  return watchOnly||contactView==='ALL'||contactViewStage(p,asOf)===contactView;
+}
 function setContactView(mode){
   watchOnly=mode==='watchlist';
-  if(!watchOnly)contactView=mode;
+  if(!watchOnly){
+    if(mode==='MONITORING')$('eventType').value='all';
+    else if(contactView==='MONITORING')$('eventType').value='Planning';
+    contactView=mode;
+  }
   $('contactAvailability').value='all';
   render();
 }
-function rows(){
+function rows({ignoreStage=false,asOf=new Date()}={}){
   const q=$('search').value.trim().toLowerCase(),territory=$('territory').value,type=$('eventType').value,min=Number($('minimumScore').value);
   return people.filter(p=>{
     const city=p.location||{};
     if(!ProjectTerritory.inMarket(p,territoryOrigin,territory,territoryIndex))return false;
     if(watchOnly&&!saved.has(p.id))return false;
-    if(!watchOnly&&profileStage(p)!==contactView)return false;
+    if(!ignoreStage&&!matchesContactView(p,asOf))return false;
     if(p.computed.value<min)return false;
-    if(!ProjectContacts.matches(p,$('contactAvailability').value))return false;
-    if(type==='Hot'&&!p.priority.hot)return false;
-    if(type==='Converged'&&!p.computed.converged)return false;
-    if(!['Converged','Hot'].includes(type)&&!p.events.some(e=>eventMatches(e,type)))return false;
+    if(!ProjectContacts.matches(p,$('contactAvailability').value,asOf))return false;
+    if(type==='Hot'&&(!p.priority.hot||!hasPlanningTrigger(p,asOf)))return false;
+    if(type==='Converged'&&(!p.computed.converged||!hasPlanningTrigger(p,asOf)))return false;
+    if(type!=='all'&&!['Converged','Hot'].includes(type)&&!p.events.some(e=>eventMatches(e,type,asOf)))return false;
     return !q||`${p.id} ${p.person_name} ${displayName(p)} ${p.company} ${p.role} ${city.city} ${p.events.map(e=>e.fact+' '+e.classification).join(' ')}`.toLowerCase().includes(q);
   }).sort((a,b)=>b.computed.value-a.computed.value||b.computed.total-a.computed.total);
 }
@@ -71,23 +86,27 @@ function prospectListFacts(p,type){
 }
 function render(){
   if(!catalog)return;
-  const visible=rows();
+  const asOf=new Date();
+  const matching=rows({ignoreStage:true,asOf}),visible=matching.filter(p=>matchesContactView(p,asOf));
   const trigger=ProjectTriggers.byId[$('eventType').value];
   $('triggerHelp').textContent=trigger?`${trigger.label}: ${trigger.why} ${trigger.limit}`:$('eventType').value==='Planning'?'Verified planning triggers only. Proposed sales, ownership changes and registered offerings remain monitoring context until execution is evidenced.':$('eventType').value==='Transition'?ProjectTriggers.byId.EXECUTIVE_TRANSITION.why+' '+ProjectTriggers.byId.EXECUTIVE_TRANSITION.limit:'Audit / monitoring views include events that do not establish liquidity. Check each event’s evidence and stage.';
   renderTriggerGuide();
-  renderMarketCoverage();
+  renderMarketCoverage(asOf);
   if(!visible.some(p=>p.id===selected?.id))setSelected(visible[0]||null);
   $('territoryStatus').textContent=`Center: ${territoryOrigin.name}, ${territoryOrigin.state}${territoryOrigin.zip?` · ZIP ${territoryOrigin.zip}`:''}. ${visible.length} matching people in the validated snapshot (${catalog.issuer_count||7} issuers with Form 4 evidence + ${catalog.business_exits?.validated_people||0} business founders + ${catalog.leadership?.validated_people||0} reviewed leaders). Territory availability does not imply prospect coverage; empty markets need source discovery and validation.`;
-  const stages={COMPLETE:0,ONE_VERIFIED_WORK_CHANNEL:0,RESEARCH_ONLY:0};
-  for(const p of visible)stages[profileStage(p)]++;
-  $('contactStatus').textContent=`In this view: ${stages.COMPLETE} complete · ${stages.ONE_VERIFIED_WORK_CHANNEL} one verified channel · ${stages.RESEARCH_ONLY} research only. Reachability and consent are separate. ${catalog.contact_enrichment?.errors?.length||0} contact source(s) withheld after validation errors.`;
-  $('mCount').textContent=visible.filter(isContactable).length;
+  const stages=stageCounts(matching,asOf),national=stageCounts(people,asOf);
+  const format=n=>n.toLocaleString('en-US');
+  const breakdown=c=>`${format(c.COMPLETE)} complete · ${format(c.ONE_VERIFIED_WORK_CHANNEL)} one verified channel · ${format(c.RESEARCH_ONLY)} missing both`;
+  $('catalogStatus').textContent=`Nationwide catalog: ${format(national.total)} in-scope records · ${format(national.planning)} verified planning opportunities · ${format(national.MONITORING)} monitoring only. Planning contact coverage: ${breakdown(national)}.`;
+  $('contactStatus').textContent=`Matching current search and event filters, before contact-stage selection: ${format(stages.total)} records (${breakdown(stages)} · ${format(stages.MONITORING)} monitoring only). Showing ${format(visible.length)}. Reachability and consent are separate. ${catalog.contact_enrichment?.errors?.length||0} contact source(s) withheld after validation errors.`;
+  $('mCount').textContent=format(visible.length);
   $('mValue').textContent=!visible.length?'—':!visible.some(p=>p.computed.sales)?'UNKNOWN':new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',notation:'compact',maximumFractionDigits:2}).format(visible.reduce((n,p)=>n+p.computed.total,0));
   $('mHigh').textContent=visible.filter(p=>p.computed.value>=70).length;
   $('mFresh').textContent=visible.filter(p=>p.computed.age!==null&&p.computed.age<=30).length;
-  const viewLabel=watchOnly?'saved records':{RESEARCH_ONLY:'research records',ONE_VERIFIED_WORK_CHANNEL:'one-channel profiles',COMPLETE:'complete prospects'}[contactView];
+  const viewLabel=watchOnly?'saved records':{ALL:$('eventType').value==='Planning'?'planning opportunities':'matching records',RESEARCH_ONLY:'opportunities missing both channels',ONE_VERIFIED_WORK_CHANNEL:'one-channel profiles',COMPLETE:'complete prospects',MONITORING:'monitoring records'}[contactView];
+  $('allView').textContent=$('eventType').value==='Planning'?'All planning opportunities':'All contact stages';
   $('visibleSummary').textContent=`${visible.length} ${viewLabel.toUpperCase()}`;
-  for(const [id,active] of [['allView',!watchOnly&&contactView==='COMPLETE'],['partialView',!watchOnly&&contactView==='ONE_VERIFIED_WORK_CHANNEL'],['researchView',!watchOnly&&contactView==='RESEARCH_ONLY'],['watchView',watchOnly]]){
+  for(const [id,active] of [['allView',!watchOnly&&contactView==='ALL'],['completeView',!watchOnly&&contactView==='COMPLETE'],['monitoringView',!watchOnly&&contactView==='MONITORING'],['partialView',!watchOnly&&contactView==='ONE_VERIFIED_WORK_CHANNEL'],['researchView',!watchOnly&&contactView==='RESEARCH_ONLY'],['watchView',watchOnly]]){
     $(id).classList.toggle('on',active);$(id).setAttribute('aria-pressed',String(active));
   }
   const wasOpen=$('leads').querySelector('details')?.open;
@@ -99,9 +118,9 @@ function render(){
   const pagePeople=visible.slice(offset,offset+PROSPECT_PAGE_SIZE);
   const cards=pagePeople.map(p=>{
     const {date,labels}=prospectListFacts(p,$('eventType').value);
-    return `<button type="button" class="lead prospect-row ${selected?.id===p.id?'active':''}" data-person="${esc(p.id)}" aria-controls="detail" aria-pressed="${selected?.id===p.id}"><span class="prospect-ref"><span>Ref#</span> ${esc(p.id)}</span><span class="prospect-name">${esc(displayName(p))}${saved.has(p.id)?' <span aria-label="Saved">★</span>':''}</span><span class="prospect-date">${date?'<time datetime="'+esc(date)+'">'+esc(date)+'</time>':'Date unknown'}</span><span class="prospect-triggers">${esc(labels.join(' · ')||'Monitoring / audit only')}</span></button>`;
+    return `<button type="button" class="lead prospect-row ${selected?.id===p.id?'active':''}" data-person="${esc(p.id)}" aria-controls="detail" aria-pressed="${selected?.id===p.id}"><span class="prospect-ref"><span>Ref#</span> ${esc(p.id)}</span><span class="prospect-name">${esc(displayName(p))}${saved.has(p.id)?' <span aria-label="Saved">★</span>':''}</span><span class="prospect-date">${date?'<time datetime="'+esc(date)+'">'+esc(date)+'</time>':'Date unknown'}</span><span class="prospect-triggers">${esc(labels.join(' · ')||'Monitoring / audit only')}<br><span class="note">${esc(stageLabel[contactViewStage(p,asOf)])}</span></span></button>`;
   });
-  $('leads').innerHTML=cards.length?cards.slice(0,5).join('')+(cards.length>5?`<details ${wasOpen?'open':''}><summary>Show ${cards.length-5} more records</summary>${cards.slice(5).join('')}</details>`:'')+`<nav aria-label="Result pages"><p class="note" role="status">Showing ${offset+1}–${offset+cards.length} of ${visible.length} matching ${viewLabel} · Page ${prospectPage+1} of ${pageCount}</p><div class="actions"><button type="button" class="cta secondary" data-prospect-page="-1" ${prospectPage===0?'disabled':''}>Previous</button><button type="button" class="cta secondary" data-prospect-page="1" ${prospectPage+1===pageCount?'disabled':''}>Next</button></div></nav>`:'<p class="empty" role="status">No records match this view. Use Research records to search for evidence that does not yet have a qualifying named contact.</p>';
+  $('leads').innerHTML=cards.length?cards.slice(0,5).join('')+(cards.length>5?`<details ${wasOpen?'open':''}><summary>Show ${cards.length-5} more records</summary>${cards.slice(5).join('')}</details>`:'')+`<nav aria-label="Result pages"><p class="note" role="status">Showing ${offset+1}–${offset+cards.length} of ${visible.length} ${viewLabel} · Page ${prospectPage+1} of ${pageCount}</p><div class="actions"><button type="button" class="cta secondary" data-prospect-page="-1" ${prospectPage===0?'disabled':''}>Previous</button><button type="button" class="cta secondary" data-prospect-page="1" ${prospectPage+1===pageCount?'disabled':''}>Next</button></div></nav>`:'<p class="empty" role="status">No records match these filters. Select All contact stages or reset controls to restore the verified planning view. Monitoring records remain available separately.</p>';
   const selectedType=$('eventType').value;
   const feed=visible.flatMap(p=>p.events.filter(e=>['Converged','Hot'].includes(selectedType)?eventMatches(e,'Planning'):eventMatches(e,selectedType)).map(e=>({p,e}))).sort((a,b)=>b.e.date.localeCompare(a.e.date)).slice(0,8);
   $('signalFeed').innerHTML=feed.map(({p,e})=>`<button class="signal" data-person="${esc(p.id)}"><i class="dot"></i><div><b>${esc(displayName(p))} · ${esc(e.classification.replaceAll('_',' '))}</b><p>${esc(e.date)} · ${esc(p.company)}<br>${e.code==='S'?money(e.value)+' gross calculated':e.status?esc(e.source_class)+' · '+esc(e.status):'Code '+esc(e.code)+' · no ordinary sale value'}${e.planned?' · 10b5-1':''}</p></div></button>`).join('')||'<p class="empty">No signals in this view.</p>';
@@ -121,18 +140,18 @@ document.addEventListener('click',event=>{
   const first=$('leads').querySelector('[data-person]');
   if(first)first.focus();
 });
-function renderMarketCoverage(){
-  const mode=$('territory').value,c=ProjectTerritory.coverage(people,territoryOrigin,mode,territoryIndex,ProjectTriggers.actionable);
+function renderMarketCoverage(asOf=new Date()){
+  const mode=$('territory').value,c=ProjectTerritory.coverage(people,territoryOrigin,mode,territoryIndex,e=>ProjectContacts.eligibleEvent(e,ProjectTriggers.actionable,asOf));
   const area=mode==='all'?'All sourced markets':mode==='SC'?territoryOrigin.state:`${mode} miles from ${territoryOrigin.name}, ${territoryOrigin.state}`;
   $('marketCoverageStatus').textContent=`${area}: ${c.people} sourced people; ${c.planning} with planning triggers before search, score, contact or watchlist filters. ${c.people===0?'This local market has no sourced records yet. It is not ready for a local-opportunity pilot.':c.planning===0?'Records here are monitoring context; no source-backed planning triggers are available.':'Research usefulness and current relevance still need advisor evaluation.'} ${c.unknown_geography} records have unresolved city references and are excluded from radius views. International prospect discovery is not connected.`;
   const stateButtons=c.states.filter(x=>x.state!=='UNKNOWN').map(x=>`<button class="cta secondary" data-market="${esc(x.state)}">${esc(x.state)} · ${x.planning} planning / ${x.people} people</button>`).join('');
   $('coveredMarkets').innerHTML='<button class="cta secondary" data-market="all">Explore all sourced markets</button>'+(c.states.length>12?`<details><summary>Browse ${c.states.length} covered state / territory areas</summary><div class="actions">${stateButtons}</div></details>`:stateButtons);
-  renderNearby(c);
+  renderNearby(c,asOf);
 }
-function renderNearby(coverage){
+function renderNearby(coverage,asOf=new Date()){
   const host=$('nearbyEvidence');host.replaceChildren();
   if(!territoryOrigin||$('territory').value==='all'||coverage.planning)return;
-  const nearby=ProjectTerritory.nearest(people,territoryOrigin,territoryIndex,ProjectTriggers.actionable,5);
+  const nearby=ProjectTerritory.nearest(people,territoryOrigin,territoryIndex,e=>ProjectContacts.eligibleEvent(e,ProjectTriggers.actionable,asOf),5);
   if(!nearby.length)return;
   host.innerHTML='<h3>Nearest sourced alternatives</h3><p class="note">Outside the selected market coverage. Distances are approximate reference distances and do not indicate where someone lives.</p>'+nearby.map(n=>{
     const p=people.find(p=>p.id===n.person_id),{date,labels}=prospectListFacts(p,'Planning');
@@ -141,14 +160,14 @@ function renderNearby(coverage){
   const radius=Math.min(3000,Math.max(25,Math.ceil(nearby[0].distance/25)*25));
   if(nearby[0].distance<=3000)host.innerHTML+=`<button class="cta secondary" data-expand-radius="${radius}">Search ${radius} miles around this center</button>`;
 }
-document.addEventListener('click',event=>{const b=event.target.closest('[data-expand-radius]');if(!b)return;const radius=Number(b.dataset.expandRadius);if(!Number.isInteger(radius)||radius<1||radius>3000)return;setRadiusOption(radius,radius+' miles from current center');$('zipRadius').value=radius;watchOnly=false;$('eventType').value='Planning';$('search').value='';$('minimumScore').value='0';$('contactAvailability').value='all';persistMarket();render();const count=rows().length;$('zipStatus').textContent=`Expanded to ${radius} miles around ${territoryOrigin.name}, ${territoryOrigin.state}. ${count} matching verified planning ${count===1?'candidate':'candidates'}.`;});
+document.addEventListener('click',event=>{const b=event.target.closest('[data-expand-radius]');if(!b)return;const radius=Number(b.dataset.expandRadius);if(!Number.isInteger(radius)||radius<1||radius>3000)return;setRadiusOption(radius,radius+' miles from current center');$('zipRadius').value=radius;watchOnly=false;contactView=DEFAULT_CONTACT_VIEW;$('eventType').value='Planning';$('search').value='';$('minimumScore').value='0';$('contactAvailability').value='all';persistMarket();render();const count=rows().length;$('zipStatus').textContent=`Expanded to ${radius} miles around ${territoryOrigin.name}, ${territoryOrigin.state}. ${count} matching verified planning ${count===1?'candidate':'candidates'}.`;});
 function persistMarket(){try{localStorage.setItem('project-a-market-v1',JSON.stringify(ProjectTerritory.preference(territoryOrigin,$('territory').value)));$('marketPreferenceStatus').textContent='Market preference saved on this browser. Your office location is not detected or assumed.';}catch{$('marketPreferenceStatus').textContent='Market preference works for this session only; browser storage is unavailable.';}}
 function setRadiusOption(radius,label){let option=$('territory').querySelector('[data-custom-radius]');if(!option){option=document.createElement('option');option.dataset.customRadius='true';$('territory').appendChild(option);}option.value=String(radius);option.textContent=label;$('territory').value=String(radius);}
-document.addEventListener('click',event=>{const b=event.target.closest('[data-market]');if(!b||!catalog)return;if(b.dataset.market==='all')$('territory').value='all';else{setCenter(b.dataset.market);$('territory').value='SC';}watchOnly=false;$('search').value='';$('eventType').value='Planning';$('minimumScore').value='0';$('contactAvailability').value='all';persistMarket();render();});
+document.addEventListener('click',event=>{const b=event.target.closest('[data-market]');if(!b||!catalog)return;if(b.dataset.market==='all')$('territory').value='all';else{setCenter(b.dataset.market);$('territory').value='SC';}watchOnly=false;contactView=DEFAULT_CONTACT_VIEW;$('search').value='';$('eventType').value='Planning';$('minimumScore').value='0';$('contactAvailability').value='all';persistMarket();render();});
 function renderTriggerGuide(){
   $('triggerGuide').innerHTML=ProjectTriggers.definitions.map(d=>{const count=people.filter(p=>p.events.some(e=>ProjectTriggers.definition(e)?.id===d.id)).length;return `<article class="evidence"><b>${esc(d.label)} · ${count} people</b><p>${esc(d.why)} <span class="tag">MODEL INFERENCE</span></p><p class="note">Sources: ${esc(d.sources)}. ${esc(d.limit)}</p><button class="cta secondary" data-trigger="${esc(d.id)}">${count?'Open trigger':'Check territory · no validated records'}</button></article>`;}).join('');
 }
-document.addEventListener('click',event=>{const button=event.target.closest('[data-trigger]');if(!button)return;setRadarPanel('prospects');watchOnly=false;$('search').value='';$('minimumScore').value='0';$('contactAvailability').value='all';const type=button.dataset.trigger;$('eventType').value=type==='LIQUIDITY'?'Liquidity':type==='EXECUTIVE_TRANSITION'?'Transition':type;render();$('prospects').scrollIntoView({behavior:'smooth'});});
+document.addEventListener('click',event=>{const button=event.target.closest('[data-trigger]');if(!button)return;setRadarPanel('prospects');watchOnly=false;contactView=DEFAULT_CONTACT_VIEW;$('search').value='';$('minimumScore').value='0';$('contactAvailability').value='all';const type=button.dataset.trigger;$('eventType').value=type==='LIQUIDITY'?'Liquidity':type==='EXECUTIVE_TRANSITION'?'Transition':type;render();$('prospects').scrollIntoView({behavior:'smooth'});});
 function renderDetail(){
   const p=selected,c=p.computed,sales=p.events.filter(e=>e.classification==='LIQUIDITY'),changes=ProjectIntelligence.transitions(p);
   const privateIdentity=p.identity_kind==='REVIEWED_BUSINESS_PERSON';
@@ -189,7 +208,7 @@ function renderDetail(){
 function renderContacts(p){
   const routes=ProjectContacts.routes(p);
   const freshness=ProjectContacts.freshness(p);
-  $('contactSummary').textContent=stageLabel[profileStage(p)].toUpperCase();
+  $('contactSummary').textContent=stageLabel[contactViewStage(p)].toUpperCase();
   const groups=[...new Map(routes.map(r=>[r.source_url+'|'+r.scope,r])).values()];
   $('contactRoutes').innerHTML=routes.length?groups.map(g=>{
     const rs=routes.filter(r=>r.source_url===g.source_url&&r.scope===g.scope);
@@ -225,7 +244,7 @@ $('copyAiPrompt').onclick=async()=>{
 };
 $('exportResearch').onclick=()=>{if(!researchReport)return;$('researchExportText').value=ProjectResearch.markdown(researchReport);$('researchExport').hidden=false;$('researchExport').scrollIntoView({behavior:'smooth',block:'nearest'});};
 $('selectResearchExport').onclick=()=>{$('researchExportText').focus();$('researchExportText').select();};
-$('demoResearch').onclick=()=>{if(!selected){$('territory').value='all';$('search').value='';$('eventType').value='Planning';$('minimumScore').value='0';$('contactAvailability').value='all';watchOnly=false;render();$('marketPreferenceStatus').textContent='Research example uses all sourced markets; it is not a local prospect recommendation. Your saved market is unchanged.';if(!selected)return;}$('research').scrollIntoView({behavior:'smooth',block:'start'});};
+$('demoResearch').onclick=()=>{if(!selected){$('territory').value='all';$('search').value='';$('eventType').value='Planning';$('minimumScore').value='0';$('contactAvailability').value='all';watchOnly=false;contactView=DEFAULT_CONTACT_VIEW;render();$('marketPreferenceStatus').textContent='Research example uses all sourced markets; it is not a local prospect recommendation. Your saved market is unchanged.';if(!selected)return;}$('research').scrollIntoView({behavior:'smooth',block:'start'});};
 function generateBrief(){
   if(!selected)return;
   const b=ProjectIntelligence.brief(selected,selected.computed),guide=ProjectAdvisor.guide(selected);
@@ -294,7 +313,7 @@ $('exportAllFeedback').onclick=()=>{$('pilotExport').hidden=false;$('pilotExport
 $('selectPilotExport').onclick=()=>{$('pilotExportText').focus();$('pilotExportText').select();$('pilotStatus').textContent='Review export selected. Use Copy or Share in your browser.';};
 function openReviewedProspect(id){
   const person=people.find(p=>p.id===id);if(!person)return;
-  setRadarPanel('prospects');watchOnly=false;contactView=profileStage(person);
+  setRadarPanel('prospects');watchOnly=false;contactView=contactViewStage(person);
   $('search').value='';$('territory').value='all';$('eventType').value='all';$('minimumScore').value='0';$('contactAvailability').value='all';
   choose(id);$('selected').scrollIntoView({behavior:'smooth'});
 }
@@ -367,12 +386,12 @@ function applyDistances(){
 }
 $('centerState').onchange=()=>{if(!territoryData)return;setCenter($('centerState').value);persistMarket();render();};
 $('centerPlace').onchange=()=>{if(!territoryData)return;updateCenter();persistMarket();render();};
-function reset(){$('zipCode').value='';$('zipRadius').value='50';$('zipStatus').textContent='Search a U.S. ZIP code with a 1–3,000 mile radius. Only verified records in our current coverage appear.';setRadarPanel('prospects');if(territoryData)setCenter('SC','4513330');watchOnly=false;$('search').value='';$('territory').value='all';$('eventType').value='Planning';$('minimumScore').value='0';$('contactAvailability').value='all';persistMarket();render();}
+function reset(){contactView=DEFAULT_CONTACT_VIEW;$('zipCode').value='';$('zipRadius').value='50';$('zipStatus').textContent='Search a U.S. ZIP code with a 1–3,000 mile radius. Only verified records in our current coverage appear.';setRadarPanel('prospects');if(territoryData)setCenter('SC','4513330');watchOnly=false;$('search').value='';$('territory').value='all';$('eventType').value='Planning';$('minimumScore').value='0';$('contactAvailability').value='all';persistMarket();render();}
 document.addEventListener('click',event=>{
   const button=event.target.closest('[data-person]');if(button)choose(button.dataset.person,true,!!button.closest('#leads'));
 });
-for(const id of ['search','territory','eventType','minimumScore','contactAvailability'])$(id).addEventListener(id==='search'?'input':'change',()=>{if(id==='territory')persistMarket();render();});
-$('allView').onclick=()=>setContactView('COMPLETE');$('partialView').onclick=()=>setContactView('ONE_VERIFIED_WORK_CHANNEL');$('researchView').onclick=()=>setContactView('RESEARCH_ONLY');$('watchView').onclick=()=>setContactView('watchlist');$('reset').onclick=()=>{contactView='COMPLETE';reset();};
+for(const id of ['search','territory','eventType','minimumScore','contactAvailability'])$(id).addEventListener(id==='search'?'input':'change',()=>{if(id==='territory')persistMarket();if(id==='eventType'&&contactView==='MONITORING'&&$('eventType').value!=='all')contactView=DEFAULT_CONTACT_VIEW;render();});
+$('allView').onclick=()=>setContactView(DEFAULT_CONTACT_VIEW);$('completeView').onclick=()=>setContactView('COMPLETE');$('monitoringView').onclick=()=>setContactView('MONITORING');$('partialView').onclick=()=>setContactView('ONE_VERIFIED_WORK_CHANNEL');$('researchView').onclick=()=>setContactView('RESEARCH_ONLY');$('watchView').onclick=()=>setContactView('watchlist');$('reset').onclick=reset;
 $('contactButton').onclick=()=>{$('contacts').scrollIntoView({behavior:'smooth',block:'start'});};
 $('briefButton').onclick=generateBrief;$('saveButton').onclick=save;$('backButton').onclick=()=>{setRadarPanel('prospects');const row=[...$('leads').querySelectorAll('[data-person]')].find(b=>b.dataset.person===returnToProspect); if(row){const group=row.closest('details');if(group)group.open=true;row.focus();}else $('prospects').scrollIntoView({block:'start'});};
 $('evidenceButton').onclick=()=>{const open=$('evidenceDrawer').hidden;$('evidenceDrawer').hidden=!open;$('evidenceButton').setAttribute('aria-expanded',String(open));$('evidenceButton').textContent=open?'Close evidence details':'Open evidence details';};
@@ -413,10 +432,10 @@ async function load(){
     $('feedDate').textContent=`Validated ${new Date(catalog.validated_at).toLocaleString()}. Validated snapshot; not a live stream. ${catalog.errors.length+(catalog.configured_held_filings||[]).length+(catalog.transition_errors||[]).length+(catalog.form144?.errors||[]).length+(catalog.reviewed_triggers?.errors||[]).length+(catalog.business_exits?.errors||[]).length+(catalog.national_discovery?.held_filings||[]).length} filing(s) held after fetch or validation checks.${catalog.leadership?.reviewed_at?' Leadership evidence separately reviewed '+catalog.leadership.reviewed_at+'; this does not refresh the original stock-sale snapshot.':''}`;
     try{feedback=ProjectPilot.validate({product:'Project A',feedback},people);}catch{feedback=[];$('pilotStatus').textContent='Saved reviews could not be validated against this catalog. Original browser storage is unchanged; import a valid export to recover reviews.';}
     const linkedId=new URLSearchParams(location.search).get('person');
-    if(linkedId){const linked=people.find(p=>p.id===linkedId);if(linked){selected=linked;contactView=profileStage(linked);$('territory').value='all';$('eventType').value='all';}else{$('error').hidden=false;$('error').textContent='The linked prospect is unavailable in this evidence snapshot. Showing the current territory instead.';}}
+    if(linkedId){const linked=people.find(p=>p.id===linkedId);if(linked){selected=linked;contactView=contactViewStage(linked);$('territory').value='all';$('eventType').value='all';}else{$('error').hidden=false;$('error').textContent='The linked prospect is unavailable in this evidence snapshot. Showing the current territory instead.';}}
     $('exportWatchlist').disabled=false;$('importWatchlist').disabled=false;render();renderPilot();
     if(linkedId&&selected?.id===linkedId)$('selected').scrollIntoView({block:'start'});
-  }catch(error){catalog=null;people=[];selected=null;$('detail').hidden=true;$('error').hidden=false;$('error').textContent=`Could not load evidence: ${error.message}. No opportunities or scores are asserted. Reload to retry.`;$('leads').innerHTML='<p class="empty">Evidence unavailable. No records released.</p>';$('coverage').textContent='Source coverage unavailable';$('systemStatus').textContent='Evidence unavailable';for(const id of ['mCount','mValue','mHigh','mFresh'])$(id).textContent='UNKNOWN';}
+  }catch(error){catalog=null;people=[];selected=null;$('detail').hidden=true;$('error').hidden=false;$('error').textContent=`Could not load evidence: ${error.message}. No opportunities or scores are asserted. Reload to retry.`;$('leads').innerHTML='<p class="empty">Evidence unavailable. No records released.</p>';$('catalogStatus').textContent='Nationwide catalog unavailable.';$('contactStatus').textContent='No contact counts asserted.';$('mCount').textContent='—';$('coverage').textContent='Source coverage unavailable';$('systemStatus').textContent='Evidence unavailable';for(const id of ['mCount','mValue','mHigh','mFresh'])$(id).textContent='UNKNOWN';}
 }
 function cancelZipSearch(){zipRequest++;zipController?.abort();zipController=null;if($('zipSearch'))$('zipSearch').disabled=!catalog;}
 async function searchZip(){
