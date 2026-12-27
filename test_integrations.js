@@ -95,7 +95,7 @@ checkDownload().catch(error=>{console.error(error);process.exitCode=1;});
   const controls=Object.fromEntries(['search','territory','eventType','minimumScore','contactAvailability','selected','saveStatus'].map(id=>[id,{value:'old',scrollIntoView(){}}]));
   let clears=0;
   const context=vm.createContext({selected:records[0],people:records,visible:[records[1]],next:records[0],returnToProspect:null,watchOnly:true,contactView:'COMPLETE',saved:new Set(),storageOK:true,
-    $:id=>controls[id],clearIntegrationExport(){clears++;},profileStage:p=>p.stage,setRadarPanel(){},render(){},localStorage:{setItem(){}},document:{}});
+    $:id=>controls[id],clearIntegrationExport(){clears++;},contactViewStage:p=>p.stage,setRadarPanel(){},render(){},localStorage:{setItem(){}},document:{}});
   vm.runInContext(section('function setSelected(','function prospectListFacts(')+section('function openReviewedProspect(','document.addEventListener'),context);
   vm.runInContext('setSelected(people[0])',context);assert.equal(clears,0);
   vm.runInContext(section('  if(!visible.some(p=>p.id===selected?.id))','  $(\'territoryStatus\')'),context);
