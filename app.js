@@ -47,9 +47,12 @@ function rows(){
 let returnToProspect=null;
 let prospectPage=0, prospectFilterKey='';
 const PROSPECT_PAGE_SIZE=50;
+function setSelected(next){
+  if(selected?.id!==next?.id)clearIntegrationExport();
+  selected=next;
+}
 function choose(id,scroll=false,fromList=false){
-  if(selected?.id!==id)clearIntegrationExport();
-  selected=people.find(p=>p.id===id)||null;
+  setSelected(people.find(p=>p.id===id)||null);
   returnToProspect=fromList?id:null;
   render();
   if(scroll&&selected){$('name').focus({preventScroll:true});$('selected').scrollIntoView({block:'start'});}
@@ -73,7 +76,7 @@ function render(){
   $('triggerHelp').textContent=trigger?`${trigger.label}: ${trigger.why} ${trigger.limit}`:$('eventType').value==='Planning'?'Verified planning triggers only. Proposed sales, ownership changes and registered offerings remain monitoring context until execution is evidenced.':$('eventType').value==='Transition'?ProjectTriggers.byId.EXECUTIVE_TRANSITION.why+' '+ProjectTriggers.byId.EXECUTIVE_TRANSITION.limit:'Audit / monitoring views include events that do not establish liquidity. Check each event’s evidence and stage.';
   renderTriggerGuide();
   renderMarketCoverage();
-  if(!visible.some(p=>p.id===selected?.id))selected=visible[0]||null;
+  if(!visible.some(p=>p.id===selected?.id))setSelected(visible[0]||null);
   $('territoryStatus').textContent=`Center: ${territoryOrigin.name}, ${territoryOrigin.state}${territoryOrigin.zip?` · ZIP ${territoryOrigin.zip}`:''}. ${visible.length} matching people in the validated snapshot (${catalog.issuer_count||7} issuers with Form 4 evidence + ${catalog.business_exits?.validated_people||0} business founders + ${catalog.leadership?.validated_people||0} reviewed leaders). Territory availability does not imply prospect coverage; empty markets need source discovery and validation.`;
   const stages={COMPLETE:0,ONE_VERIFIED_WORK_CHANNEL:0,RESEARCH_ONLY:0};
   for(const p of visible)stages[profileStage(p)]++;
@@ -113,7 +116,7 @@ document.addEventListener('click',event=>{
   prospectPage+=delta;
   const matching=rows();
   const next=matching[prospectPage*PROSPECT_PAGE_SIZE];
-  if(next){selected=next;returnToProspect=null;}
+  if(next){setSelected(next);returnToProspect=null;}
   render();
   const first=$('leads').querySelector('[data-person]');
   if(first)first.focus();
@@ -289,7 +292,13 @@ function importReviews(){
 $('importFeedback').onclick=importReviews;
 $('exportAllFeedback').onclick=()=>{$('pilotExport').hidden=false;$('pilotExportText').value=feedbackExport();$('pilotStatus').textContent='Export ready. Select the text and copy it to back up or share your reviews.';};
 $('selectPilotExport').onclick=()=>{$('pilotExportText').focus();$('pilotExportText').select();$('pilotStatus').textContent='Review export selected. Use Copy or Share in your browser.';};
-document.addEventListener('click',event=>{const b=event.target.closest('[data-review-person]');if(b){setRadarPanel('prospects');watchOnly=false;$('search').value='';$('territory').value='all';$('eventType').value='all';$('minimumScore').value='0';$('contactAvailability').value='all';choose(b.dataset.reviewPerson);$('selected').scrollIntoView({behavior:'smooth'});}});
+function openReviewedProspect(id){
+  const person=people.find(p=>p.id===id);if(!person)return;
+  setRadarPanel('prospects');watchOnly=false;contactView=profileStage(person);
+  $('search').value='';$('territory').value='all';$('eventType').value='all';$('minimumScore').value='0';$('contactAvailability').value='all';
+  choose(id);$('selected').scrollIntoView({behavior:'smooth'});
+}
+document.addEventListener('click',event=>{const b=event.target.closest('[data-review-person]');if(b)openReviewedProspect(b.dataset.reviewPerson);});
 function clearIntegrationExport(){
   $('integrationText').value='';
   $('integrationTextLabel').hidden=true;
@@ -325,11 +334,12 @@ $('importWatchlist').onclick=()=>{
     const result=ProjectWatchlist.validate(JSON.parse(text),people),before=saved.size,next=new Set([...saved,...result.matched]);
     if(next.size>1000)throw new Error('Watchlist limit is 1,000 people. No saved prospects changed.');
     let persisted=true;try{localStorage.setItem('project-a-watchlist-v1',JSON.stringify([...next]));storageOK=true;}catch{storageOK=false;persisted=false;}
+    if(next.size!==before)clearIntegrationExport();
     saved=next;render();
     $('watchlistStatus').textContent=`Restore complete: ${next.size-before} new saves; ${result.matched.length} available IDs checked; ${result.unavailable.length} unavailable IDs skipped. Existing saves preserved. ${persisted?'Saved on this browser.':'Session only: browser storage unavailable. Keep your backup before closing.'}`;
   }catch(error){$('watchlistStatus').textContent=`Restore rejected: ${error.message} Existing saves preserved.`;}
 };
-function save(){if(!selected)return; saved.has(selected.id)?saved.delete(selected.id):saved.add(selected.id);try{localStorage.setItem('project-a-watchlist-v1',JSON.stringify([...saved]));}catch{storageOK=false;}render();}
+function save(){if(!selected)return; if(!saved.has(selected.id)&&saved.size>=1000){$('saveStatus').textContent='Watchlist limit is 1,000 people. Remove a saved record before adding another.';return;} clearIntegrationExport();saved.has(selected.id)?saved.delete(selected.id):saved.add(selected.id);try{localStorage.setItem('project-a-watchlist-v1',JSON.stringify([...saved]));}catch{storageOK=false;}render();}
 function setCenter(state,placeId){
   cancelZipSearch();
   $('centerState').value=state;

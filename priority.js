@@ -3,9 +3,9 @@
   const age=(date,now)=>(now-new Date(date))/86400000;
   function health(catalog,now=new Date()){
     const h=catalog.feed_health;
-    const hours=h?age(h.last_success_at,now)*24:Infinity;
-    return {current:!!h&&h.status==='OK'&&hours>=0&&hours<=48,
-      status:!h?'UNMONITORED':h.status==='FAILED'?'FAILED':hours<0||!Number.isFinite(hours)?'UNKNOWN':hours>48?'STALE':'CURRENT',hours};
+    const hours=typeof h?.last_success_at==='string'&&h.last_success_at.trim()?age(h.last_success_at,now)*24:NaN;
+    const status=!h?'UNMONITORED':h.status==='FAILED'?'FAILED':h.status!=='OK'||hours<0||!Number.isFinite(hours)?'UNKNOWN':hours>48?'STALE':'CURRENT';
+    return {current:status==='CURRENT',status,hours};
   }
   function evaluate(person,catalog,now=new Date()){
     const events=[...new Map((person.events||[]).map(e=>[e.id,e])).values()], pairs=[],blocks=[];
