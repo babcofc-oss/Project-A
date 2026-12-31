@@ -1,0 +1,190 @@
+<?xml version="1.0"?>
+<ownershipDocument>
+
+    <schemaVersion>X0609</schemaVersion>
+
+    <documentType>4</documentType>
+
+    <periodOfReport>2026-12-10</periodOfReport>
+
+    <notSubjectToSection16>0</notSubjectToSection16>
+
+    <issuer>
+        <issuerCik>0001771995</issuerCik>
+        <issuerName>American Picture House Corp</issuerName>
+        <issuerTradingSymbol>APHP</issuerTradingSymbol>
+        <issuerForeignTradingSymbol></issuerForeignTradingSymbol>
+    </issuer>
+
+    <reportingOwner>
+        <reportingOwnerId>
+            <rptOwnerCik>0001997964</rptOwnerCik>
+            <rptOwnerName>Battles Timothy Southgate</rptOwnerName>
+        </reportingOwnerId>
+        <reportingOwnerAddress>
+            <rptOwnerNonUSAddressFlag>false</rptOwnerNonUSAddressFlag>
+            <rptOwnerStreet1>30 PROSPECT ST, PO BOX 3416</rptOwnerStreet1>
+            <rptOwnerStreet2></rptOwnerStreet2>
+            <rptOwnerCity>GROTON</rptOwnerCity>
+            <rptOwnerState>CT</rptOwnerState>
+            <rptOwnerZipCode>06340</rptOwnerZipCode>
+            <rptOwnerStateDescription></rptOwnerStateDescription>
+        </reportingOwnerAddress>
+        <reportingOwnerRelationship>
+            <isDirector>1</isDirector>
+            <isOfficer>0</isOfficer>
+            <isTenPercentOwner>0</isTenPercentOwner>
+            <isOther>0</isOther>
+            <officerTitle></officerTitle>
+            <otherText></otherText>
+        </reportingOwnerRelationship>
+    </reportingOwner>
+
+    <aff10b5One>0</aff10b5One>
+
+    <nonDerivativeTable>
+        <nonDerivativeTransaction>
+            <securityTitle>
+                <value>Common Stock</value>
+            </securityTitle>
+            <transactionDate>
+                <value>2026-12-29</value>
+            </transactionDate>
+            <deemedExecutionDate></deemedExecutionDate>
+            <transactionCoding>
+                <transactionFormType>4</transactionFormType>
+                <transactionCode>J</transactionCode>
+                <equitySwapInvolved>0</equitySwapInvolved>
+            </transactionCoding>
+            <transactionTimeliness></transactionTimeliness>
+            <transactionAmounts>
+                <transactionShares>
+                    <value>500000</value>
+                </transactionShares>
+                <transactionPricePerShare>
+                    <footnoteId id="F1"/>
+                </transactionPricePerShare>
+                <transactionAcquiredDisposedCode>
+                    <value>A</value>
+                </transactionAcquiredDisposedCode>
+            </transactionAmounts>
+            <postTransactionAmounts>
+                <sharesOwnedFollowingTransaction>
+                    <value>5432200</value>
+                    <footnoteId id="F2"/>
+                </sharesOwnedFollowingTransaction>
+            </postTransactionAmounts>
+            <ownershipNature>
+                <directOrIndirectOwnership>
+                    <value>D</value>
+                </directOrIndirectOwnership>
+            </ownershipNature>
+        </nonDerivativeTransaction>
+    </nonDerivativeTable>
+
+    <derivativeTable>
+        <derivativeTransaction>
+            <securityTitle>
+                <value>Stock Option (right to buy)</value>
+                <footnoteId id="F3"/>
+                <footnoteId id="F4"/>
+            </securityTitle>
+            <conversionOrExercisePrice>
+                <value>0.0518</value>
+                <footnoteId id="F5"/>
+            </conversionOrExercisePrice>
+            <transactionDate>
+                <value>2026-12-10</value>
+            </transactionDate>
+            <deemedExecutionDate></deemedExecutionDate>
+            <transactionCoding>
+                <transactionFormType>4</transactionFormType>
+                <transactionCode>A</transactionCode>
+                <equitySwapInvolved>0</equitySwapInvolved>
+            </transactionCoding>
+            <transactionTimeliness></transactionTimeliness>
+            <transactionAmounts>
+                <transactionShares>
+                    <value>1000000</value>
+                </transactionShares>
+                <transactionPricePerShare>
+                    <value>0</value>
+                </transactionPricePerShare>
+                <transactionAcquiredDisposedCode>
+                    <value>A</value>
+                </transactionAcquiredDisposedCode>
+            </transactionAmounts>
+            <exerciseDate>
+                <value>2027-01-01</value>
+            </exerciseDate>
+            <expirationDate>
+                <value>2036-12-31</value>
+            </expirationDate>
+            <underlyingSecurity>
+                <underlyingSecurityTitle>
+                    <value>Common Stock</value>
+                </underlyingSecurityTitle>
+                <underlyingSecurityShares>
+                    <value>1000000</value>
+                </underlyingSecurityShares>
+            </underlyingSecurity>
+            <postTransactionAmounts>
+                <sharesOwnedFollowingTransaction>
+                    <value>1000000</value>
+                </sharesOwnedFollowingTransaction>
+            </postTransactionAmounts>
+            <ownershipNature>
+                <directOrIndirectOwnership>
+                    <value>D</value>
+                </directOrIndirectOwnership>
+            </ownershipNature>
+        </derivativeTransaction>
+        <derivativeHolding>
+            <securityTitle>
+                <value>Common Stock Option</value>
+                <footnoteId id="F6"/>
+            </securityTitle>
+            <conversionOrExercisePrice>
+                <value>0.0125</value>
+            </conversionOrExercisePrice>
+            <exerciseDate>
+                <value>2024-02-08</value>
+            </exerciseDate>
+            <expirationDate>
+                <value>2034-02-07</value>
+            </expirationDate>
+            <underlyingSecurity>
+                <underlyingSecurityTitle>
+                    <value>Common Stock</value>
+                </underlyingSecurityTitle>
+                <underlyingSecurityShares>
+                    <value>250000</value>
+                </underlyingSecurityShares>
+            </underlyingSecurity>
+            <postTransactionAmounts>
+                <sharesOwnedFollowingTransaction>
+                    <value>250000</value>
+                </sharesOwnedFollowingTransaction>
+            </postTransactionAmounts>
+            <ownershipNature>
+                <directOrIndirectOwnership>
+                    <value>D</value>
+                </directOrIndirectOwnership>
+            </ownershipNature>
+        </derivativeHolding>
+    </derivativeTable>
+
+    <footnotes>
+        <footnote id="F1">The reported acquisition reflects a transfer by stock power from The Noah Morgan Private Family Trust (the &quot;Trust&quot;) to the Reporting Person of 500,000 shares of the Issuer's common stock in a private transaction, as compensation for consulting services that the Reporting Person provided to the Trust. The services were unrelated to the Issuer, and the Issuer is not a party to the arrangement. The Reporting Person made no cash payment for the shares. Bannor Michael MacGregor, the Issuer's Chairman, President and Chief Executive Officer, is a Managing Manager of the trustee of the Trust. The shares are restricted securities. The stock power is dated December 29, 2026 and was delivered on that date to the Issuer's transfer agent, Madison Stock Transfer, Inc., for recording on the books of the Issuer. The securities reported in Table I are held directly by the Reporting Person.</footnote>
+        <footnote id="F2">The amount reported in Column 5 consists of 5,432,200 shares of the Issuer's common stock held directly by the Reporting Person, comprised of (i) 4,930,000 shares held of record immediately prior to the transaction reported herein, which include the 500,000 shares purchased on August 6, 2026 and reported on the Reporting Person's Form 4 filed on August 12, 2026, (ii) the 500,000 shares acquired as described in footnote (1), and (iii) 2,200 shares held directly in a personal brokerage account. The 2,200 shares described in clause (iii) were not acquired or disposed of in the transaction reported herein. The amount does not include the shares underlying the stock options reported in Table II.</footnote>
+        <footnote id="F3">Granted by the Issuer's Board of Directors on December 10, 2026 under the Issuer's 2023 Directors, Employees and Advisors Stock Incentive and Compensation Plan. The option was fully vested on the grant date. It may be exercised from January 1, 2027, for cash only, and it expires at 5:00 p.m. Eastern time on December 31, 2036.</footnote>
+        <footnote id="F4">This option is for service as a director from January 1, 2023 through December 31, 2026. Of the 1,000,000 shares subject to it, 250,000 replace, one for one, the option to purchase 250,000 shares at $0.0125 per share that was granted to the Reporting Person as of February 8, 2024 and is reported in the second line of Table II (the &quot;Legacy Option&quot;), and 750,000 are new. As to those 250,000 shares, the two options are not cumulative: the Legacy Option will be cancelled when the Reporting Person delivers a signed Exchange, Release and Lock-Up Agreement to the Issuer, and this option may not be exercised before that agreement is delivered. The cancellation will be reported on a separate Form 4. This option terminates if the agreement is not delivered by the deadline set by the Issuer's Board of Directors.</footnote>
+        <footnote id="F5">The exercise price is the closing price of the Issuer's common stock reported by OTC Markets for December 9, 2026, the trading day before the grant date. Under the terms of the grant, the exercise price will be increased, with effect from the grant date, if the Issuer's tax adviser concludes in writing that a higher price is needed for the option to be exempt from Section 409A of the Internal Revenue Code. The price cannot be increased above the price of the last sale of the common stock reported before the Board's vote on December 10, 2026, and it cannot be decreased.</footnote>
+        <footnote id="F6">This is the Legacy Option described in footnote (4). It was reported on the Reporting Person's Form 4 filed on February 8, 2024 and remains outstanding until it is cancelled as described in that footnote. No transaction in the Legacy Option is reported herein.</footnote>
+    </footnotes>
+
+    <ownerSignature>
+        <signatureName>/s/ Timothy Southgate Battles</signatureName>
+        <signatureDate>2026-12-30</signatureDate>
+    </ownerSignature>
+</ownershipDocument>
