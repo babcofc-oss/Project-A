@@ -67,8 +67,14 @@ def card_fields(text, expected_name, expected_org, expected_title):
         key, separator, value = line.partition(':')
         if separator:
             properties.setdefault(key.split(';')[0].upper(), []).append(value)
-    if any(properties.get(key) != [value] for key,value in
-           [('FN',expected_name),('ORG',expected_org),('TITLE',expected_title)]):
+    organizations = properties.get('ORG', [])
+    # In a vCard, ORG can include organizational units after the company.
+    # Fail closed on escaped organization fields instead of splitting them.
+    org_matches = len(organizations) == 1 and (
+        organizations[0] == expected_org
+        or ('\\' not in organizations[0] and organizations[0].split(';', 1)[0] == expected_org))
+    if not org_matches or any(properties.get(key) != [value] for key,value in
+                             [('FN',expected_name),('TITLE',expected_title)]):
         raise ValueError('Business card identity or role differs from review')
     return lines,properties
 
