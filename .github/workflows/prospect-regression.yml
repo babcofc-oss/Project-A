@@ -20,6 +20,7 @@ jobs:
       - run: node test_prospect_contact_gate.js
 
       - run: node test_integrations.js
+      - run: node test_amount_review_hold.js
       - run: python3 -m unittest -v test_contacts
       - run: python3 -m unittest -v test_profile_contacts
       - run: node test_find_contact_sources.js

@@ -41,7 +41,7 @@
     const sales=person.events.filter(e=>e.classification==='LIQUIDITY'),change=transitions(person);
     const themes=sales.length?['Concentrated equity','Diversification','Tax coordination','Executive compensation']:change.length?['Executive compensation','Benefit coordination','Equity vesting','Tax coordination']:person.events.some(e=>e.reviewed_trigger&&triggers.actionable(e))?[]:['Equity compensation context','Monitor for an independently verified transition'];
     if(change.length)themes.push('Career / retirement transition');
-    const definitions=triggers.forPerson(person),context=person.events.filter(e=>e.source_class==='FORM144'||e.reviewed_trigger);
+    const definitions=triggers.forPerson(person),context=person.events.filter(e=>e.source_class==='FORM144'||e.reviewed_trigger||e.status==='AMOUNT REVIEW HOLD');
     themes.push(...definitions.flatMap(d=>d.themes));
     const proposed=context.filter(e=>e.source_class==='FORM144');
     return {
