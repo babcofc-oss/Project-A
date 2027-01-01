@@ -1,17 +1,17 @@
 {
   "version": "mocean-national-form4-v1",
-  "index_date": "2026-12-30",
-  "index_url": "https://www.sec.gov/Archives/edgar/daily-index/2026/QTR4/master.20261230.idx",
-  "index_sha256": "f085a8f6babcf7deede8b54944e3b99f94464093292100e227112d222a2079f0",
+  "index_date": "2026-12-31",
+  "index_url": "https://www.sec.gov/Archives/edgar/daily-index/2026/QTR4/master.20261231.idx",
+  "index_sha256": "b03d975ea8d314fa476995de834d6dcf18efb29432c639617c1ed7d93f1c982a",
   "indexes_checked": [
     {
-      "date": "2026-12-30",
-      "url": "https://www.sec.gov/Archives/edgar/daily-index/2026/QTR4/master.20261230.idx",
-      "sha256": "f085a8f6babcf7deede8b54944e3b99f94464093292100e227112d222a2079f0"
+      "date": "2026-12-31",
+      "url": "https://www.sec.gov/Archives/edgar/daily-index/2026/QTR4/master.20261231.idx",
+      "sha256": "b03d975ea8d314fa476995de834d6dcf18efb29432c639617c1ed7d93f1c982a"
     }
   ],
   "unpublished_dates": [],
-  "checked_at": "2026-12-31T23:31:06.524600+00:00",
+  "checked_at": "2027-01-01T06:47:08.269126+00:00",
   "retention_days": 90,
   "geographic_seed": {
     "source_url": "https://www.sec.gov/files/datastandardsinnovation/data/insider-transactions-data-sets/2026q3_form345.zip",
@@ -1292,6 +1292,18 @@
       "issuer_cik": "0000015615",
       "status": "VALIDATED",
       "person_id": "person-1250037-issuer-15615"
+    },
+    {
+      "accession": "0000015615-26-000154",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1345434/0000015615-26-000154.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1345434/0000015615-26-000154.txt",
+      "raw_path": "0000015615-26-000154.xml",
+      "sha256": "52dc5c07a69f4115d6baec9ed8adb4b5dabb37eff0518846f39388b5ad907ab7",
+      "issuer_cik": "0000015615",
+      "status": "VALIDATED",
+      "person_id": "person-1345434-issuer-15615"
     },
     {
       "accession": "0000016160-26-000049",
@@ -5324,6 +5336,30 @@
       "issuer_cik": "0000070858",
       "status": "VALIDATED",
       "person_id": "person-1195071-issuer-70858"
+    },
+    {
+      "accession": "0000070858-26-000629",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1178839/0000070858-26-000629.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1178839/0000070858-26-000629.txt",
+      "raw_path": "0000070858-26-000629.xml",
+      "sha256": "81a8798e589755b1b978d7ebe024153b0db80b94a58c32d9f5012cbf73a8f0b4",
+      "issuer_cik": "0001178839",
+      "status": "HELD",
+      "reason": "Joint filing requires manual resolution"
+    },
+    {
+      "accession": "0000070858-26-000630",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1170299/0000070858-26-000630.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1170299/0000070858-26-000630.txt",
+      "raw_path": "0000070858-26-000630.xml",
+      "sha256": "5c6325f647a54e7bf348bc9ba1cb8c1ebbc9803d11d59082eb13d05b48db71ea",
+      "issuer_cik": "0001170299",
+      "status": "HELD",
+      "reason": "Joint filing requires manual resolution"
     },
     {
       "accession": "0000072331-26-000068",
@@ -19798,6 +19834,18 @@
       "person_id": "person-1701072-issuer-1692063"
     },
     {
+      "accession": "0000892712-26-000409",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1649740/0000892712-26-000409.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1649740/0000892712-26-000409.txt",
+      "raw_path": "0000892712-26-000409.xml",
+      "sha256": "032702694219658580074aba347fdf98694bfba1df9d2dbe391d74369967da64",
+      "issuer_cik": "0001649744",
+      "status": "VALIDATED",
+      "person_id": "person-1649740-issuer-1649744"
+    },
+    {
       "accession": "0000893538-26-000155",
       "form": "4",
       "filed_date": "2026-12-03",
@@ -20960,6 +21008,30 @@
       "issuer_cik": "0001347858",
       "status": "VALIDATED",
       "person_id": "person-2020416-issuer-1347858"
+    },
+    {
+      "accession": "0000897069-26-002104",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1512499/0000897069-26-002104.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1512499/0000897069-26-002104.txt",
+      "raw_path": "0000897069-26-002104.xml",
+      "sha256": "a4b3f06a52cbcc6314f52a24ec1ee66806bb3993a251cdb9d2359ea3c98f567f",
+      "issuer_cik": "0001512499",
+      "status": "VALIDATED",
+      "person_id": "person-1639447-issuer-1512499"
+    },
+    {
+      "accession": "0000897069-26-002106",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1512499/0000897069-26-002106.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1512499/0000897069-26-002106.txt",
+      "raw_path": "0000897069-26-002106.xml",
+      "sha256": "148b34ebeef50973887246f4b370005e95704205482d14b63afb7a3d7cd4e741",
+      "issuer_cik": "0001512499",
+      "status": "VALIDATED",
+      "person_id": "person-2049742-issuer-1512499"
     },
     {
       "accession": "0000897077-26-000112",
@@ -24322,6 +24394,18 @@
       "person_id": "person-1248745-issuer-1839341"
     },
     {
+      "accession": "0000905148-26-005465",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1692787/0000905148-26-005465.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1692787/0000905148-26-005465.txt",
+      "raw_path": "0000905148-26-005465.xml",
+      "sha256": "0d6bd5508f05529e9d31151957e7ae175aa3c21440c5fabb6caede69d6668bef",
+      "issuer_cik": "0001692787",
+      "status": "HELD",
+      "reason": "Joint filing requires manual resolution"
+    },
+    {
       "accession": "0000905874-26-000003",
       "form": "4",
       "filed_date": "2026-10-29",
@@ -26542,6 +26626,18 @@
       "person_id": "person-1171077-issuer-912593"
     },
     {
+      "accession": "0000912593-26-000299",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1809659/0000912593-26-000299.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1809659/0000912593-26-000299.txt",
+      "raw_path": "0000912593-26-000299.xml",
+      "sha256": "9a4e5cdac52ca01a1b177d58b0dad6450af12f2861f973a249ec708e9308a37e",
+      "issuer_cik": "0000912593",
+      "status": "VALIDATED",
+      "person_id": "person-1809659-issuer-912593"
+    },
+    {
       "accession": "0000912595-26-000095",
       "form": "4",
       "filed_date": "2026-11-03",
@@ -27702,6 +27798,18 @@
       "raw_path": "0000919574-26-008576.xml",
       "sha256": "ac035d96aeb741bbc7643f0046dbaac271eb7f8325d5676f86cd47b20736e216",
       "issuer_cik": "0001456772",
+      "status": "HELD",
+      "reason": "Joint filing requires manual resolution"
+    },
+    {
+      "accession": "0000919574-26-008665",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1782223/0000919574-26-008665.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1782223/0000919574-26-008665.txt",
+      "raw_path": "0000919574-26-008665.xml",
+      "sha256": "a79f0f43616337435f141d42d1e800532119ac6bf818842fdda5263082572e47",
+      "issuer_cik": "0001782223",
       "status": "HELD",
       "reason": "Joint filing requires manual resolution"
     },
@@ -29264,6 +29372,18 @@
       "issuer_cik": "0000879585",
       "status": "HELD",
       "reason": "Officer/director person relationship not established; ownership-only entities require review"
+    },
+    {
+      "accession": "0000929638-26-004942",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1678660/0000929638-26-004942.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1678660/0000929638-26-004942.txt",
+      "raw_path": "0000929638-26-004942.xml",
+      "sha256": "d66502a544364534c9a664c17ab917e53dd268c15ae72e62dc2ad9fe0185ab25",
+      "issuer_cik": "0001678660",
+      "status": "VALIDATED",
+      "person_id": "person-1824633-issuer-1678660"
     },
     {
       "accession": "0000930413-26-003208",
@@ -31174,6 +31294,18 @@
       "person_id": "person-1386430-issuer-946581"
     },
     {
+      "accession": "0000946581-26-000116",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1229590/0000946581-26-000116.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1229590/0000946581-26-000116.txt",
+      "raw_path": "0000946581-26-000116.xml",
+      "sha256": "5dc78efee27a0db79b215a8ae294d79cb16b96d168459a92ccb06872b4086af7",
+      "issuer_cik": "0000946581",
+      "status": "VALIDATED",
+      "person_id": "person-1229590-issuer-946581"
+    },
+    {
       "accession": "0000946673-26-000198",
       "form": "4",
       "filed_date": "2026-11-02",
@@ -31820,6 +31952,18 @@
       "issuer_cik": "0001336917",
       "status": "HELD",
       "reason": "Joint filing requires manual resolution"
+    },
+    {
+      "accession": "0000947871-26-001151",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1698514/0000947871-26-001151.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1698514/0000947871-26-001151.txt",
+      "raw_path": "0000947871-26-001151.xml",
+      "sha256": "88f4771e067fffd8c98ada04cf2e40c6396331101e456c3d8723009a5ba6fe2e",
+      "issuer_cik": "0001698514",
+      "status": "VALIDATED",
+      "person_id": "person-2107083-issuer-1698514"
     },
     {
       "accession": "0000950103-26-016443",
@@ -35074,6 +35218,18 @@
       "reason": "Officer/director person relationship not established; ownership-only entities require review"
     },
     {
+      "accession": "0000950142-26-003409",
+      "form": "4/A",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1248577/0000950142-26-003409.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1248577/0000950142-26-003409.txt",
+      "raw_path": "0000950142-26-003409.xml",
+      "sha256": "45cc12c2707072dbd85059d98c196a3a2202fab8ff1554acae4a0b915f7e7bbf",
+      "issuer_cik": "0001526113",
+      "status": "AMENDMENT_REVIEW",
+      "reason": "Amended transactions require reconciliation; no automatic liquidity release"
+    },
+    {
       "accession": "0000950157-26-001151",
       "form": "4",
       "filed_date": "2026-11-02",
@@ -36478,6 +36634,18 @@
       "person_id": "person-2058798-issuer-70487"
     },
     {
+      "accession": "0001008886-26-000279",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1258602/0001008886-26-000279.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1258602/0001008886-26-000279.txt",
+      "raw_path": "0001008886-26-000279.xml",
+      "sha256": "0ae59f6f5dc5f1a274ad25df6e7dc16b5211278bf69dc335f59ab88c472d331a",
+      "issuer_cik": "0001258602",
+      "status": "VALIDATED",
+      "person_id": "person-1294176-issuer-1258602"
+    },
+    {
       "accession": "0001008891-26-000003",
       "form": "4",
       "filed_date": "2026-12-03",
@@ -36894,6 +37062,18 @@
       "raw_path": "0001012975-26-001225.xml",
       "sha256": "49eda6c261b4f867685d52e9a9fc9e9924f8c17dfb7a2a60bcab4bea88a09096",
       "issuer_cik": "0001803914",
+      "status": "HELD",
+      "reason": "Joint filing requires manual resolution"
+    },
+    {
+      "accession": "0001012975-26-001239",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1301912/0001012975-26-001239.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1301912/0001012975-26-001239.txt",
+      "raw_path": "0001012975-26-001239.xml",
+      "sha256": "ac5dc045201c4d48a132eb851cc260c1cf7436cb8a529d0b95c8da879ad24a9b",
+      "issuer_cik": "0001749723",
       "status": "HELD",
       "reason": "Joint filing requires manual resolution"
     },
@@ -43270,6 +43450,42 @@
       "reason": "Mailing geography outside supported US states, DC and Puerto Rico"
     },
     {
+      "accession": "0001070235-26-000184",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1070235/0001070235-26-000184.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1070235/0001070235-26-000184.txt",
+      "raw_path": "0001070235-26-000184.xml",
+      "sha256": "8531db6150d7604b93fec918b2f18d8cdcf969ea1bd4bf775d29fcb929e21beb",
+      "issuer_cik": "0001070235",
+      "status": "HELD",
+      "reason": "Mailing geography outside supported US states, DC and Puerto Rico"
+    },
+    {
+      "accession": "0001070235-26-000185",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1070235/0001070235-26-000185.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1070235/0001070235-26-000185.txt",
+      "raw_path": "0001070235-26-000185.xml",
+      "sha256": "2a4985a60d241e30acbaeb09a9744d2ffa6676e82515af2ec40948ca29edc2b8",
+      "issuer_cik": "0001070235",
+      "status": "HELD",
+      "reason": "Mailing geography outside supported US states, DC and Puerto Rico"
+    },
+    {
+      "accession": "0001070235-26-000186",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1070235/0001070235-26-000186.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1070235/0001070235-26-000186.txt",
+      "raw_path": "0001070235-26-000186.xml",
+      "sha256": "b4cfa02d633e45fd9a76ac0b182577bde8658c90eddaafa239a1e8b6235f42a4",
+      "issuer_cik": "0001070235",
+      "status": "HELD",
+      "reason": "Mailing geography outside supported US states, DC and Puerto Rico"
+    },
+    {
       "accession": "0001070750-26-000161",
       "form": "4",
       "filed_date": "2026-11-10",
@@ -44516,6 +44732,18 @@
       "issuer_cik": "0000788920",
       "status": "VALIDATED",
       "person_id": "person-1575056-issuer-788920"
+    },
+    {
+      "accession": "0001079973-26-001671",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/2075433/0001079973-26-001671.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/2075433/0001079973-26-001671.txt",
+      "raw_path": "0001079973-26-001671.xml",
+      "sha256": "5c6cacc5463eb0f4e1b7b5280867b456f5d3689edf3434b5e2e5206d5fa1c553",
+      "issuer_cik": "0000888981",
+      "status": "VALIDATED",
+      "person_id": "person-2075433-issuer-888981"
     },
     {
       "accession": "0001080992-26-000007",
@@ -57502,6 +57730,198 @@
       "person_id": "person-1494730-issuer-1181412"
     },
     {
+      "accession": "0001104659-26-141810",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1483994/0001104659-26-141810.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1483994/0001104659-26-141810.txt",
+      "raw_path": "0001104659-26-141810.xml",
+      "sha256": "4c98ca23b0e8a4ea50a69a21f4350058e2a404abcb7532400063ba1ef9da355e",
+      "issuer_cik": "0001483994",
+      "status": "HELD",
+      "reason": "Mailing geography outside supported US states, DC and Puerto Rico"
+    },
+    {
+      "accession": "0001104659-26-141818",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1697818/0001104659-26-141818.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1697818/0001104659-26-141818.txt",
+      "raw_path": "0001104659-26-141818.xml",
+      "sha256": "9814ce643b424155ce199f98c6849b7836dc33e61c814b790ac8d3e1f983b299",
+      "issuer_cik": "0001697818",
+      "status": "HELD",
+      "reason": "Mailing geography outside supported US states, DC and Puerto Rico"
+    },
+    {
+      "accession": "0001104659-26-141854",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1783464/0001104659-26-141854.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1783464/0001104659-26-141854.txt",
+      "raw_path": "0001104659-26-141854.xml",
+      "sha256": "3695ceb14166f4071328a2460d93c3c7444ed15a491a1e47777d74856e613272",
+      "issuer_cik": "0000004977",
+      "status": "HELD",
+      "reason": "Officer/director person relationship not established; ownership-only entities require review"
+    },
+    {
+      "accession": "0001104659-26-141856",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1270436/0001104659-26-141856.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1270436/0001104659-26-141856.txt",
+      "raw_path": "0001104659-26-141856.xml",
+      "sha256": "27e046c7bebffa22cc2ec3d600ad22e418566e2355de701a0637e590ad862298",
+      "issuer_cik": "0001270436",
+      "status": "VALIDATED",
+      "person_id": "person-1478247-issuer-1270436"
+    },
+    {
+      "accession": "0001104659-26-141967",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1875558/0001104659-26-141967.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1875558/0001104659-26-141967.txt",
+      "raw_path": "0001104659-26-141967.xml",
+      "sha256": "aa3e19ca480e67de867000347180a00a69f7ae02f1f2e4cfe47c1556c31a8b0a",
+      "issuer_cik": "0001875558",
+      "status": "VALIDATED",
+      "person_id": "person-1898147-issuer-1875558"
+    },
+    {
+      "accession": "0001104659-26-141971",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1875558/0001104659-26-141971.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1875558/0001104659-26-141971.txt",
+      "raw_path": "0001104659-26-141971.xml",
+      "sha256": "e2039dc8e403f6d404fee4e144686d579cfee3719a13269595de03094054b545",
+      "issuer_cik": "0001875558",
+      "status": "VALIDATED",
+      "person_id": "person-1896056-issuer-1875558"
+    },
+    {
+      "accession": "0001104659-26-141975",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1651496/0001104659-26-141975.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1651496/0001104659-26-141975.txt",
+      "raw_path": "0001104659-26-141975.xml",
+      "sha256": "2957b0b18c3265706a13161148f97ef20f858f0c75472b790e587c9331ce4de5",
+      "issuer_cik": "0000314203",
+      "status": "HELD",
+      "reason": "Mailing geography outside supported US states, DC and Puerto Rico"
+    },
+    {
+      "accession": "0001104659-26-141976",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1168602/0001104659-26-141976.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1168602/0001104659-26-141976.txt",
+      "raw_path": "0001104659-26-141976.xml",
+      "sha256": "180757844421dc6f979973f651b5a8ed35263a63401559e6ac8cb1fda16980e6",
+      "issuer_cik": "0000881787",
+      "status": "HELD",
+      "reason": "Joint filing requires manual resolution"
+    },
+    {
+      "accession": "0001104659-26-141977",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1429244/0001104659-26-141977.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1429244/0001104659-26-141977.txt",
+      "raw_path": "0001104659-26-141977.xml",
+      "sha256": "e8475862761240de29287a875f1f04593c2b35ff96dbfa2e375c31e2d4fe0c6f",
+      "issuer_cik": "0000314203",
+      "status": "HELD",
+      "reason": "Mailing geography outside supported US states, DC and Puerto Rico"
+    },
+    {
+      "accession": "0001104659-26-141978",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1443094/0001104659-26-141978.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1443094/0001104659-26-141978.txt",
+      "raw_path": "0001104659-26-141978.xml",
+      "sha256": "4d4d3158e71c4f94dd3c84e3e38804baa1bdd44fa4bd1f9c23f0cde62205ca6e",
+      "issuer_cik": "0000314203",
+      "status": "HELD",
+      "reason": "Mailing geography outside supported US states, DC and Puerto Rico"
+    },
+    {
+      "accession": "0001104659-26-141979",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1031308/0001104659-26-141979.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1031308/0001104659-26-141979.txt",
+      "raw_path": "0001104659-26-141979.xml",
+      "sha256": "95cf13e4069b2b8f3681075a01c2b61d829d63c243bbe2a1bcbb7b8dfa70f148",
+      "issuer_cik": "0001031308",
+      "status": "VALIDATED",
+      "person_id": "person-1825193-issuer-1031308"
+    },
+    {
+      "accession": "0001104659-26-142011",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1246530/0001104659-26-142011.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1246530/0001104659-26-142011.txt",
+      "raw_path": "0001104659-26-142011.xml",
+      "sha256": "901bc8ebd789793b4aad64eb69893e3711ad5072c484be9748deb4bb467bdb76",
+      "issuer_cik": "0001737953",
+      "status": "VALIDATED",
+      "person_id": "person-1246530-issuer-1737953"
+    },
+    {
+      "accession": "0001104659-26-142036",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1884046/0001104659-26-142036.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1884046/0001104659-26-142036.txt",
+      "raw_path": "0001104659-26-142036.xml",
+      "sha256": "996b2ebbf3d3f83bf6f393c4b4df7589c041891849a229c7698a3e0e9243a391",
+      "issuer_cik": "0001884046",
+      "status": "VALIDATED",
+      "person_id": "person-1988480-issuer-1884046"
+    },
+    {
+      "accession": "0001104659-26-142064",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1433270/0001104659-26-142064.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1433270/0001104659-26-142064.txt",
+      "raw_path": "0001104659-26-142064.xml",
+      "sha256": "fa3a243c8a7a24718f2642c2cdbf2d9c2aff37ba6bfc03e6f3688aa553071b7e",
+      "issuer_cik": "0001433270",
+      "status": "VALIDATED",
+      "person_id": "person-1477679-issuer-1433270"
+    },
+    {
+      "accession": "0001104659-26-142066",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1477679/0001104659-26-142066.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1477679/0001104659-26-142066.txt",
+      "raw_path": "0001104659-26-142066.xml",
+      "sha256": "e39004a2e5265440f10f3161c041e5fe12ecbc96f976d54c30d8024219f6f3d1",
+      "issuer_cik": "0001623925",
+      "status": "VALIDATED",
+      "person_id": "person-1477679-issuer-1623925"
+    },
+    {
+      "accession": "0001104659-26-142089",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1251213/0001104659-26-142089.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1251213/0001104659-26-142089.txt",
+      "raw_path": "0001104659-26-142089.xml",
+      "sha256": "5f0142f23fc00564037fb3d55bdf334ad906e2a85d68efaf2baaadea84e0cc91",
+      "issuer_cik": "0001875558",
+      "status": "VALIDATED",
+      "person_id": "person-1251213-issuer-1875558"
+    },
+    {
       "accession": "0001105078-26-000002",
       "form": "4",
       "filed_date": "2026-12-16",
@@ -59288,6 +59708,30 @@
       "issuer_cik": "0001134115",
       "status": "HELD",
       "reason": "Mailing geography outside supported US states, DC and Puerto Rico"
+    },
+    {
+      "accession": "0001123292-26-001731",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1134115/0001123292-26-001731.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1134115/0001123292-26-001731.txt",
+      "raw_path": "0001123292-26-001731.xml",
+      "sha256": "1aa0c3d23c1d77c19f044c850bd4c3a51b34b5a1d985683475eeb656aa4ed54f",
+      "issuer_cik": "0001134115",
+      "status": "HELD",
+      "reason": "Mailing geography outside supported US states, DC and Puerto Rico"
+    },
+    {
+      "accession": "0001123292-26-001734",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1860871/0001123292-26-001734.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1860871/0001123292-26-001734.txt",
+      "raw_path": "0001123292-26-001734.xml",
+      "sha256": "6ee19a5d9e3d716264d0099a547ce5624efc20c7f771a10ab61864a8cede672d",
+      "issuer_cik": "0001860871",
+      "status": "VALIDATED",
+      "person_id": "person-2011728-issuer-1860871"
     },
     {
       "accession": "0001123343-26-000013",
@@ -63659,6 +64103,42 @@
       "person_id": "person-1780525-issuer-320193"
     },
     {
+      "accession": "0001140361-26-050007",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1941131/0001140361-26-050007.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1941131/0001140361-26-050007.txt",
+      "raw_path": "0001140361-26-050007.xml",
+      "sha256": "a9f72716171b901f699b5c195066a409a2ff8c188aacab12e69fee6d29668837",
+      "issuer_cik": "0001941131",
+      "status": "HELD",
+      "reason": "Mailing geography outside supported US states, DC and Puerto Rico"
+    },
+    {
+      "accession": "0001140361-26-050066",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1441449/0001140361-26-050066.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1441449/0001140361-26-050066.txt",
+      "raw_path": "0001140361-26-050066.xml",
+      "sha256": "23cbabd20874e6978e373dfeefa4d86d3ff9785707036fc3d9ba455d59058ac3",
+      "issuer_cik": "0002020354",
+      "status": "HELD",
+      "reason": "Officer/director person relationship not established; ownership-only entities require review"
+    },
+    {
+      "accession": "0001140361-26-050077",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/2027437/0001140361-26-050077.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/2027437/0001140361-26-050077.txt",
+      "raw_path": "0001140361-26-050077.xml",
+      "sha256": "6b178bc0b5b8a4ecec65b3fe40842e669c16017aed1fd41c4f82cd15ab5fad8c",
+      "issuer_cik": "0000810136",
+      "status": "HELD",
+      "reason": "Mailing geography outside supported US states, DC and Puerto Rico"
+    },
+    {
       "accession": "0001140536-26-000266",
       "form": "4",
       "filed_date": "2026-11-16",
@@ -64307,6 +64787,18 @@
       "person_id": "person-1160077-issuer-1642896"
     },
     {
+      "accession": "0001160193-26-000006",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1113169/0001160193-26-000006.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1113169/0001160193-26-000006.txt",
+      "raw_path": "0001160193-26-000006.xml",
+      "sha256": "f8e6a1e3e9fc43eb3740d39a574aea7e79c05c023eb75afb05c117fed3bc1742",
+      "issuer_cik": "0001113169",
+      "status": "VALIDATED",
+      "person_id": "person-1160193-issuer-1113169"
+    },
+    {
       "accession": "0001160512-26-000012",
       "form": "4",
       "filed_date": "2026-12-11",
@@ -64821,6 +65313,18 @@
       "issuer_cik": "0001845123",
       "status": "VALIDATED",
       "person_id": "person-1168534-issuer-1845123"
+    },
+    {
+      "accession": "0001168534-26-000013",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1168534/0001168534-26-000013.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1168534/0001168534-26-000013.txt",
+      "raw_path": "0001168534-26-000013.xml",
+      "sha256": "6e329a1d9c1346f7fab4245ad04c5afd019abd0d106b21b19881e3dfea148e59",
+      "issuer_cik": "0001888654",
+      "status": "HELD",
+      "reason": "No supported non-derivative transaction rows"
     },
     {
       "accession": "0001170010-26-000119",
@@ -67704,6 +68208,18 @@
       "reason": "Mailing geography outside supported US states, DC and Puerto Rico"
     },
     {
+      "accession": "0001178913-26-005946",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1849396/0001178913-26-005946.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1849396/0001178913-26-005946.txt",
+      "raw_path": "0001178913-26-005946.xml",
+      "sha256": "951247b0ef8770af5b5b211bca028187e821fd404922349a648b4f3f0c091e9a",
+      "issuer_cik": "0001849396",
+      "status": "HELD",
+      "reason": "Mailing geography outside supported US states, DC and Puerto Rico"
+    },
+    {
       "accession": "0001179684-26-000019",
       "form": "4",
       "filed_date": "2026-11-16",
@@ -68770,6 +69286,18 @@
       "issuer_cik": "0001756761",
       "status": "VALIDATED",
       "person_id": "person-1184169-issuer-1756761"
+    },
+    {
+      "accession": "0001184258-26-000006",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1113169/0001184258-26-000006.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1113169/0001184258-26-000006.txt",
+      "raw_path": "0001184258-26-000006.xml",
+      "sha256": "8b6724fc580bc51dfd50b8287ad4ab5d7d1dc72b63ff59f0efb4956473ed08fd",
+      "issuer_cik": "0001113169",
+      "status": "VALIDATED",
+      "person_id": "person-1184258-issuer-1113169"
     },
     {
       "accession": "0001184295-26-000024",
@@ -111976,6 +112504,618 @@
       "reason": "Joint filing requires manual resolution"
     },
     {
+      "accession": "0001193125-26-515831",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1821468/0001193125-26-515831.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1821468/0001193125-26-515831.txt",
+      "raw_path": "0001193125-26-515831.xml",
+      "sha256": "ddae00a2befe428a516cc167f7416a10d2480fb38d549fc56f03bb803a6a0331",
+      "issuer_cik": "0001821468",
+      "status": "HELD",
+      "reason": "Mailing geography outside supported US states, DC and Puerto Rico"
+    },
+    {
+      "accession": "0001193125-26-515935",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1336917/0001193125-26-515935.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1336917/0001193125-26-515935.txt",
+      "raw_path": "0001193125-26-515935.xml",
+      "sha256": "4ffc37a28d3a53da82d9f19cb41169002df329dd25a97f97c5c23ae5fda7ac35",
+      "issuer_cik": "0001336917",
+      "status": "HELD",
+      "reason": "Joint filing requires manual resolution"
+    },
+    {
+      "accession": "0001193125-26-516344",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1683606/0001193125-26-516344.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1683606/0001193125-26-516344.txt",
+      "raw_path": "0001193125-26-516344.xml",
+      "sha256": "271c5af3d481b8775ab5dbd2ed34453ef0ac0195872836d9eb23831f21f12100",
+      "issuer_cik": "0001683606",
+      "status": "VALIDATED",
+      "person_id": "person-1688322-issuer-1683606"
+    },
+    {
+      "accession": "0001193125-26-516345",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1683606/0001193125-26-516345.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1683606/0001193125-26-516345.txt",
+      "raw_path": "0001193125-26-516345.xml",
+      "sha256": "3bd8248298886b2e461b3cb66660d345d2f8d4f08bd3ee96a54b99328df2da5b",
+      "issuer_cik": "0001683606",
+      "status": "VALIDATED",
+      "person_id": "person-1861028-issuer-1683606"
+    },
+    {
+      "accession": "0001193125-26-516346",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1683606/0001193125-26-516346.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1683606/0001193125-26-516346.txt",
+      "raw_path": "0001193125-26-516346.xml",
+      "sha256": "a91aa5851085dace5437253bc0699f0e94bf9f19fdabd1ed38f00fd5c027fcea",
+      "issuer_cik": "0001683606",
+      "status": "VALIDATED",
+      "person_id": "person-1923645-issuer-1683606"
+    },
+    {
+      "accession": "0001193125-26-516348",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1683606/0001193125-26-516348.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1683606/0001193125-26-516348.txt",
+      "raw_path": "0001193125-26-516348.xml",
+      "sha256": "ecc15cd9f33b13451c5ae0565978e9b152d52d177ea0ccddc1d593856c3c1ce6",
+      "issuer_cik": "0001683606",
+      "status": "VALIDATED",
+      "person_id": "person-2059039-issuer-1683606"
+    },
+    {
+      "accession": "0001193125-26-516350",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1387655/0001193125-26-516350.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1387655/0001193125-26-516350.txt",
+      "raw_path": "0001193125-26-516350.xml",
+      "sha256": "ed6eebeef152a04de1ab498d313342af4c3fd9a134fb54e4e82b2103ddeb8554",
+      "issuer_cik": "0001837014",
+      "status": "VALIDATED",
+      "person_id": "person-1387655-issuer-1837014"
+    },
+    {
+      "accession": "0001193125-26-516358",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1340875/0001193125-26-516358.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1340875/0001193125-26-516358.txt",
+      "raw_path": "0001193125-26-516358.xml",
+      "sha256": "2ea743ee8790910d4a2678e72d3a0cbedde9de721653d811b9885ecebe1e4aab",
+      "issuer_cik": "0001720580",
+      "status": "VALIDATED",
+      "person_id": "person-1340875-issuer-1720580"
+    },
+    {
+      "accession": "0001193125-26-516376",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1327688/0001193125-26-516376.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1327688/0001193125-26-516376.txt",
+      "raw_path": "0001193125-26-516376.xml",
+      "sha256": "bd3b0d9a85fe86fc11e48ea3786133a9e3c6df4b402df448e56338efa3d83cc8",
+      "issuer_cik": "0001327688",
+      "status": "VALIDATED",
+      "person_id": "person-1379827-issuer-1327688"
+    },
+    {
+      "accession": "0001193125-26-516392",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1030894/0001193125-26-516392.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1030894/0001193125-26-516392.txt",
+      "raw_path": "0001193125-26-516392.xml",
+      "sha256": "72aca7989b9f64c8528161a4e2a39193a89e2ad305dd731ba4e88b726e0c8b0d",
+      "issuer_cik": "0001030894",
+      "status": "HELD",
+      "reason": "Mailing geography outside supported US states, DC and Puerto Rico"
+    },
+    {
+      "accession": "0001193125-26-516393",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1030894/0001193125-26-516393.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1030894/0001193125-26-516393.txt",
+      "raw_path": "0001193125-26-516393.xml",
+      "sha256": "e2825798f3587e7293f7db43d8b2ccff582241b01d867d34bd8dde0527a9ab6e",
+      "issuer_cik": "0001030894",
+      "status": "HELD",
+      "reason": "Mailing geography outside supported US states, DC and Puerto Rico"
+    },
+    {
+      "accession": "0001193125-26-516395",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1371918/0001193125-26-516395.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1371918/0001193125-26-516395.txt",
+      "raw_path": "0001193125-26-516395.xml",
+      "sha256": "97c3afae4a80c133a76d10b31132ed7f9b3ba56d23c76203e96219deb1525c62",
+      "issuer_cik": "0001632970",
+      "status": "VALIDATED",
+      "person_id": "person-1371918-issuer-1632970"
+    },
+    {
+      "accession": "0001193125-26-516408",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1042046/0001193125-26-516408.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1042046/0001193125-26-516408.txt",
+      "raw_path": "0001193125-26-516408.xml",
+      "sha256": "f42c6137ff4ddfb48a56a2d9c748ce93f76536afbfc6c686c2c254c1abc3e16d",
+      "issuer_cik": "0001042046",
+      "status": "VALIDATED",
+      "person_id": "person-942082-issuer-1042046"
+    },
+    {
+      "accession": "0001193125-26-516428",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1108109/0001193125-26-516428.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1108109/0001193125-26-516428.txt",
+      "raw_path": "0001193125-26-516428.xml",
+      "sha256": "d95f095cd115d4c3ee15135d226f692bc26ebd97bae139f90b406714eacc2eed",
+      "issuer_cik": "0001108109",
+      "status": "VALIDATED",
+      "person_id": "person-1463791-issuer-1108109"
+    },
+    {
+      "accession": "0001193125-26-516437",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1025680/0001193125-26-516437.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1025680/0001193125-26-516437.txt",
+      "raw_path": "0001193125-26-516437.xml",
+      "sha256": "332459d894ccc7d4b08e438aef4cf1ed630203ad36abfbf1ec80140a562550d1",
+      "issuer_cik": "0001579733",
+      "status": "HELD",
+      "reason": "Officer/director person relationship not established; ownership-only entities require review"
+    },
+    {
+      "accession": "0001193125-26-516462",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1540171/0001193125-26-516462.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1540171/0001193125-26-516462.txt",
+      "raw_path": "0001193125-26-516462.xml",
+      "sha256": "2b0b9fff0335012c04c35a07cc0a2651ebdf1c4dbd16805f9ee687746bf450b9",
+      "issuer_cik": "0001540171",
+      "status": "VALIDATED",
+      "person_id": "person-1893640-issuer-1540171"
+    },
+    {
+      "accession": "0001193125-26-516463",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1540171/0001193125-26-516463.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1540171/0001193125-26-516463.txt",
+      "raw_path": "0001193125-26-516463.xml",
+      "sha256": "3ffee951985d8067f8d0c007d0eb8a0ef48a9a00a2a9e2e88bf00da8dab40cd3",
+      "issuer_cik": "0001540171",
+      "status": "VALIDATED",
+      "person_id": "person-2127594-issuer-1540171"
+    },
+    {
+      "accession": "0001193125-26-516465",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1540171/0001193125-26-516465.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1540171/0001193125-26-516465.txt",
+      "raw_path": "0001193125-26-516465.xml",
+      "sha256": "448c7650be78860cf2902afdc95f90b9acc45779c81bacac0435ac60228d2b02",
+      "issuer_cik": "0001540171",
+      "status": "VALIDATED",
+      "person_id": "person-2127626-issuer-1540171"
+    },
+    {
+      "accession": "0001193125-26-516468",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1540171/0001193125-26-516468.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1540171/0001193125-26-516468.txt",
+      "raw_path": "0001193125-26-516468.xml",
+      "sha256": "eb3f97ee730b5fc749fe0a5413f0a1954448d699650834c2b86d8b427278e9f8",
+      "issuer_cik": "0001540171",
+      "status": "VALIDATED",
+      "person_id": "person-1640742-issuer-1540171"
+    },
+    {
+      "accession": "0001193125-26-516472",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1652044/0001193125-26-516472.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1652044/0001193125-26-516472.txt",
+      "raw_path": "0001193125-26-516472.xml",
+      "sha256": "21c53acf7ea9e271070c56e25d95594616359d38b79f57dd1ad2e19d9b16c59f",
+      "issuer_cik": "0001652044",
+      "status": "VALIDATED",
+      "person_id": "person-1665419-issuer-1652044"
+    },
+    {
+      "accession": "0001193125-26-516480",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1628171/0001193125-26-516480.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1628171/0001193125-26-516480.txt",
+      "raw_path": "0001193125-26-516480.xml",
+      "sha256": "416dc12ecfc33aa6eb3be86b7e28caeebc0cecb5dbbfee55abf703d798e16943",
+      "issuer_cik": "0001628171",
+      "status": "VALIDATED",
+      "person_id": "person-1835966-issuer-1628171"
+    },
+    {
+      "accession": "0001193125-26-516481",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1246842/0001193125-26-516481.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1246842/0001193125-26-516481.txt",
+      "raw_path": "0001193125-26-516481.xml",
+      "sha256": "9476569ef92200dbd43f7175e54b58ba1df8ec043a1dc97e04e05d534575ddca",
+      "issuer_cik": "0001628171",
+      "status": "VALIDATED",
+      "person_id": "person-1246842-issuer-1628171"
+    },
+    {
+      "accession": "0001193125-26-516484",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1033767/0001193125-26-516484.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1033767/0001193125-26-516484.txt",
+      "raw_path": "0001193125-26-516484.xml",
+      "sha256": "9745107507c73b9ae3b942c5c2e060de452efb54e08a746e5b528ac38ecd8022",
+      "issuer_cik": "0001033767",
+      "status": "HELD",
+      "reason": "Mailing geography outside supported US states, DC and Puerto Rico"
+    },
+    {
+      "accession": "0001193125-26-516487",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1033767/0001193125-26-516487.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1033767/0001193125-26-516487.txt",
+      "raw_path": "0001193125-26-516487.xml",
+      "sha256": "38f2bd9534e093a1435f8f903dc0976d5aa05d523bd794a2b2b1a06076fdc715",
+      "issuer_cik": "0001033767",
+      "status": "HELD",
+      "reason": "Mailing geography outside supported US states, DC and Puerto Rico"
+    },
+    {
+      "accession": "0001193125-26-516489",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1033767/0001193125-26-516489.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1033767/0001193125-26-516489.txt",
+      "raw_path": "0001193125-26-516489.xml",
+      "sha256": "d0249db6cc830c7a5a680481f26ea5ebb0aa81978d85b3afb07569b71b3c7114",
+      "issuer_cik": "0001033767",
+      "status": "HELD",
+      "reason": "Mailing geography outside supported US states, DC and Puerto Rico"
+    },
+    {
+      "accession": "0001193125-26-516491",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1033767/0001193125-26-516491.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1033767/0001193125-26-516491.txt",
+      "raw_path": "0001193125-26-516491.xml",
+      "sha256": "1ab5019250c5543fe6fb9db241a7cdf95222693c283f16f3fc14b9dcad70d9a9",
+      "issuer_cik": "0001033767",
+      "status": "HELD",
+      "reason": "Mailing geography outside supported US states, DC and Puerto Rico"
+    },
+    {
+      "accession": "0001193125-26-516493",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1033767/0001193125-26-516493.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1033767/0001193125-26-516493.txt",
+      "raw_path": "0001193125-26-516493.xml",
+      "sha256": "3d57012bd32941bd7fbd139aa5009a9bbb1298e9042ea5b6c3c127e751382110",
+      "issuer_cik": "0001033767",
+      "status": "HELD",
+      "reason": "Mailing geography outside supported US states, DC and Puerto Rico"
+    },
+    {
+      "accession": "0001193125-26-516496",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1033767/0001193125-26-516496.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1033767/0001193125-26-516496.txt",
+      "raw_path": "0001193125-26-516496.xml",
+      "sha256": "ab622f8ef6a99b6c9d62dbcfc8aa722b4c560ed0d737d0727d1680c294c7826c",
+      "issuer_cik": "0001033767",
+      "status": "HELD",
+      "reason": "Mailing geography outside supported US states, DC and Puerto Rico"
+    },
+    {
+      "accession": "0001193125-26-516498",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1033767/0001193125-26-516498.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1033767/0001193125-26-516498.txt",
+      "raw_path": "0001193125-26-516498.xml",
+      "sha256": "1f8bf903b66057a3c0f7b36e2659faf81d9412e69363bb5cee95d84ffb00044a",
+      "issuer_cik": "0001033767",
+      "status": "HELD",
+      "reason": "Mailing geography outside supported US states, DC and Puerto Rico"
+    },
+    {
+      "accession": "0001193125-26-516501",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1784570/0001193125-26-516501.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1784570/0001193125-26-516501.txt",
+      "raw_path": "0001193125-26-516501.xml",
+      "sha256": "f8e6959f1230c58ce95685878d8726af78bca875b9a7ed692228d79087cc54ed",
+      "issuer_cik": "0001784570",
+      "status": "VALIDATED",
+      "person_id": "person-2090083-issuer-1784570"
+    },
+    {
+      "accession": "0001193125-26-516503",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1033767/0001193125-26-516503.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1033767/0001193125-26-516503.txt",
+      "raw_path": "0001193125-26-516503.xml",
+      "sha256": "4a768558cadec87abe5eaa6d8e7d9da07d5138191777405d7f2b28defc0f8cbf",
+      "issuer_cik": "0001033767",
+      "status": "HELD",
+      "reason": "Mailing geography outside supported US states, DC and Puerto Rico"
+    },
+    {
+      "accession": "0001193125-26-516519",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1033767/0001193125-26-516519.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1033767/0001193125-26-516519.txt",
+      "raw_path": "0001193125-26-516519.xml",
+      "sha256": "a099241872806908b9f2618b6ac7ae9935f9cc083b7b6f52052d75460a5052a2",
+      "issuer_cik": "0001033767",
+      "status": "HELD",
+      "reason": "Mailing geography outside supported US states, DC and Puerto Rico"
+    },
+    {
+      "accession": "0001193125-26-516522",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1033767/0001193125-26-516522.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1033767/0001193125-26-516522.txt",
+      "raw_path": "0001193125-26-516522.xml",
+      "sha256": "eeeb9c78fa7c376430b3fecc3191c65ecc07ed37361c7e393a5c490ed6ef46e3",
+      "issuer_cik": "0001033767",
+      "status": "HELD",
+      "reason": "Mailing geography outside supported US states, DC and Puerto Rico"
+    },
+    {
+      "accession": "0001193125-26-516526",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1033767/0001193125-26-516526.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1033767/0001193125-26-516526.txt",
+      "raw_path": "0001193125-26-516526.xml",
+      "sha256": "3e0ea0a376dfc00dc3053c5fc0ffab40fb27d04bf42d305feb440fd625291df2",
+      "issuer_cik": "0001033767",
+      "status": "HELD",
+      "reason": "Mailing geography outside supported US states, DC and Puerto Rico"
+    },
+    {
+      "accession": "0001193125-26-516529",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1033767/0001193125-26-516529.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1033767/0001193125-26-516529.txt",
+      "raw_path": "0001193125-26-516529.xml",
+      "sha256": "6f89259686693af13636e4e632469c3d601a3deb4b1936760cd6f432250c7d54",
+      "issuer_cik": "0001033767",
+      "status": "HELD",
+      "reason": "Mailing geography outside supported US states, DC and Puerto Rico"
+    },
+    {
+      "accession": "0001193125-26-516532",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1033767/0001193125-26-516532.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1033767/0001193125-26-516532.txt",
+      "raw_path": "0001193125-26-516532.xml",
+      "sha256": "2d86435a27e7219495ef7c39ea11574c727710b34bcd91dcc9f1c39ed04fca70",
+      "issuer_cik": "0001033767",
+      "status": "HELD",
+      "reason": "Mailing geography outside supported US states, DC and Puerto Rico"
+    },
+    {
+      "accession": "0001193125-26-516534",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1033767/0001193125-26-516534.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1033767/0001193125-26-516534.txt",
+      "raw_path": "0001193125-26-516534.xml",
+      "sha256": "abf5b083e707468eef92fe755e58593a1257989d40230c7e6834d2e666c2b668",
+      "issuer_cik": "0001033767",
+      "status": "HELD",
+      "reason": "Mailing geography outside supported US states, DC and Puerto Rico"
+    },
+    {
+      "accession": "0001193125-26-516538",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1033767/0001193125-26-516538.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1033767/0001193125-26-516538.txt",
+      "raw_path": "0001193125-26-516538.xml",
+      "sha256": "9b0bc0a20ad3bd1d4c78128acab2f9c28d9509736421bfc98d62f63e8d8eec47",
+      "issuer_cik": "0001033767",
+      "status": "HELD",
+      "reason": "Mailing geography outside supported US states, DC and Puerto Rico"
+    },
+    {
+      "accession": "0001193125-26-516540",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1033767/0001193125-26-516540.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1033767/0001193125-26-516540.txt",
+      "raw_path": "0001193125-26-516540.xml",
+      "sha256": "8068156ec48c56102a3b7744e38841814810daaf122c34f4e0a581ab4b76ba2c",
+      "issuer_cik": "0001033767",
+      "status": "HELD",
+      "reason": "Mailing geography outside supported US states, DC and Puerto Rico"
+    },
+    {
+      "accession": "0001193125-26-516544",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1856725/0001193125-26-516544.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1856725/0001193125-26-516544.txt",
+      "raw_path": "0001193125-26-516544.xml",
+      "sha256": "95df06b0e6cddf79035dc65626b7dc75a83a2bbc7a45d8c6353f2065fc76cbe0",
+      "issuer_cik": "0001856725",
+      "status": "VALIDATED",
+      "person_id": "person-1869579-issuer-1856725"
+    },
+    {
+      "accession": "0001193125-26-516545",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1033767/0001193125-26-516545.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1033767/0001193125-26-516545.txt",
+      "raw_path": "0001193125-26-516545.xml",
+      "sha256": "65e0ee549aa4335bc7ee6bb1207cb2be58482269376249b8362549c8622ac3ba",
+      "issuer_cik": "0001033767",
+      "status": "HELD",
+      "reason": "Mailing geography outside supported US states, DC and Puerto Rico"
+    },
+    {
+      "accession": "0001193125-26-516549",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1033767/0001193125-26-516549.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1033767/0001193125-26-516549.txt",
+      "raw_path": "0001193125-26-516549.xml",
+      "sha256": "4d5e57b28547090b39d2dfc75f8f3aaf7e99b7feaa16e88c9e855cbde499593f",
+      "issuer_cik": "0001033767",
+      "status": "HELD",
+      "reason": "Mailing geography outside supported US states, DC and Puerto Rico"
+    },
+    {
+      "accession": "0001193125-26-516551",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1856725/0001193125-26-516551.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1856725/0001193125-26-516551.txt",
+      "raw_path": "0001193125-26-516551.xml",
+      "sha256": "b06e90358479445e02d732768695a7fef0a69d077ce87ba75c80ca83cd1925a3",
+      "issuer_cik": "0001856725",
+      "status": "VALIDATED",
+      "person_id": "person-2123843-issuer-1856725"
+    },
+    {
+      "accession": "0001193125-26-516553",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1033767/0001193125-26-516553.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1033767/0001193125-26-516553.txt",
+      "raw_path": "0001193125-26-516553.xml",
+      "sha256": "4b4d900749a633da9f01fabdefdbed40b8954bd0fef23fb6205950ceaea3e335",
+      "issuer_cik": "0001033767",
+      "status": "HELD",
+      "reason": "Mailing geography outside supported US states, DC and Puerto Rico"
+    },
+    {
+      "accession": "0001193125-26-516557",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1033767/0001193125-26-516557.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1033767/0001193125-26-516557.txt",
+      "raw_path": "0001193125-26-516557.xml",
+      "sha256": "76aae36c8463cab54df8159fee7a70d048d2629263f8879ddd3482469317a2f7",
+      "issuer_cik": "0001033767",
+      "status": "HELD",
+      "reason": "Mailing geography outside supported US states, DC and Puerto Rico"
+    },
+    {
+      "accession": "0001193125-26-516559",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1033767/0001193125-26-516559.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1033767/0001193125-26-516559.txt",
+      "raw_path": "0001193125-26-516559.xml",
+      "sha256": "37298d5aa23a63668090cf7e230c5c815577fe23416f536f6f2ea5bea5036e0d",
+      "issuer_cik": "0001033767",
+      "status": "HELD",
+      "reason": "Mailing geography outside supported US states, DC and Puerto Rico"
+    },
+    {
+      "accession": "0001193125-26-516572",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1791225/0001193125-26-516572.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1791225/0001193125-26-516572.txt",
+      "raw_path": "0001193125-26-516572.xml",
+      "sha256": "a2ef21daf46ae41cf591e678f2e023c7e826a0e3845037208734baec60c495f9",
+      "issuer_cik": "0000827876",
+      "status": "VALIDATED",
+      "person_id": "person-1791225-issuer-827876"
+    },
+    {
+      "accession": "0001193125-26-516573",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1437404/0001193125-26-516573.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1437404/0001193125-26-516573.txt",
+      "raw_path": "0001193125-26-516573.xml",
+      "sha256": "9f26c0f0cb2e1c630f9d7d8ddb873b0fbc5e55202e8e55389cd7517112e38319",
+      "issuer_cik": "0001718227",
+      "status": "HELD",
+      "reason": "Joint filing requires manual resolution"
+    },
+    {
+      "accession": "0001193125-26-516574",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1636183/0001193125-26-516574.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1636183/0001193125-26-516574.txt",
+      "raw_path": "0001193125-26-516574.xml",
+      "sha256": "97f069ba69376d8c0744d0389723f44a31c0c026a1d34293e6d98939034045f0",
+      "issuer_cik": "0000827876",
+      "status": "VALIDATED",
+      "person_id": "person-1636183-issuer-827876"
+    },
+    {
+      "accession": "0001193125-26-516575",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1790906/0001193125-26-516575.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1790906/0001193125-26-516575.txt",
+      "raw_path": "0001193125-26-516575.xml",
+      "sha256": "55803ec0a7526aa97d58c9d28f8eb77144546687d6dcc2c3034f7fa47ecce37e",
+      "issuer_cik": "0000827876",
+      "status": "VALIDATED",
+      "person_id": "person-1790906-issuer-827876"
+    },
+    {
+      "accession": "0001193125-26-516576",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1955861/0001193125-26-516576.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1955861/0001193125-26-516576.txt",
+      "raw_path": "0001193125-26-516576.xml",
+      "sha256": "b85c610700f22703e15d0cccbbd624fa5b96658dccc7ef46ed3d42cbfe3c7e83",
+      "issuer_cik": "0000827876",
+      "status": "VALIDATED",
+      "person_id": "person-1955861-issuer-827876"
+    },
+    {
       "accession": "0001193202-26-000013",
       "form": "4",
       "filed_date": "2026-12-14",
@@ -112252,6 +113392,18 @@
       "person_id": "person-2101782-issuer-1768224"
     },
     {
+      "accession": "0001193805-26-001701",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1471727/0001193805-26-001701.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1471727/0001193805-26-001701.txt",
+      "raw_path": "0001193805-26-001701.xml",
+      "sha256": "167def11c0063ef58ef4a4e82aa989281ccf9620bbcdea8801de69892f03bd2c",
+      "issuer_cik": "0001471727",
+      "status": "HELD",
+      "reason": "Officer/director person relationship not established; ownership-only entities require review"
+    },
+    {
       "accession": "0001193846-26-000015",
       "form": "4",
       "filed_date": "2026-11-30",
@@ -112358,6 +113510,18 @@
       "issuer_cik": "0001058290",
       "status": "HELD",
       "reason": "No supported non-derivative transaction rows"
+    },
+    {
+      "accession": "0001194455-26-000017",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1113169/0001194455-26-000017.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1113169/0001194455-26-000017.txt",
+      "raw_path": "0001194455-26-000017.xml",
+      "sha256": "61005ed6ce44aff7d8e5202c78165c9a6877187d97579e8fa1a8ea988f0a3b23",
+      "issuer_cik": "0001113169",
+      "status": "VALIDATED",
+      "person_id": "person-1194455-issuer-1113169"
     },
     {
       "accession": "0001194572-26-000008",
@@ -113632,6 +114796,18 @@
       "reason": "Officer/director person relationship not established; ownership-only entities require review"
     },
     {
+      "accession": "0001202557-26-000017",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1202557/0001202557-26-000017.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1202557/0001202557-26-000017.txt",
+      "raw_path": "0001202557-26-000017.xml",
+      "sha256": "b40929b92ca23902f937f7c24491d8fac96224e9f84aaccedaa575aa5551e68c",
+      "issuer_cik": "0001510964",
+      "status": "HELD",
+      "reason": "Officer/director person relationship not established; ownership-only entities require review"
+    },
+    {
       "accession": "0001202922-26-000017",
       "form": "4",
       "filed_date": "2026-11-03",
@@ -114016,6 +115192,18 @@
       "person_id": "person-1205378-issuer-1958140"
     },
     {
+      "accession": "0001205450-26-000002",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1205450/0001205450-26-000002.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1205450/0001205450-26-000002.txt",
+      "raw_path": "0001205450-26-000002.xml",
+      "sha256": "abfb9093a1ff901236663c223c44a36e897f8b78c790171b8eb44ebcbf745573",
+      "issuer_cik": "0001333274",
+      "status": "HELD",
+      "reason": "Mailing geography outside supported US states, DC and Puerto Rico"
+    },
+    {
       "accession": "0001205703-26-000034",
       "form": "4",
       "filed_date": "2026-11-18",
@@ -114232,6 +115420,18 @@
       "person_id": "person-1207928-issuer-1503274"
     },
     {
+      "accession": "0001207928-26-000013",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1113169/0001207928-26-000013.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1113169/0001207928-26-000013.txt",
+      "raw_path": "0001207928-26-000013.xml",
+      "sha256": "90de66a9b8572a66fdb46af5e68c7085476f8d940c61ecde3cd82f950eefb6e4",
+      "issuer_cik": "0001113169",
+      "status": "VALIDATED",
+      "person_id": "person-1207928-issuer-1113169"
+    },
+    {
       "accession": "0001208590-26-000014",
       "form": "4",
       "filed_date": "2026-11-03",
@@ -114239,6 +115439,18 @@
       "source_url": "https://www.sec.gov/Archives/edgar/data/1208590/0001208590-26-000014.txt",
       "raw_path": "0001208590-26-000014.xml",
       "sha256": "7be654bdf3dddb9c3ed660d0b051d5db3fbb676dc8cb4235bb6bf87c2c861aff",
+      "issuer_cik": "0001585689",
+      "status": "VALIDATED",
+      "person_id": "person-1208590-issuer-1585689"
+    },
+    {
+      "accession": "0001208590-26-000016",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1208590/0001208590-26-000016.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1208590/0001208590-26-000016.txt",
+      "raw_path": "0001208590-26-000016.xml",
+      "sha256": "06a7c968e420502a9d71ff04942229b0b3231255814d29efa99e3f88e1abab2b",
       "issuer_cik": "0001585689",
       "status": "VALIDATED",
       "person_id": "person-1208590-issuer-1585689"
@@ -114263,6 +115475,18 @@
       "source_url": "https://www.sec.gov/Archives/edgar/data/1209033/0001209033-26-000014.txt",
       "raw_path": "0001209033-26-000014.xml",
       "sha256": "24973734a9061dcb241ef6ecce8226308000f356611b4c92737892b9bfdb7659",
+      "issuer_cik": "0001585689",
+      "status": "VALIDATED",
+      "person_id": "person-1209033-issuer-1585689"
+    },
+    {
+      "accession": "0001209033-26-000016",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1209033/0001209033-26-000016.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1209033/0001209033-26-000016.txt",
+      "raw_path": "0001209033-26-000016.xml",
+      "sha256": "236dabe5b87bc706c6cb5cbda93a0858cf127599330d9c6283731209d079feb0",
       "issuer_cik": "0001585689",
       "status": "VALIDATED",
       "person_id": "person-1209033-issuer-1585689"
@@ -123209,6 +124433,342 @@
       "reason": "Officer/director person relationship not established; ownership-only entities require review"
     },
     {
+      "accession": "0001213900-26-134245",
+      "form": "4/A",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/2014254/0001213900-26-134245.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/2014254/0001213900-26-134245.txt",
+      "raw_path": "0001213900-26-134245.xml",
+      "sha256": "cb5dd8fde1e1997c7f15a58716e1a6b976fda6fc4a003e307af04d33bf6b549f",
+      "issuer_cik": "0002014254",
+      "status": "AMENDMENT_REVIEW",
+      "reason": "Amended transactions require reconciliation; no automatic liquidity release"
+    },
+    {
+      "accession": "0001213900-26-134246",
+      "form": "4/A",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/2014254/0001213900-26-134246.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/2014254/0001213900-26-134246.txt",
+      "raw_path": "0001213900-26-134246.xml",
+      "sha256": "3accc4b6b36300af6969b5ab97ac8577da0fda9cd51e0acf02ace8c878c258e0",
+      "issuer_cik": "0002014254",
+      "status": "AMENDMENT_REVIEW",
+      "reason": "Amended transactions require reconciliation; no automatic liquidity release"
+    },
+    {
+      "accession": "0001213900-26-134250",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1981662/0001213900-26-134250.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1981662/0001213900-26-134250.txt",
+      "raw_path": "0001213900-26-134250.xml",
+      "sha256": "270c2cc066171f7ef2bb061544e9377482a52c2fb8fc7fac0ce252be0a23d2cb",
+      "issuer_cik": "0001981662",
+      "status": "HELD",
+      "reason": "Mailing geography outside supported US states, DC and Puerto Rico"
+    },
+    {
+      "accession": "0001213900-26-134252",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1981662/0001213900-26-134252.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1981662/0001213900-26-134252.txt",
+      "raw_path": "0001213900-26-134252.xml",
+      "sha256": "1f6f703372d23df90b6e4441d4db97a9c9d2194a90545cb2eb123ab00282eb70",
+      "issuer_cik": "0001981662",
+      "status": "HELD",
+      "reason": "Mailing geography outside supported US states, DC and Puerto Rico"
+    },
+    {
+      "accession": "0001213900-26-134426",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1899005/0001213900-26-134426.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1899005/0001213900-26-134426.txt",
+      "raw_path": "0001213900-26-134426.xml",
+      "sha256": "0920ffed014defdc01c84b62a363f42687833ba132817e9e855540cb23acbab2",
+      "issuer_cik": "0001899005",
+      "status": "HELD",
+      "reason": "Mailing geography outside supported US states, DC and Puerto Rico"
+    },
+    {
+      "accession": "0001213900-26-134561",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1680139/0001213900-26-134561.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1680139/0001213900-26-134561.txt",
+      "raw_path": "0001213900-26-134561.xml",
+      "sha256": "fc5f00e24c352cb946ab0650c039b6e071f38b618fd22c33a4133530b8bf0b2c",
+      "issuer_cik": "0001680139",
+      "status": "VALIDATED",
+      "person_id": "person-2158318-issuer-1680139"
+    },
+    {
+      "accession": "0001213900-26-134562",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1833498/0001213900-26-134562.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1833498/0001213900-26-134562.txt",
+      "raw_path": "0001213900-26-134562.xml",
+      "sha256": "933b92fea207d508bded7ea780a4b5c08fe7810304e00e767a957cd2e1a0f3e3",
+      "issuer_cik": "0001833498",
+      "status": "VALIDATED",
+      "person_id": "person-1993856-issuer-1833498"
+    },
+    {
+      "accession": "0001213900-26-134563",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1518647/0001213900-26-134563.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1518647/0001213900-26-134563.txt",
+      "raw_path": "0001213900-26-134563.xml",
+      "sha256": "42050b242918d632c8236c6482bc3d0f90bafb2efbb1579d073c6c367941ef48",
+      "issuer_cik": "0001680139",
+      "status": "VALIDATED",
+      "person_id": "person-1518647-issuer-1680139"
+    },
+    {
+      "accession": "0001213900-26-134564",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1680139/0001213900-26-134564.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1680139/0001213900-26-134564.txt",
+      "raw_path": "0001213900-26-134564.xml",
+      "sha256": "fe7c633bb111eac5e2b9a470fb06855d9812b55bfd7e21cfbae0593681361aea",
+      "issuer_cik": "0001680139",
+      "status": "VALIDATED",
+      "person_id": "person-1831496-issuer-1680139"
+    },
+    {
+      "accession": "0001213900-26-134566",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1680139/0001213900-26-134566.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1680139/0001213900-26-134566.txt",
+      "raw_path": "0001213900-26-134566.xml",
+      "sha256": "06a3c747d07aa0833f77e075984f588a50b55907357fd738a49ce0e1c18bc0ca",
+      "issuer_cik": "0001680139",
+      "status": "VALIDATED",
+      "person_id": "person-1966758-issuer-1680139"
+    },
+    {
+      "accession": "0001213900-26-134569",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1680139/0001213900-26-134569.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1680139/0001213900-26-134569.txt",
+      "raw_path": "0001213900-26-134569.xml",
+      "sha256": "f23ed494fdb4ef085a737705b4bf2dad734048482e8d86801bdde749e63494b7",
+      "issuer_cik": "0001680139",
+      "status": "VALIDATED",
+      "person_id": "person-1831806-issuer-1680139"
+    },
+    {
+      "accession": "0001213900-26-134570",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1430860/0001213900-26-134570.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1430860/0001213900-26-134570.txt",
+      "raw_path": "0001213900-26-134570.xml",
+      "sha256": "5cf04d1e7cf5d40ddba5e7332b6db708271de4a51ce93b36035fbb14341e366e",
+      "issuer_cik": "0001680139",
+      "status": "VALIDATED",
+      "person_id": "person-1430860-issuer-1680139"
+    },
+    {
+      "accession": "0001213900-26-134571",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1680139/0001213900-26-134571.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1680139/0001213900-26-134571.txt",
+      "raw_path": "0001213900-26-134571.xml",
+      "sha256": "8b4fe82726e8b31330742f0e71a006d86ead32975ccb9008c0f2a52291b979f7",
+      "issuer_cik": "0001680139",
+      "status": "VALIDATED",
+      "person_id": "person-2158661-issuer-1680139"
+    },
+    {
+      "accession": "0001213900-26-134572",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1336334/0001213900-26-134572.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1336334/0001213900-26-134572.txt",
+      "raw_path": "0001213900-26-134572.xml",
+      "sha256": "5005f6163612b06ae33cff10685d2a1d755d19c8355e00284f348f5a71e54708",
+      "issuer_cik": "0001887673",
+      "status": "HELD",
+      "reason": "Mailing geography outside supported US states, DC and Puerto Rico"
+    },
+    {
+      "accession": "0001213900-26-134575",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1887673/0001213900-26-134575.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1887673/0001213900-26-134575.txt",
+      "raw_path": "0001213900-26-134575.xml",
+      "sha256": "e9e7dc59178ee95f2f87d68f5436095d9500634c1b5540f1470ad1f1bb9ec39c",
+      "issuer_cik": "0001887673",
+      "status": "HELD",
+      "reason": "Mailing geography outside supported US states, DC and Puerto Rico"
+    },
+    {
+      "accession": "0001213900-26-134592",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1888951/0001213900-26-134592.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1888951/0001213900-26-134592.txt",
+      "raw_path": "0001213900-26-134592.xml",
+      "sha256": "796c2a0644d9ca0ac67e93e4b4355467efa60b9aa364f4b92e0cbad192d75a78",
+      "issuer_cik": "0002101698",
+      "status": "VALIDATED",
+      "person_id": "person-1888951-issuer-2101698"
+    },
+    {
+      "accession": "0001213900-26-134593",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1887673/0001213900-26-134593.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1887673/0001213900-26-134593.txt",
+      "raw_path": "0001213900-26-134593.xml",
+      "sha256": "e910ceb248eccbaf4b256ae9dea8ce6875b4fae8bee2ced67561fa8b458925d6",
+      "issuer_cik": "0001887673",
+      "status": "HELD",
+      "reason": "Mailing geography outside supported US states, DC and Puerto Rico"
+    },
+    {
+      "accession": "0001213900-26-134594",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1887673/0001213900-26-134594.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1887673/0001213900-26-134594.txt",
+      "raw_path": "0001213900-26-134594.xml",
+      "sha256": "68da2c2d728a2a8f37680aaf10d53dec09b52e9e2d70150d3dc08314b5d0a6be",
+      "issuer_cik": "0001887673",
+      "status": "HELD",
+      "reason": "Mailing geography outside supported US states, DC and Puerto Rico"
+    },
+    {
+      "accession": "0001213900-26-134597",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1887673/0001213900-26-134597.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1887673/0001213900-26-134597.txt",
+      "raw_path": "0001213900-26-134597.xml",
+      "sha256": "c3fdb35b2c7414207b6389af9eddd3520a4911647672abc8f0c49cbdd34d5d7f",
+      "issuer_cik": "0001887673",
+      "status": "HELD",
+      "reason": "Mailing geography outside supported US states, DC and Puerto Rico"
+    },
+    {
+      "accession": "0001213900-26-134598",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1887673/0001213900-26-134598.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1887673/0001213900-26-134598.txt",
+      "raw_path": "0001213900-26-134598.xml",
+      "sha256": "7aa8e2085f3b9ca9c98ad80ec76b1d673541488322bd32f66636632094e0c287",
+      "issuer_cik": "0001887673",
+      "status": "HELD",
+      "reason": "Mailing geography outside supported US states, DC and Puerto Rico"
+    },
+    {
+      "accession": "0001213900-26-134600",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1887673/0001213900-26-134600.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1887673/0001213900-26-134600.txt",
+      "raw_path": "0001213900-26-134600.xml",
+      "sha256": "1323c9ac0e57e46a03a321ffce091e6f3f045329120831ba088f95b59347371f",
+      "issuer_cik": "0001887673",
+      "status": "HELD",
+      "reason": "Mailing geography outside supported US states, DC and Puerto Rico"
+    },
+    {
+      "accession": "0001213900-26-134633",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1953021/0001213900-26-134633.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1953021/0001213900-26-134633.txt",
+      "raw_path": "0001213900-26-134633.xml",
+      "sha256": "5b4e3812add5a6a0917ad801967cd4c0fdfd0aa154e635875fdf7f2bf5166bef",
+      "issuer_cik": "0001953021",
+      "status": "HELD",
+      "reason": "Mailing geography outside supported US states, DC and Puerto Rico"
+    },
+    {
+      "accession": "0001213900-26-134634",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1883407/0001213900-26-134634.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1883407/0001213900-26-134634.txt",
+      "raw_path": "0001213900-26-134634.xml",
+      "sha256": "4da933f649a832a4b0c1bd7c2fd21940030389bf44bed088298c36c2633873e9",
+      "issuer_cik": "0001953021",
+      "status": "HELD",
+      "reason": "Mailing geography outside supported US states, DC and Puerto Rico"
+    },
+    {
+      "accession": "0001213900-26-134637",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1676163/0001213900-26-134637.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1676163/0001213900-26-134637.txt",
+      "raw_path": "0001213900-26-134637.xml",
+      "sha256": "95acd33a1721563976eb0cb5d95fffbbd629d836deae6775ded7d5864fa8c731",
+      "issuer_cik": "0001676163",
+      "status": "VALIDATED",
+      "person_id": "person-2035070-issuer-1676163"
+    },
+    {
+      "accession": "0001213900-26-134666",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1127430/0001213900-26-134666.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1127430/0001213900-26-134666.txt",
+      "raw_path": "0001213900-26-134666.xml",
+      "sha256": "b75519cf67584091b6a860c3fc4cdedfce5facf4c60667995be101fe97313cad",
+      "issuer_cik": "0001875091",
+      "status": "HELD",
+      "reason": "Mailing geography outside supported US states, DC and Puerto Rico"
+    },
+    {
+      "accession": "0001213900-26-134667",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1875091/0001213900-26-134667.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1875091/0001213900-26-134667.txt",
+      "raw_path": "0001213900-26-134667.xml",
+      "sha256": "cabf980c2c2f579eab956b62601bcbac68b43480fd6d90a2628128460ceec3db",
+      "issuer_cik": "0001875091",
+      "status": "HELD",
+      "reason": "Mailing geography outside supported US states, DC and Puerto Rico"
+    },
+    {
+      "accession": "0001213900-26-134668",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1721412/0001213900-26-134668.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1721412/0001213900-26-134668.txt",
+      "raw_path": "0001213900-26-134668.xml",
+      "sha256": "92f594f984e3a6b646c97c1733dc427ff3b31d0e99c86450c2bf4225807215b5",
+      "issuer_cik": "0001875091",
+      "status": "HELD",
+      "reason": "Mailing geography outside supported US states, DC and Puerto Rico"
+    },
+    {
+      "accession": "0001213900-26-134686",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/2019505/0001213900-26-134686.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/2019505/0001213900-26-134686.txt",
+      "raw_path": "0001213900-26-134686.xml",
+      "sha256": "5a8748da12f673944e601267d22fc3374a008d3bf8a358963dcc2f17abfe3e22",
+      "issuer_cik": "0002019505",
+      "status": "VALIDATED",
+      "person_id": "person-2172397-issuer-2019505"
+    },
+    {
       "accession": "0001214019-26-000009",
       "form": "4",
       "filed_date": "2026-12-02",
@@ -126065,6 +127625,18 @@
       "reason": "No supported non-derivative transaction rows"
     },
     {
+      "accession": "0001215315-26-000056",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1215315/0001215315-26-000056.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1215315/0001215315-26-000056.txt",
+      "raw_path": "0001215315-26-000056.xml",
+      "sha256": "52f0d50217635b6778998ecf5d67ae24c2073ab7e7407b32b444650cb9297035",
+      "issuer_cik": "0000732712",
+      "status": "HELD",
+      "reason": "No supported non-derivative transaction rows"
+    },
+    {
       "accession": "0001215336-26-000012",
       "form": "4",
       "filed_date": "2026-12-10",
@@ -126243,6 +127815,18 @@
       "issuer_cik": "0001381668",
       "status": "HELD",
       "reason": "No supported non-derivative transaction rows"
+    },
+    {
+      "accession": "0001216704-26-000006",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1113169/0001216704-26-000006.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1113169/0001216704-26-000006.txt",
+      "raw_path": "0001216704-26-000006.xml",
+      "sha256": "23c66d4304061a85d2e01b2eca7cf97077ac7699bc5a97611f6a28ade6e54967",
+      "issuer_cik": "0001113169",
+      "status": "VALIDATED",
+      "person_id": "person-1216704-issuer-1113169"
     },
     {
       "accession": "0001216725-26-000016",
@@ -135401,6 +136985,18 @@
       "person_id": "person-1227688-issuer-1370637"
     },
     {
+      "accession": "0001227882-26-000010",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1158324/0001227882-26-000010.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1158324/0001227882-26-000010.txt",
+      "raw_path": "0001227882-26-000010.xml",
+      "sha256": "074563b81d0a0f77f8cb4d08397e8984da51a9dc1bc99ed5cc425f444823c892",
+      "issuer_cik": "0001158324",
+      "status": "VALIDATED",
+      "person_id": "person-1227882-issuer-1158324"
+    },
+    {
       "accession": "0001228393-26-000012",
       "form": "4",
       "filed_date": "2026-11-20",
@@ -136337,6 +137933,18 @@
       "reason": "Joint filing requires manual resolution"
     },
     {
+      "accession": "0001231919-26-001805",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1315082/0001231919-26-001805.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1315082/0001231919-26-001805.txt",
+      "raw_path": "0001231919-26-001805.xml",
+      "sha256": "a8095afa58920bdef61391e2cda7e7026e82274296c7c479f5639c904b680b92",
+      "issuer_cik": "0002044950",
+      "status": "HELD",
+      "reason": "Joint filing requires manual resolution"
+    },
+    {
       "accession": "0001231984-26-000005",
       "form": "4",
       "filed_date": "2026-11-10",
@@ -136517,6 +138125,18 @@
       "person_id": "person-1233126-issuer-1230245"
     },
     {
+      "accession": "0001233150-26-000015",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1233150/0001233150-26-000015.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1233150/0001233150-26-000015.txt",
+      "raw_path": "0001233150-26-000015.xml",
+      "sha256": "a0520319b6434eaab5a790c08052ad9f2f9e5f5c1bcdbf3c4e9709cf6c7f4562",
+      "issuer_cik": "0001585689",
+      "status": "VALIDATED",
+      "person_id": "person-1233150-issuer-1585689"
+    },
+    {
       "accession": "0001233171-26-000016",
       "form": "4",
       "filed_date": "2026-12-17",
@@ -136635,6 +138255,18 @@
       "issuer_cik": "0000908315",
       "status": "HELD",
       "reason": "No supported non-derivative transaction rows"
+    },
+    {
+      "accession": "0001235498-26-000007",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1235498/0001235498-26-000007.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1235498/0001235498-26-000007.txt",
+      "raw_path": "0001235498-26-000007.xml",
+      "sha256": "b50f608a305c6148baacfd5c6db7b901f9e80e97156d23e7d5be5f6e165305e3",
+      "issuer_cik": "0001378325",
+      "status": "VALIDATED",
+      "person_id": "person-1235498-issuer-1378325"
     },
     {
       "accession": "0001235612-26-000004",
@@ -137549,6 +139181,18 @@
       "person_id": "person-1244563-issuer-1993004"
     },
     {
+      "accession": "0001244673-26-000015",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1244673/0001244673-26-000015.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1244673/0001244673-26-000015.txt",
+      "raw_path": "0001244673-26-000015.xml",
+      "sha256": "15ee4461ac22886b9279ba33b0826e809b199beb8cba93246cea46d8bf8c5ac3",
+      "issuer_cik": "0001585689",
+      "status": "VALIDATED",
+      "person_id": "person-1244673-issuer-1585689"
+    },
+    {
       "accession": "0001244736-26-000001",
       "form": "4",
       "filed_date": "2026-12-21",
@@ -138459,6 +140103,18 @@
       "issuer_cik": "0001066194",
       "status": "HELD",
       "reason": "No supported non-derivative transaction rows"
+    },
+    {
+      "accession": "0001260893-26-000002",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1260893/0001260893-26-000002.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1260893/0001260893-26-000002.txt",
+      "raw_path": "0001260893-26-000002.xml",
+      "sha256": "864ede6a161b996fe2716a38d9d3df282cec4c0e8eb9ccd6dce527bd89be2feb",
+      "issuer_cik": "0001333274",
+      "status": "HELD",
+      "reason": "Mailing geography outside supported US states, DC and Puerto Rico"
     },
     {
       "accession": "0001261146-26-000004",
@@ -139779,6 +141435,18 @@
       "issuer_cik": "0001361658",
       "status": "VALIDATED",
       "person_id": "person-1277397-issuer-1361658"
+    },
+    {
+      "accession": "0001277503-26-000006",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1277503/0001277503-26-000006.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1277503/0001277503-26-000006.txt",
+      "raw_path": "0001277503-26-000006.xml",
+      "sha256": "3fa276d0745627315fac1c1fc6fde7f7ced6c4286b003923709861e9185fc582",
+      "issuer_cik": "0001724521",
+      "status": "VALIDATED",
+      "person_id": "person-1277503-issuer-1724521"
     },
     {
       "accession": "0001277589-26-000005",
@@ -141917,6 +143585,18 @@
       "person_id": "person-1307061-issuer-96021"
     },
     {
+      "accession": "0001307275-26-000009",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1307275/0001307275-26-000009.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1307275/0001307275-26-000009.txt",
+      "raw_path": "0001307275-26-000009.xml",
+      "sha256": "000dfe7f48d906508b5285d617337fa5d346b965c6e4f5fc42c89391c884def1",
+      "issuer_cik": "0001378325",
+      "status": "VALIDATED",
+      "person_id": "person-1307275-issuer-1378325"
+    },
+    {
       "accession": "0001307581-26-000023",
       "form": "4",
       "filed_date": "2026-12-03",
@@ -143043,6 +144723,18 @@
       "issuer_cik": "0001317945",
       "status": "VALIDATED",
       "person_id": "person-1325002-issuer-1317945"
+    },
+    {
+      "accession": "0001317996-26-000012",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1317996/0001317996-26-000012.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1317996/0001317996-26-000012.txt",
+      "raw_path": "0001317996-26-000012.xml",
+      "sha256": "091e6ff3a9e7dd8596148523f0fe39eb14a4ccea55e26763e93ccd06ba532f33",
+      "issuer_cik": "0001585689",
+      "status": "VALIDATED",
+      "person_id": "person-1317996-issuer-1585689"
     },
     {
       "accession": "0001318101-26-000003",
@@ -144581,6 +146273,18 @@
       "person_id": "person-2056935-issuer-1336706"
     },
     {
+      "accession": "0001336706-26-000103",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1336706/0001336706-26-000103.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1336706/0001336706-26-000103.txt",
+      "raw_path": "0001336706-26-000103.xml",
+      "sha256": "57fae4e255d4051c75d3f2b29a1396387a1e663ee199a4c69fd80b9b300cf4e3",
+      "issuer_cik": "0001336706",
+      "status": "VALIDATED",
+      "person_id": "person-2056908-issuer-1336706"
+    },
+    {
       "accession": "0001336917-26-000165",
       "form": "4",
       "filed_date": "2026-11-17",
@@ -145644,6 +147348,30 @@
       "source_url": "https://www.sec.gov/Archives/edgar/data/1354116/0001354116-26-000004.txt",
       "raw_path": "0001354116-26-000004.xml",
       "sha256": "06d69ece4d7124f8a5deb1ea9b4624164ffbada239d23206ebd073c07ae2f85f",
+      "issuer_cik": "0000723125",
+      "status": "VALIDATED",
+      "person_id": "person-1354116-issuer-723125"
+    },
+    {
+      "accession": "0001354116-26-000006",
+      "form": "4/A",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1354116/0001354116-26-000006.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1354116/0001354116-26-000006.txt",
+      "raw_path": "0001354116-26-000006.xml",
+      "sha256": "ddf145b5f293004afd5aee410d666f2b14aa9f8bd2eea413620f617d542ea9e1",
+      "issuer_cik": "0000723125",
+      "status": "AMENDMENT_REVIEW",
+      "reason": "Amended transactions require reconciliation; no automatic liquidity release"
+    },
+    {
+      "accession": "0001354116-26-000007",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1354116/0001354116-26-000007.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1354116/0001354116-26-000007.txt",
+      "raw_path": "0001354116-26-000007.xml",
+      "sha256": "e9db2ee81313833ace34e45f579d7c3571168c796664b4dd1a076a5d072b5b26",
       "issuer_cik": "0000723125",
       "status": "VALIDATED",
       "person_id": "person-1354116-issuer-723125"
@@ -147365,6 +149093,18 @@
       "reason": "Officer/director person relationship not established; ownership-only entities require review"
     },
     {
+      "accession": "0001373604-26-000097",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1373603/0001373604-26-000097.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1373603/0001373604-26-000097.txt",
+      "raw_path": "0001373604-26-000097.xml",
+      "sha256": "d1f24cbbe0f35f353c919f0a25b7ebc46c3fc28ae51bdcc055f500928443b6a5",
+      "issuer_cik": "0001815776",
+      "status": "HELD",
+      "reason": "Officer/director person relationship not established; ownership-only entities require review"
+    },
+    {
       "accession": "0001374160-26-000007",
       "form": "4",
       "filed_date": "2026-11-20",
@@ -147984,6 +149724,18 @@
       "source_url": "https://www.sec.gov/Archives/edgar/data/1044777/0001383360-26-000008.txt",
       "raw_path": "0001383360-26-000008.xml",
       "sha256": "f907d95f161d98f7cd0b1d18fda2669a28b25314d80d04f45862cd5ecd123682",
+      "issuer_cik": "0001044777",
+      "status": "VALIDATED",
+      "person_id": "person-1383360-issuer-1044777"
+    },
+    {
+      "accession": "0001383360-26-000009",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1044777/0001383360-26-000009.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1044777/0001383360-26-000009.txt",
+      "raw_path": "0001383360-26-000009.xml",
+      "sha256": "b7fd109e1e3294caa22b2803448ea5fc2e6c27ed3a45cde3eb2e66affbc95eb8",
       "issuer_cik": "0001044777",
       "status": "VALIDATED",
       "person_id": "person-1383360-issuer-1044777"
@@ -148817,6 +150569,18 @@
       "person_id": "person-1395281-issuer-1618732"
     },
     {
+      "accession": "0001395643-26-000020",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1158324/0001395643-26-000020.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1158324/0001395643-26-000020.txt",
+      "raw_path": "0001395643-26-000020.xml",
+      "sha256": "1e830af2acb78b35cae0a80d0738c7b4e5b9504446730b3651197873919097bb",
+      "issuer_cik": "0001158324",
+      "status": "VALIDATED",
+      "person_id": "person-1395643-issuer-1158324"
+    },
+    {
       "accession": "0001397086-26-000008",
       "form": "4",
       "filed_date": "2026-12-17",
@@ -149316,6 +151080,18 @@
       "source_url": "https://www.sec.gov/Archives/edgar/data/1111908/0001398344-26-022295.txt",
       "raw_path": "0001398344-26-022295.xml",
       "sha256": "37eb73b8c8907661dd736e641155cdd416bb006652a65f8360473d84074d0135",
+      "issuer_cik": "0001551047",
+      "status": "VALIDATED",
+      "person_id": "person-1111908-issuer-1551047"
+    },
+    {
+      "accession": "0001398344-26-022728",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1111908/0001398344-26-022728.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1111908/0001398344-26-022728.txt",
+      "raw_path": "0001398344-26-022728.xml",
+      "sha256": "060035d053945ed610f2e8f1d52340b9239f0dfb2647f7279da3201a25c5c4c8",
       "issuer_cik": "0001551047",
       "status": "VALIDATED",
       "person_id": "person-1111908-issuer-1551047"
@@ -150521,6 +152297,18 @@
       "person_id": "person-1411587-issuer-1845123"
     },
     {
+      "accession": "0001411741-26-000002",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1333274/0001411741-26-000002.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1333274/0001411741-26-000002.txt",
+      "raw_path": "0001411741-26-000002.xml",
+      "sha256": "4a174ec091930356e86b60dd1903f2bd9e74d28e9d17af5206e23d632b45826f",
+      "issuer_cik": "0001333274",
+      "status": "HELD",
+      "reason": "Mailing geography outside supported US states, DC and Puerto Rico"
+    },
+    {
       "accession": "0001411765-26-000013",
       "form": "4",
       "filed_date": "2026-11-19",
@@ -150816,6 +152604,18 @@
       "source_url": "https://www.sec.gov/Archives/edgar/data/1396440/0001414109-26-000022.txt",
       "raw_path": "0001414109-26-000022.xml",
       "sha256": "a0395db2d3fe9e4af854f99f63f90e8adf8537fce3470efb5d360899054b4bbd",
+      "issuer_cik": "0001396440",
+      "status": "VALIDATED",
+      "person_id": "person-1414109-issuer-1396440"
+    },
+    {
+      "accession": "0001414109-26-000024",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1396440/0001414109-26-000024.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1396440/0001414109-26-000024.txt",
+      "raw_path": "0001414109-26-000024.xml",
+      "sha256": "6dca6f9e710dbed85dab0ad389c3bc30744731ccaf4d36c478e0317f16a28f83",
       "issuer_cik": "0001396440",
       "status": "VALIDATED",
       "person_id": "person-1414109-issuer-1396440"
@@ -162246,6 +164046,78 @@
       "person_id": "person-1730208-issuer-1478454"
     },
     {
+      "accession": "0001437749-26-040969",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1463913/0001437749-26-040969.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1463913/0001437749-26-040969.txt",
+      "raw_path": "0001437749-26-040969.xml",
+      "sha256": "2e022355f41c7d51351981130709e5105c80968680aaab0130714e4641ca3a48",
+      "issuer_cik": "0001463913",
+      "status": "VALIDATED",
+      "person_id": "person-1679388-issuer-1463913"
+    },
+    {
+      "accession": "0001437749-26-040976",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1410558/0001437749-26-040976.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1410558/0001437749-26-040976.txt",
+      "raw_path": "0001437749-26-040976.xml",
+      "sha256": "2a6507810661e1ff396bbb29906ac9259ec2836187e668461b4e18124fccc644",
+      "issuer_cik": "0001541119",
+      "status": "VALIDATED",
+      "person_id": "person-1410558-issuer-1541119"
+    },
+    {
+      "accession": "0001437749-26-040978",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1062154/0001437749-26-040978.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1062154/0001437749-26-040978.txt",
+      "raw_path": "0001437749-26-040978.xml",
+      "sha256": "7dc2dd5ec8ae69adf68f645a2a8af37f6886b8f75e97772f647c068a5dca0584",
+      "issuer_cik": "0000926423",
+      "status": "VALIDATED",
+      "person_id": "person-1062154-issuer-926423"
+    },
+    {
+      "accession": "0001437749-26-040980",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1228922/0001437749-26-040980.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1228922/0001437749-26-040980.txt",
+      "raw_path": "0001437749-26-040980.xml",
+      "sha256": "b900fbbdd27ade45be8a5f71da401c35abcd48fb732270a14a6b5808531296e8",
+      "issuer_cik": "0001786248",
+      "status": "HELD",
+      "reason": "Joint filing requires manual resolution"
+    },
+    {
+      "accession": "0001437749-26-040983",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1053691/0001437749-26-040983.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1053691/0001437749-26-040983.txt",
+      "raw_path": "0001437749-26-040983.xml",
+      "sha256": "ea346860b2fe3b9019869c4a0c730c9a958b748c272e30ac36c2f23c49e99187",
+      "issuer_cik": "0001053691",
+      "status": "VALIDATED",
+      "person_id": "person-1335822-issuer-1053691"
+    },
+    {
+      "accession": "0001437749-26-040985",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1252768/0001437749-26-040985.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1252768/0001437749-26-040985.txt",
+      "raw_path": "0001437749-26-040985.xml",
+      "sha256": "330588ce5a45427323ea4ddabb5f8cfccda254f22fa606de84e35c8c8cac0a2f",
+      "issuer_cik": "0000069891",
+      "status": "VALIDATED",
+      "person_id": "person-1252768-issuer-69891"
+    },
+    {
       "accession": "0001437827-26-000011",
       "form": "4",
       "filed_date": "2026-12-15",
@@ -162937,6 +164809,18 @@
       "source_url": "https://www.sec.gov/Archives/edgar/data/1445826/0001445826-26-000024.txt",
       "raw_path": "0001445826-26-000024.xml",
       "sha256": "d508a59772282ee7a630f336e4cb0717016f3298ecdba52909f44785f77dbeea",
+      "issuer_cik": "0002020932",
+      "status": "HELD",
+      "reason": "Mailing geography outside supported US states, DC and Puerto Rico"
+    },
+    {
+      "accession": "0001445826-26-000025",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1445826/0001445826-26-000025.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1445826/0001445826-26-000025.txt",
+      "raw_path": "0001445826-26-000025.xml",
+      "sha256": "72b6e66f908276417bebff46355507249b2a5bd625aa521601c8e94e792ce44a",
       "issuer_cik": "0002020932",
       "status": "HELD",
       "reason": "Mailing geography outside supported US states, DC and Puerto Rico"
@@ -163672,6 +165556,18 @@
       "issuer_cik": "0000080035",
       "status": "VALIDATED",
       "person_id": "person-1456789-issuer-80035"
+    },
+    {
+      "accession": "0001456823-26-000014",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1158324/0001456823-26-000014.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1158324/0001456823-26-000014.txt",
+      "raw_path": "0001456823-26-000014.xml",
+      "sha256": "2e918c21415b414e0f7cb010f4921c310687c9d54b882bf68f20ea5d02c5ab8b",
+      "issuer_cik": "0001158324",
+      "status": "VALIDATED",
+      "person_id": "person-1456823-issuer-1158324"
     },
     {
       "accession": "0001456903-26-000002",
@@ -165906,6 +167802,18 @@
       "person_id": "person-1964323-issuer-1477720"
     },
     {
+      "accession": "0001477720-26-000074",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1477720/0001477720-26-000074.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1477720/0001477720-26-000074.txt",
+      "raw_path": "0001477720-26-000074.xml",
+      "sha256": "ab26c7bc376f2a494dce57b57075cb6477cc046d1f0685ce1983f1aee313176b",
+      "issuer_cik": "0001477720",
+      "status": "VALIDATED",
+      "person_id": "person-1823099-issuer-1477720"
+    },
+    {
       "accession": "0001477854-26-000001",
       "form": "4",
       "filed_date": "2026-12-03",
@@ -166537,6 +168445,18 @@
       "source_url": "https://www.sec.gov/Archives/edgar/data/1474627/0001477932-26-007750.txt",
       "raw_path": "0001477932-26-007750.xml",
       "sha256": "369ffdd3f6983d90cd8b0b7ec43df95d5e82775fc782c859379a45781a091b44",
+      "issuer_cik": "0001474627",
+      "status": "VALIDATED",
+      "person_id": "person-1869115-issuer-1474627"
+    },
+    {
+      "accession": "0001477932-26-007860",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1474627/0001477932-26-007860.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1474627/0001477932-26-007860.txt",
+      "raw_path": "0001477932-26-007860.xml",
+      "sha256": "6238da0bb9c58a141cf92be3d136afd1b0670289f86dbfdf68d3f31d86c9fb23",
       "issuer_cik": "0001474627",
       "status": "VALIDATED",
       "person_id": "person-1869115-issuer-1474627"
@@ -176462,6 +178382,246 @@
       "reason": "Joint filing requires manual resolution"
     },
     {
+      "accession": "0001493152-26-058945",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1771995/0001493152-26-058945.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1771995/0001493152-26-058945.txt",
+      "raw_path": "0001493152-26-058945.xml",
+      "sha256": "aa0966c5bcc217c1a33973d8906d3bab2edaa385f31f58beca14e5da0b4f135d",
+      "issuer_cik": "0001771995",
+      "status": "HELD",
+      "reason": "No supported non-derivative transaction rows"
+    },
+    {
+      "accession": "0001493152-26-058965",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1774580/0001493152-26-058965.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1774580/0001493152-26-058965.txt",
+      "raw_path": "0001493152-26-058965.xml",
+      "sha256": "9c2c2cb2c1fc11cfceb49f51e468fdfe09bb1f99f336f072c443930539c462e9",
+      "issuer_cik": "0001992818",
+      "status": "HELD",
+      "reason": "Mailing geography outside supported US states, DC and Puerto Rico"
+    },
+    {
+      "accession": "0001493152-26-058966",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1269919/0001493152-26-058966.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1269919/0001493152-26-058966.txt",
+      "raw_path": "0001493152-26-058966.xml",
+      "sha256": "391f218b87e2f3255a27636fc08cd9c5aebf64a3d9470fd99662288b905dae3b",
+      "issuer_cik": "0001992818",
+      "status": "HELD",
+      "reason": "Mailing geography outside supported US states, DC and Puerto Rico"
+    },
+    {
+      "accession": "0001493152-26-058979",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1771995/0001493152-26-058979.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1771995/0001493152-26-058979.txt",
+      "raw_path": "0001493152-26-058979.xml",
+      "sha256": "b439932db5cbf5547a3819f8c92ec2d0b1c6781e070e6746afbb7be802f6e65b",
+      "issuer_cik": "0001771995",
+      "status": "VALIDATED",
+      "person_id": "person-2022405-issuer-1771995"
+    },
+    {
+      "accession": "0001493152-26-058985",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1830101/0001493152-26-058985.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1830101/0001493152-26-058985.txt",
+      "raw_path": "0001493152-26-058985.xml",
+      "sha256": "f5b6fdcf5c264ace36f225b56b0ce82c322c1d03dee9caa3a4d032e035f833ce",
+      "issuer_cik": "0001992818",
+      "status": "HELD",
+      "reason": "Mailing geography outside supported US states, DC and Puerto Rico"
+    },
+    {
+      "accession": "0001493152-26-058986",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1423905/0001493152-26-058986.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1423905/0001493152-26-058986.txt",
+      "raw_path": "0001493152-26-058986.xml",
+      "sha256": "b5b77175d3a5aaa277f0830b0e61e15e9f4572bd89287434f267c1d30b4f690b",
+      "issuer_cik": "0001992818",
+      "status": "HELD",
+      "reason": "Mailing geography outside supported US states, DC and Puerto Rico"
+    },
+    {
+      "accession": "0001493152-26-059012",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1225707/0001493152-26-059012.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1225707/0001493152-26-059012.txt",
+      "raw_path": "0001493152-26-059012.xml",
+      "sha256": "bda932ab1038eb9dca8d933434c99eff0035010f48b17f4e58e0357d0c3fc41d",
+      "issuer_cik": "0001992818",
+      "status": "HELD",
+      "reason": "Mailing geography outside supported US states, DC and Puerto Rico"
+    },
+    {
+      "accession": "0001493152-26-059038",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1086745/0001493152-26-059038.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1086745/0001493152-26-059038.txt",
+      "raw_path": "0001493152-26-059038.xml",
+      "sha256": "4fdf84049df68339e35e7c67cedc00447755081e5881173120c91f4fe6142db9",
+      "issuer_cik": "0001086745",
+      "status": "VALIDATED",
+      "person_id": "person-1524858-issuer-1086745"
+    },
+    {
+      "accession": "0001493152-26-059040",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1585507/0001493152-26-059040.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1585507/0001493152-26-059040.txt",
+      "raw_path": "0001493152-26-059040.xml",
+      "sha256": "cd0181e9fb86ffd3424ee84bfb1aadb3bb149737abc418a25ce129ec3fb3dd02",
+      "issuer_cik": "0001849380",
+      "status": "VALIDATED",
+      "person_id": "person-1585507-issuer-1849380"
+    },
+    {
+      "accession": "0001493152-26-059114",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1607172/0001493152-26-059114.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1607172/0001493152-26-059114.txt",
+      "raw_path": "0001493152-26-059114.xml",
+      "sha256": "56d5db3a43ce267a4c25cf526c94ccf6ca61039f28f59e7d2974e030aeba5f63",
+      "issuer_cik": "0001684688",
+      "status": "HELD",
+      "reason": "Mailing geography outside supported US states, DC and Puerto Rico"
+    },
+    {
+      "accession": "0001493152-26-059122",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1683567/0001493152-26-059122.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1683567/0001493152-26-059122.txt",
+      "raw_path": "0001493152-26-059122.xml",
+      "sha256": "e4d59ab4e739fc8de0b86a0d98ca46b67667c90eee11b936219f64102bfb990d",
+      "issuer_cik": "0000715446",
+      "status": "HELD",
+      "reason": "No supported non-derivative transaction rows"
+    },
+    {
+      "accession": "0001493152-26-059123",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1689394/0001493152-26-059123.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1689394/0001493152-26-059123.txt",
+      "raw_path": "0001493152-26-059123.xml",
+      "sha256": "c51e9e273213d6ee28123bf698fa4ec917a74974c112da690c52c34bd4b6f2cf",
+      "issuer_cik": "0000715446",
+      "status": "HELD",
+      "reason": "No supported non-derivative transaction rows"
+    },
+    {
+      "accession": "0001493152-26-059124",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1791108/0001493152-26-059124.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1791108/0001493152-26-059124.txt",
+      "raw_path": "0001493152-26-059124.xml",
+      "sha256": "f7698fb8dde51215d22e3e31b99b5d30443e3e783b0792b9711784ec6ed6374c",
+      "issuer_cik": "0000715446",
+      "status": "HELD",
+      "reason": "No supported non-derivative transaction rows"
+    },
+    {
+      "accession": "0001493152-26-059126",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1191905/0001493152-26-059126.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1191905/0001493152-26-059126.txt",
+      "raw_path": "0001493152-26-059126.xml",
+      "sha256": "87dd0a7b8191c546384d02686db5fc808e48920007034ea8b53b1e77c9c7511a",
+      "issuer_cik": "0000715446",
+      "status": "HELD",
+      "reason": "No supported non-derivative transaction rows"
+    },
+    {
+      "accession": "0001493152-26-059127",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1499254/0001493152-26-059127.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1499254/0001493152-26-059127.txt",
+      "raw_path": "0001493152-26-059127.xml",
+      "sha256": "5e651eed325f5f10ac16d28ff78d5427ae5912ab05430a90f5deb89b34752059",
+      "issuer_cik": "0000715446",
+      "status": "HELD",
+      "reason": "No supported non-derivative transaction rows"
+    },
+    {
+      "accession": "0001493152-26-059144",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1882927/0001493152-26-059144.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1882927/0001493152-26-059144.txt",
+      "raw_path": "0001493152-26-059144.xml",
+      "sha256": "5de7a9a9526c57563e18905a344999b2a88796871e98bbd44f2164fe1debd748",
+      "issuer_cik": "0002068385",
+      "status": "HELD",
+      "reason": "No supported non-derivative transaction rows"
+    },
+    {
+      "accession": "0001493152-26-059145",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1257950/0001493152-26-059145.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1257950/0001493152-26-059145.txt",
+      "raw_path": "0001493152-26-059145.xml",
+      "sha256": "a5d3f0ebaa84926b518a30527ed509930a1fa27e5c3de56d3082321ac733a23c",
+      "issuer_cik": "0002011208",
+      "status": "VALIDATED",
+      "person_id": "person-1257950-issuer-2011208"
+    },
+    {
+      "accession": "0001493152-26-059146",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1261725/0001493152-26-059146.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1261725/0001493152-26-059146.txt",
+      "raw_path": "0001493152-26-059146.xml",
+      "sha256": "e7d7d0d10f2b903aaec29adf6e9057f77718b3baaef489387096a6ad9eba5006",
+      "issuer_cik": "0000771999",
+      "status": "HELD",
+      "reason": "Joint filing requires manual resolution"
+    },
+    {
+      "accession": "0001493152-26-059148",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1850349/0001493152-26-059148.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1850349/0001493152-26-059148.txt",
+      "raw_path": "0001493152-26-059148.xml",
+      "sha256": "46f2f72e60f3bfbbaa324b3fd583a87e081e864ee9f4a3b0e6b72d6a6d14291f",
+      "issuer_cik": "0002068385",
+      "status": "HELD",
+      "reason": "No supported non-derivative transaction rows"
+    },
+    {
+      "accession": "0001493152-26-059150",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/2068385/0001493152-26-059150.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/2068385/0001493152-26-059150.txt",
+      "raw_path": "0001493152-26-059150.xml",
+      "sha256": "6ea1c5725b31e99cc7be7977e08289df8e77154e9b65fae0bdca5bcab09533b3",
+      "issuer_cik": "0002068385",
+      "status": "HELD",
+      "reason": "No supported non-derivative transaction rows"
+    },
+    {
       "accession": "0001493848-26-000006",
       "form": "4",
       "filed_date": "2026-11-02",
@@ -176916,6 +179076,18 @@
       "issuer_cik": "0001498547",
       "status": "VALIDATED",
       "person_id": "person-904290-issuer-1498547"
+    },
+    {
+      "accession": "0001498935-26-000008",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1113169/0001498935-26-000008.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1113169/0001498935-26-000008.txt",
+      "raw_path": "0001498935-26-000008.xml",
+      "sha256": "e7dcd3df3c78e36b892e56befe792a03204942b437e8061888fae536782f5d21",
+      "issuer_cik": "0001113169",
+      "status": "VALIDATED",
+      "person_id": "person-1498935-issuer-1113169"
     },
     {
       "accession": "0001499076-26-000005",
@@ -177564,6 +179736,18 @@
       "issuer_cik": "0001350653",
       "status": "VALIDATED",
       "person_id": "person-1509282-issuer-1350653"
+    },
+    {
+      "accession": "0001509370-26-000010",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1113169/0001509370-26-000010.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1113169/0001509370-26-000010.txt",
+      "raw_path": "0001509370-26-000010.xml",
+      "sha256": "1ace96cb624e0af5139f6ff910585bf429581ffe3b87e610a6c7e545cc2831ef",
+      "issuer_cik": "0001113169",
+      "status": "VALIDATED",
+      "person_id": "person-1509370-issuer-1113169"
     },
     {
       "accession": "0001509409-26-000013",
@@ -179882,6 +182066,54 @@
       "reason": "Officer/director person relationship not established; ownership-only entities require review"
     },
     {
+      "accession": "0001510281-26-000579",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1391437/0001510281-26-000579.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1391437/0001510281-26-000579.txt",
+      "raw_path": "0001510281-26-000579.xml",
+      "sha256": "95e50d5492efdb3a8b7336b0669cd63604c46ab020f83ec33dd67d3da1fa8ee3",
+      "issuer_cik": "0001391437",
+      "status": "HELD",
+      "reason": "Officer/director person relationship not established; ownership-only entities require review"
+    },
+    {
+      "accession": "0001510281-26-000580",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1510281/0001510281-26-000580.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1510281/0001510281-26-000580.txt",
+      "raw_path": "0001510281-26-000580.xml",
+      "sha256": "8b36a32419208d36c68a5efbe7cbfd3718d0eb4a2b9c12b9a085bdb876997696",
+      "issuer_cik": "0000065433",
+      "status": "HELD",
+      "reason": "Officer/director person relationship not established; ownership-only entities require review"
+    },
+    {
+      "accession": "0001510281-26-000581",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1510281/0001510281-26-000581.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1510281/0001510281-26-000581.txt",
+      "raw_path": "0001510281-26-000581.xml",
+      "sha256": "a91b0360adcb5846721a54032718424aa78df4b84da65cf7989670a86c4427e3",
+      "issuer_cik": "0000858706",
+      "status": "HELD",
+      "reason": "Officer/director person relationship not established; ownership-only entities require review"
+    },
+    {
+      "accession": "0001510281-26-000582",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1510281/0001510281-26-000582.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1510281/0001510281-26-000582.txt",
+      "raw_path": "0001510281-26-000582.xml",
+      "sha256": "646dd22fbab68afd8d4c990a681b3fba142f6ac9cfb38c8718602a41b412c7ff",
+      "issuer_cik": "0000818972",
+      "status": "HELD",
+      "reason": "Officer/director person relationship not established; ownership-only entities require review"
+    },
+    {
       "accession": "0001510778-26-000004",
       "form": "4",
       "filed_date": "2026-11-24",
@@ -181021,6 +183253,18 @@
       "issuer_cik": "0000020286",
       "status": "VALIDATED",
       "person_id": "person-1522167-issuer-20286"
+    },
+    {
+      "accession": "0001522288-26-000002",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1333274/0001522288-26-000002.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1333274/0001522288-26-000002.txt",
+      "raw_path": "0001522288-26-000002.xml",
+      "sha256": "53b8aa174cae0483fab174f904a0dfa5b899f1f8109f2f7630bffb908ff91104",
+      "issuer_cik": "0001333274",
+      "status": "HELD",
+      "reason": "Mailing geography outside supported US states, DC and Puerto Rico"
     },
     {
       "accession": "0001522767-26-000217",
@@ -182199,6 +184443,18 @@
       "person_id": "person-1534787-issuer-96021"
     },
     {
+      "accession": "0001535264-26-000062",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1535264/0001535264-26-000062.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1535264/0001535264-26-000062.txt",
+      "raw_path": "0001535264-26-000062.xml",
+      "sha256": "535af7370465073080b8e9a7de8f9ef0c930dab6b85987e52a12523d3be4fefa",
+      "issuer_cik": "0000022701",
+      "status": "HELD",
+      "reason": "Officer/director person relationship not established; ownership-only entities require review"
+    },
+    {
       "accession": "0001535491-26-000007",
       "form": "4",
       "filed_date": "2026-11-12",
@@ -182209,6 +184465,18 @@
       "issuer_cik": "0001099219",
       "status": "VALIDATED",
       "person_id": "person-1535491-issuer-1099219"
+    },
+    {
+      "accession": "0001536208-26-000011",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1536208/0001536208-26-000011.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1536208/0001536208-26-000011.txt",
+      "raw_path": "0001536208-26-000011.xml",
+      "sha256": "dfffe8a74bd0cf21675696707ae106bf06e42ebc3a40297fae5ba3aac2815b0e",
+      "issuer_cik": "0001585689",
+      "status": "VALIDATED",
+      "person_id": "person-1536208-issuer-1585689"
     },
     {
       "accession": "0001536368-26-000008",
@@ -184083,6 +186351,18 @@
       "person_id": "person-1550608-issuer-1585689"
     },
     {
+      "accession": "0001550608-26-000027",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1550608/0001550608-26-000027.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1550608/0001550608-26-000027.txt",
+      "raw_path": "0001550608-26-000027.xml",
+      "sha256": "0cd5bb55d9593e2d2d5367bba4f6bfabc0657af102b0866edfd6a863af9cac3a",
+      "issuer_cik": "0001585689",
+      "status": "VALIDATED",
+      "person_id": "person-1550608-issuer-1585689"
+    },
+    {
       "accession": "0001550815-26-000007",
       "form": "4",
       "filed_date": "2026-12-15",
@@ -185883,6 +188163,18 @@
       "person_id": "person-1565390-issuer-1315098"
     },
     {
+      "accession": "0001565392-26-000007",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1104485/0001565392-26-000007.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1104485/0001565392-26-000007.txt",
+      "raw_path": "0001565392-26-000007.xml",
+      "sha256": "a5c3fcac2b792d94e86d739ef917240a6ad9a3e895adecdc31da6089cc5d634b",
+      "issuer_cik": "0001104485",
+      "status": "VALIDATED",
+      "person_id": "person-1565392-issuer-1104485"
+    },
+    {
       "accession": "0001565687-26-000133",
       "form": "4",
       "filed_date": "2026-11-04",
@@ -187623,6 +189915,18 @@
       "reason": "No supported non-derivative transaction rows"
     },
     {
+      "accession": "0001578926-26-000060",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1578926/0001578926-26-000060.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1578926/0001578926-26-000060.txt",
+      "raw_path": "0001578926-26-000060.xml",
+      "sha256": "f96daab0ddd07c17b4913b65f6099691babe4d6970eeafbfaccb4a276023569d",
+      "issuer_cik": "0000732712",
+      "status": "HELD",
+      "reason": "No supported non-derivative transaction rows"
+    },
+    {
       "accession": "0001579299-26-000028",
       "form": "4",
       "filed_date": "2026-11-03",
@@ -189073,6 +191377,18 @@
       "issuer_cik": "0001211583",
       "status": "VALIDATED",
       "person_id": "person-1589776-issuer-1211583"
+    },
+    {
+      "accession": "0001589827-26-000005",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1589827/0001589827-26-000005.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1589827/0001589827-26-000005.txt",
+      "raw_path": "0001589827-26-000005.xml",
+      "sha256": "a9fda7dd6ff9be9e3bdc20af44c2637eacebc0ef6008063a54db17a54cedf484",
+      "issuer_cik": "0000006281",
+      "status": "VALIDATED",
+      "person_id": "person-1589827-issuer-6281"
     },
     {
       "accession": "0001590262-26-000011",
@@ -191727,6 +194043,18 @@
       "reason": "Joint filing requires manual resolution"
     },
     {
+      "accession": "0001607859-26-000002",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1333274/0001607859-26-000002.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1333274/0001607859-26-000002.txt",
+      "raw_path": "0001607859-26-000002.xml",
+      "sha256": "14ff3fabfdbda003a8024be7193b46153e915b6bc3114eb31c9be5725dff860c",
+      "issuer_cik": "0001333274",
+      "status": "HELD",
+      "reason": "Mailing geography outside supported US states, DC and Puerto Rico"
+    },
+    {
       "accession": "0001607889-26-000040",
       "form": "4",
       "filed_date": "2026-11-03",
@@ -192946,6 +195274,18 @@
       "source_url": "https://www.sec.gov/Archives/edgar/data/1612084/0001612084-26-000005.txt",
       "raw_path": "0001612084-26-000005.xml",
       "sha256": "4fa854d3f0a994fe9f4014e1a1f81901987582003a7b555da61714a8e5eb6980",
+      "issuer_cik": "0001934245",
+      "status": "VALIDATED",
+      "person_id": "person-1612084-issuer-1934245"
+    },
+    {
+      "accession": "0001612084-26-000007",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1612084/0001612084-26-000007.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1612084/0001612084-26-000007.txt",
+      "raw_path": "0001612084-26-000007.xml",
+      "sha256": "de49b9f6cbadce63430b039e1cbb74be6c8415d649aaebdb36f53b122522b9ee",
       "issuer_cik": "0001934245",
       "status": "VALIDATED",
       "person_id": "person-1612084-issuer-1934245"
@@ -217530,6 +219870,270 @@
       "reason": "Mailing geography outside supported US states, DC and Puerto Rico"
     },
     {
+      "accession": "0001628280-26-081531",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1718227/0001628280-26-081531.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1718227/0001628280-26-081531.txt",
+      "raw_path": "0001628280-26-081531.xml",
+      "sha256": "47f3f515be11e631d8b3da518d4e3dab87c58bb30362a1e8cbb33cfd024b41a5",
+      "issuer_cik": "0001718227",
+      "status": "VALIDATED",
+      "person_id": "person-1761609-issuer-1718227"
+    },
+    {
+      "accession": "0001628280-26-081547",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1796389/0001628280-26-081547.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1796389/0001628280-26-081547.txt",
+      "raw_path": "0001628280-26-081547.xml",
+      "sha256": "504934ac5657d7531696db12460b609da22e082d9fbdda3a71d8c0689aa13864",
+      "issuer_cik": "0000737758",
+      "status": "VALIDATED",
+      "person_id": "person-1796389-issuer-737758"
+    },
+    {
+      "accession": "0001628280-26-081553",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/2102403/0001628280-26-081553.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/2102403/0001628280-26-081553.txt",
+      "raw_path": "0001628280-26-081553.xml",
+      "sha256": "a178305b1fa8407048c4ceb92405598162f2d196ca8eab1a226922c253239791",
+      "issuer_cik": "0000788965",
+      "status": "VALIDATED",
+      "person_id": "person-2102403-issuer-788965"
+    },
+    {
+      "accession": "0001628280-26-081563",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1205405/0001628280-26-081563.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1205405/0001628280-26-081563.txt",
+      "raw_path": "0001628280-26-081563.xml",
+      "sha256": "e4021f7f0bbcfa6d2ffb0a6faf0fe9cf0a05c4851155496504cb6592a25560c1",
+      "issuer_cik": "0000868780",
+      "status": "VALIDATED",
+      "person_id": "person-1205405-issuer-868780"
+    },
+    {
+      "accession": "0001628280-26-081576",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1164470/0001628280-26-081576.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1164470/0001628280-26-081576.txt",
+      "raw_path": "0001628280-26-081576.xml",
+      "sha256": "7ce8810c282d091f9600af0af16070a10db2666c234551fa59c9482d54db5cc0",
+      "issuer_cik": "0001796209",
+      "status": "VALIDATED",
+      "person_id": "person-1164470-issuer-1796209"
+    },
+    {
+      "accession": "0001628280-26-081577",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1093725/0001628280-26-081577.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1093725/0001628280-26-081577.txt",
+      "raw_path": "0001628280-26-081577.xml",
+      "sha256": "dca70c8b9b2c590a555068a751a800fff0c3c80fe18fda74899cb821266f4a89",
+      "issuer_cik": "0001796209",
+      "status": "VALIDATED",
+      "person_id": "person-1093725-issuer-1796209"
+    },
+    {
+      "accession": "0001628280-26-081578",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1796209/0001628280-26-081578.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1796209/0001628280-26-081578.txt",
+      "raw_path": "0001628280-26-081578.xml",
+      "sha256": "cdada833bf63fa853791a4ace11d664de2d910c7ffd9a9b8f7408a62cdf26af6",
+      "issuer_cik": "0001796209",
+      "status": "VALIDATED",
+      "person_id": "person-940603-issuer-1796209"
+    },
+    {
+      "accession": "0001628280-26-081581",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1036085/0001628280-26-081581.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1036085/0001628280-26-081581.txt",
+      "raw_path": "0001628280-26-081581.xml",
+      "sha256": "df34911238f8dce55432e356c7d16059f87641899e4041efb08783bf501d4440",
+      "issuer_cik": "0001517396",
+      "status": "VALIDATED",
+      "person_id": "person-1036085-issuer-1517396"
+    },
+    {
+      "accession": "0001628280-26-081584",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1047127/0001628280-26-081584.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1047127/0001628280-26-081584.txt",
+      "raw_path": "0001628280-26-081584.xml",
+      "sha256": "9a88a36c7f0d41062611537a55bfe1a0d7b8b5de6d23000007c3bac634f7f393",
+      "issuer_cik": "0001047127",
+      "status": "HELD",
+      "reason": "No supported non-derivative transaction rows"
+    },
+    {
+      "accession": "0001628280-26-081587",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1047127/0001628280-26-081587.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1047127/0001628280-26-081587.txt",
+      "raw_path": "0001628280-26-081587.xml",
+      "sha256": "5a175003ca349b4831f7e9fe96898ed7f398a1f128064609105af019aaf4e2c2",
+      "issuer_cik": "0001047127",
+      "status": "HELD",
+      "reason": "No supported non-derivative transaction rows"
+    },
+    {
+      "accession": "0001628280-26-081589",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1047127/0001628280-26-081589.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1047127/0001628280-26-081589.txt",
+      "raw_path": "0001628280-26-081589.xml",
+      "sha256": "e6549364c99efbb113a5dc42f3c53c03723112130daebbcc0a447c053d7c5e05",
+      "issuer_cik": "0001047127",
+      "status": "HELD",
+      "reason": "No supported non-derivative transaction rows"
+    },
+    {
+      "accession": "0001628280-26-081591",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1047127/0001628280-26-081591.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1047127/0001628280-26-081591.txt",
+      "raw_path": "0001628280-26-081591.xml",
+      "sha256": "427fcf6ddd159b4285835d932135bd4096274953ae9797f8a2064dfd45016217",
+      "issuer_cik": "0001047127",
+      "status": "HELD",
+      "reason": "No supported non-derivative transaction rows"
+    },
+    {
+      "accession": "0001628280-26-081593",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1728117/0001628280-26-081593.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1728117/0001628280-26-081593.txt",
+      "raw_path": "0001628280-26-081593.xml",
+      "sha256": "00e0269f5214cabdbbb764a9c3568d767c122cfcd7e18e25fe9a87eccb991df2",
+      "issuer_cik": "0001728117",
+      "status": "VALIDATED",
+      "person_id": "person-1740847-issuer-1728117"
+    },
+    {
+      "accession": "0001628280-26-081595",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1047127/0001628280-26-081595.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1047127/0001628280-26-081595.txt",
+      "raw_path": "0001628280-26-081595.xml",
+      "sha256": "bbbd61ad2fbc6afe4cd15a5c0b0fee6cd0ba2ea97a92d92fd1d5f50f0a2c169f",
+      "issuer_cik": "0001047127",
+      "status": "HELD",
+      "reason": "No supported non-derivative transaction rows"
+    },
+    {
+      "accession": "0001628280-26-081596",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1352620/0001628280-26-081596.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1352620/0001628280-26-081596.txt",
+      "raw_path": "0001628280-26-081596.xml",
+      "sha256": "3953efb90fd5df5a5e5d38c3358fe02025cd985fc872f0ae3e42067ac829010f",
+      "issuer_cik": "0001728117",
+      "status": "VALIDATED",
+      "person_id": "person-1352620-issuer-1728117"
+    },
+    {
+      "accession": "0001628280-26-081598",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1047127/0001628280-26-081598.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1047127/0001628280-26-081598.txt",
+      "raw_path": "0001628280-26-081598.xml",
+      "sha256": "0ba0cae8fa720c028c4e0d9400a5c50b3cf6c89b76f3054136b533267b960024",
+      "issuer_cik": "0001047127",
+      "status": "HELD",
+      "reason": "No supported non-derivative transaction rows"
+    },
+    {
+      "accession": "0001628280-26-081600",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1047127/0001628280-26-081600.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1047127/0001628280-26-081600.txt",
+      "raw_path": "0001628280-26-081600.xml",
+      "sha256": "6ae49c858500abd6526f74be052f4e1995e9fc33e1eb8f36a7e8bce2a0ef37b5",
+      "issuer_cik": "0001047127",
+      "status": "HELD",
+      "reason": "No supported non-derivative transaction rows"
+    },
+    {
+      "accession": "0001628280-26-081602",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1047127/0001628280-26-081602.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1047127/0001628280-26-081602.txt",
+      "raw_path": "0001628280-26-081602.xml",
+      "sha256": "6b3ad849a6f34e18d0814a80a245c274e7a5c4f5356de3006d634da90ef490e8",
+      "issuer_cik": "0001047127",
+      "status": "HELD",
+      "reason": "No supported non-derivative transaction rows"
+    },
+    {
+      "accession": "0001628280-26-081604",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1047127/0001628280-26-081604.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1047127/0001628280-26-081604.txt",
+      "raw_path": "0001628280-26-081604.xml",
+      "sha256": "f343a350b59f7a90ead7a4f0e13fb0e4e9fa6534a93cbce952a2645353b5e2f0",
+      "issuer_cik": "0001047127",
+      "status": "HELD",
+      "reason": "No supported non-derivative transaction rows"
+    },
+    {
+      "accession": "0001628280-26-081607",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1047127/0001628280-26-081607.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1047127/0001628280-26-081607.txt",
+      "raw_path": "0001628280-26-081607.xml",
+      "sha256": "54ab48b777eab3ae1e9c76e7b980da87a3eb2fff1cbefab445efcefaed9a34c4",
+      "issuer_cik": "0001047127",
+      "status": "HELD",
+      "reason": "No supported non-derivative transaction rows"
+    },
+    {
+      "accession": "0001628280-26-081625",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1728117/0001628280-26-081625.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1728117/0001628280-26-081625.txt",
+      "raw_path": "0001628280-26-081625.xml",
+      "sha256": "4a4c12d97380752b9d8cd0fa268fa05b2a81041bcf49e06b73c39b6e85169263",
+      "issuer_cik": "0001728117",
+      "status": "VALIDATED",
+      "person_id": "person-2023732-issuer-1728117"
+    },
+    {
+      "accession": "0001628280-26-081631",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1639723/0001628280-26-081631.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1639723/0001628280-26-081631.txt",
+      "raw_path": "0001628280-26-081631.xml",
+      "sha256": "933c6e3e5e48c4bf617bb93f228ed286659c5a01fdc37ec025d33080af5af73f",
+      "issuer_cik": "0001639723",
+      "status": "VALIDATED",
+      "person_id": "person-2085077-issuer-1639723"
+    },
+    {
       "accession": "0001628328-26-000011",
       "form": "4",
       "filed_date": "2026-11-09",
@@ -218800,6 +221404,30 @@
       "issuer_cik": "0001638826",
       "status": "VALIDATED",
       "person_id": "person-1908757-issuer-1638826"
+    },
+    {
+      "accession": "0001638833-26-000093",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1638833/0001638833-26-000093.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1638833/0001638833-26-000093.txt",
+      "raw_path": "0001638833-26-000093.xml",
+      "sha256": "1c1d394fe53e5d2d6e9d9d3def8de48d947005ad2d5a7b9dd77565e46141c910",
+      "issuer_cik": "0001638833",
+      "status": "VALIDATED",
+      "person_id": "person-1908911-issuer-1638833"
+    },
+    {
+      "accession": "0001638833-26-000094",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1638833/0001638833-26-000094.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1638833/0001638833-26-000094.txt",
+      "raw_path": "0001638833-26-000094.xml",
+      "sha256": "cbbc01f019a15197d8d4d02202ca5958e47f0c5ddde6d58a5b20ec5f793a77ec",
+      "issuer_cik": "0001638833",
+      "status": "VALIDATED",
+      "person_id": "person-1966798-issuer-1638833"
     },
     {
       "accession": "0001639398-26-000011",
@@ -220273,6 +222901,30 @@
       "source_url": "https://www.sec.gov/Archives/edgar/data/1191504/0001649989-26-000016.txt",
       "raw_path": "0001649989-26-000016.xml",
       "sha256": "3161d4f3ab2e08a68040cecfaabc0ce69217ce2309ad95d4af3876bc61326489",
+      "issuer_cik": "0001649989",
+      "status": "HELD",
+      "reason": "No supported non-derivative transaction rows"
+    },
+    {
+      "accession": "0001649989-26-000017",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1649989/0001649989-26-000017.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1649989/0001649989-26-000017.txt",
+      "raw_path": "0001649989-26-000017.xml",
+      "sha256": "8a91377c90a1793084014549397ca64e24903e7e6b80785f5649d682d64ac194",
+      "issuer_cik": "0001649989",
+      "status": "HELD",
+      "reason": "No supported non-derivative transaction rows"
+    },
+    {
+      "accession": "0001649989-26-000018",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1649989/0001649989-26-000018.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1649989/0001649989-26-000018.txt",
+      "raw_path": "0001649989-26-000018.xml",
+      "sha256": "fe2d32ee6ffed59f42660ae8f021fe90034925e94f9f2493ae1fddb0776db106",
       "issuer_cik": "0001649989",
       "status": "HELD",
       "reason": "No supported non-derivative transaction rows"
@@ -223951,6 +226603,30 @@
       "person_id": "person-1666120-issuer-1650372"
     },
     {
+      "accession": "0001666120-26-000066",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1650372/0001666120-26-000066.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1650372/0001666120-26-000066.txt",
+      "raw_path": "0001666120-26-000066.xml",
+      "sha256": "e72925bb2b1b19853e4e3ff6c5eec83d3274117678f342d231c3334f9c3745c7",
+      "issuer_cik": "0001650372",
+      "status": "VALIDATED",
+      "person_id": "person-1666120-issuer-1650372"
+    },
+    {
+      "accession": "0001666120-26-000067",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1650372/0001666120-26-000067.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1650372/0001666120-26-000067.txt",
+      "raw_path": "0001666120-26-000067.xml",
+      "sha256": "3ac704822bc5139b0fd1ee686d25b90d8b45785577c4ef0ec05ffeef21fbbbfe",
+      "issuer_cik": "0001650372",
+      "status": "VALIDATED",
+      "person_id": "person-1666120-issuer-1650372"
+    },
+    {
       "accession": "0001666121-26-000033",
       "form": "4",
       "filed_date": "2026-12-04",
@@ -224150,6 +226826,30 @@
       "source_url": "https://www.sec.gov/Archives/edgar/data/1650372/0001666121-26-000050.txt",
       "raw_path": "0001666121-26-000050.xml",
       "sha256": "b6a5153a5039afb4abff34a8c476dc07fd1a209938fddcbb462dc70ec876eca8",
+      "issuer_cik": "0001650372",
+      "status": "VALIDATED",
+      "person_id": "person-1666121-issuer-1650372"
+    },
+    {
+      "accession": "0001666121-26-000051",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1650372/0001666121-26-000051.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1650372/0001666121-26-000051.txt",
+      "raw_path": "0001666121-26-000051.xml",
+      "sha256": "dba58f9c051d6f7d4a80c1910dec76119b454f4a940f13f80bdf0274b49a5d93",
+      "issuer_cik": "0001650372",
+      "status": "VALIDATED",
+      "person_id": "person-1666121-issuer-1650372"
+    },
+    {
+      "accession": "0001666121-26-000052",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1650372/0001666121-26-000052.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1650372/0001666121-26-000052.txt",
+      "raw_path": "0001666121-26-000052.xml",
+      "sha256": "f3d889db37cd2152231e24582b22ab87f34655fd068feec932e0c118aaa4ced6",
       "issuer_cik": "0001650372",
       "status": "VALIDATED",
       "person_id": "person-1666121-issuer-1650372"
@@ -225859,6 +228559,18 @@
       "person_id": "person-1676190-issuer-1661458"
     },
     {
+      "accession": "0001676421-26-000011",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1676421/0001676421-26-000011.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1676421/0001676421-26-000011.txt",
+      "raw_path": "0001676421-26-000011.xml",
+      "sha256": "7f80a5913ebc6300e3b183db65136dcea4004e2a512879bb7840f87ea1032221",
+      "issuer_cik": "0000884152",
+      "status": "HELD",
+      "reason": "Officer/director person relationship not established; ownership-only entities require review"
+    },
+    {
       "accession": "0001676558-26-000022",
       "form": "4",
       "filed_date": "2026-10-30",
@@ -226517,6 +229229,18 @@
       "issuer_cik": "0000763563",
       "status": "VALIDATED",
       "person_id": "person-1682546-issuer-763563"
+    },
+    {
+      "accession": "0001682657-26-000007",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1104485/0001682657-26-000007.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1104485/0001682657-26-000007.txt",
+      "raw_path": "0001682657-26-000007.xml",
+      "sha256": "b955d69068d20e21c1bfd8b82e1dc58db4012fb011be5963eff9f724cf249665",
+      "issuer_cik": "0001104485",
+      "status": "VALIDATED",
+      "person_id": "person-1682657-issuer-1104485"
     },
     {
       "accession": "0001682852-26-000199",
@@ -228183,6 +230907,54 @@
       "raw_path": "0001683168-26-009824.xml",
       "sha256": "e483201eca7895b6e3df43ab0ed19f4327dee26a9e97f06053710db94647af23",
       "issuer_cik": "0000814586",
+      "status": "HELD",
+      "reason": "No supported non-derivative transaction rows"
+    },
+    {
+      "accession": "0001683168-26-009847",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/2013098/0001683168-26-009847.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/2013098/0001683168-26-009847.txt",
+      "raw_path": "0001683168-26-009847.xml",
+      "sha256": "8692d98ab771e25317e77f49a7036d993eca3402f0ce465abae7c4eae67d8118",
+      "issuer_cik": "0000811222",
+      "status": "VALIDATED",
+      "person_id": "person-2013098-issuer-811222"
+    },
+    {
+      "accession": "0001683168-26-009852",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1434953/0001683168-26-009852.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1434953/0001683168-26-009852.txt",
+      "raw_path": "0001683168-26-009852.xml",
+      "sha256": "15f8f6edba9d8d3ac91ef7dadcea0b49340c5a6f1fe0cce63079d545390e7e30",
+      "issuer_cik": "0001748137",
+      "status": "HELD",
+      "reason": "No supported non-derivative transaction rows"
+    },
+    {
+      "accession": "0001683168-26-009853",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1748137/0001683168-26-009853.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1748137/0001683168-26-009853.txt",
+      "raw_path": "0001683168-26-009853.xml",
+      "sha256": "1d7ced056f87fa039e1dbd01c5fac474305d6b94e456ad8ea7643650e7f4b8d0",
+      "issuer_cik": "0001748137",
+      "status": "HELD",
+      "reason": "No supported non-derivative transaction rows"
+    },
+    {
+      "accession": "0001683168-26-009854",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1748137/0001683168-26-009854.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1748137/0001683168-26-009854.txt",
+      "raw_path": "0001683168-26-009854.xml",
+      "sha256": "69656eae3073ece5de964717dee2ea4df61f07f18471b3dee8b870d947645ed1",
+      "issuer_cik": "0001748137",
       "status": "HELD",
       "reason": "No supported non-derivative transaction rows"
     },
@@ -234727,6 +237499,114 @@
       "reason": "Officer/director person relationship not established; ownership-only entities require review"
     },
     {
+      "accession": "0001731122-26-001601",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1419951/0001731122-26-001601.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1419951/0001731122-26-001601.txt",
+      "raw_path": "0001731122-26-001601.xml",
+      "sha256": "87c034367a239f8b92086cb7448eef8363d40ff0b0f5559ad507eeae7d3e344e",
+      "issuer_cik": "0001419951",
+      "status": "VALIDATED",
+      "person_id": "person-1688904-issuer-1419951"
+    },
+    {
+      "accession": "0001731122-26-001602",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1419951/0001731122-26-001602.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1419951/0001731122-26-001602.txt",
+      "raw_path": "0001731122-26-001602.xml",
+      "sha256": "c3ab66244f1ecaf9676a50c66a2127b62016a1cb7fed377f4eeb0b4bb925ccc6",
+      "issuer_cik": "0001419951",
+      "status": "VALIDATED",
+      "person_id": "person-1448357-issuer-1419951"
+    },
+    {
+      "accession": "0001731122-26-001603",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1419951/0001731122-26-001603.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1419951/0001731122-26-001603.txt",
+      "raw_path": "0001731122-26-001603.xml",
+      "sha256": "28eb79223e1737400f4847f7817bb9abeb20840b5d23c1424ceb4e890ba3aefd",
+      "issuer_cik": "0001419951",
+      "status": "VALIDATED",
+      "person_id": "person-2016002-issuer-1419951"
+    },
+    {
+      "accession": "0001731122-26-001604",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1376161/0001731122-26-001604.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1376161/0001731122-26-001604.txt",
+      "raw_path": "0001731122-26-001604.xml",
+      "sha256": "c857539ccd87cd25b64009be9ffaa05ea5dbb7f222594dd8a7bf99a19f0a4d38",
+      "issuer_cik": "0001419951",
+      "status": "VALIDATED",
+      "person_id": "person-1376161-issuer-1419951"
+    },
+    {
+      "accession": "0001731122-26-001605",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1419951/0001731122-26-001605.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1419951/0001731122-26-001605.txt",
+      "raw_path": "0001731122-26-001605.xml",
+      "sha256": "c36918192bc501534fc572dac0f401e24d1a86cd5371efec6df884fbe41bf5e4",
+      "issuer_cik": "0001419951",
+      "status": "VALIDATED",
+      "person_id": "person-1535036-issuer-1419951"
+    },
+    {
+      "accession": "0001731122-26-001606",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1419951/0001731122-26-001606.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1419951/0001731122-26-001606.txt",
+      "raw_path": "0001731122-26-001606.xml",
+      "sha256": "af21ed7772e97c01f21890d827544399a29bb96aa7894e922c4e5d86c4533073",
+      "issuer_cik": "0001419951",
+      "status": "VALIDATED",
+      "person_id": "person-1448356-issuer-1419951"
+    },
+    {
+      "accession": "0001731122-26-001607",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1419951/0001731122-26-001607.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1419951/0001731122-26-001607.txt",
+      "raw_path": "0001731122-26-001607.xml",
+      "sha256": "3c48debed1551f9719844ad46857e103b873f468fbe1163b654b9fda4147f873",
+      "issuer_cik": "0001419951",
+      "status": "VALIDATED",
+      "person_id": "person-1671569-issuer-1419951"
+    },
+    {
+      "accession": "0001731122-26-001608",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1419951/0001731122-26-001608.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1419951/0001731122-26-001608.txt",
+      "raw_path": "0001731122-26-001608.xml",
+      "sha256": "61ca1ec1b8969b05a7e682364685460652a8a3a63c1f84b223b91df79b716918",
+      "issuer_cik": "0001419951",
+      "status": "VALIDATED",
+      "person_id": "person-1803509-issuer-1419951"
+    },
+    {
+      "accession": "0001731122-26-001611",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1273782/0001731122-26-001611.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1273782/0001731122-26-001611.txt",
+      "raw_path": "0001731122-26-001611.xml",
+      "sha256": "c4a5ac49ba00ef58920472c98fa3bfd69cf0e8162d8469d781965d724fd9d8e1",
+      "issuer_cik": "0001680378",
+      "status": "HELD",
+      "reason": "Officer/director person relationship not established; ownership-only entities require review"
+    },
+    {
       "accession": "0001731365-26-000011",
       "form": "4",
       "filed_date": "2026-11-30",
@@ -235423,6 +238303,18 @@
       "person_id": "person-1736979-issuer-1568100"
     },
     {
+      "accession": "0001737206-26-000009",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1113169/0001737206-26-000009.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1113169/0001737206-26-000009.txt",
+      "raw_path": "0001737206-26-000009.xml",
+      "sha256": "e92388168c3be6f42d29f191169baceed01b2e47995c9f7ba6d9743f96977c7b",
+      "issuer_cik": "0001113169",
+      "status": "VALIDATED",
+      "person_id": "person-1737206-issuer-1113169"
+    },
+    {
       "accession": "0001737362-26-000010",
       "form": "4",
       "filed_date": "2026-12-15",
@@ -236071,6 +238963,18 @@
       "person_id": "person-1741750-issuer-1552033"
     },
     {
+      "accession": "0001741768-26-000007",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1104485/0001741768-26-000007.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1104485/0001741768-26-000007.txt",
+      "raw_path": "0001741768-26-000007.xml",
+      "sha256": "ad55271846726d8f13e3d36b65556256bb01568c352ee6a7aa5ffbc66acf50a5",
+      "issuer_cik": "0001104485",
+      "status": "VALIDATED",
+      "person_id": "person-1741768-issuer-1104485"
+    },
+    {
       "accession": "0001741955-26-000010",
       "form": "4",
       "filed_date": "2026-12-28",
@@ -236129,6 +239033,18 @@
       "issuer_cik": "0002044725",
       "status": "VALIDATED",
       "person_id": "person-1742496-issuer-2044725"
+    },
+    {
+      "accession": "0001742527-26-000007",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1104485/0001742527-26-000007.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1104485/0001742527-26-000007.txt",
+      "raw_path": "0001742527-26-000007.xml",
+      "sha256": "941c0c145cb90b875762831a52da8402e1d491f75228c1b7445bf7e5c0c3100e",
+      "issuer_cik": "0001104485",
+      "status": "VALIDATED",
+      "person_id": "person-1742527-issuer-1104485"
     },
     {
       "accession": "0001742555-26-000006",
@@ -236849,6 +239765,30 @@
       "issuer_cik": "0000732712",
       "status": "HELD",
       "reason": "No supported non-derivative transaction rows"
+    },
+    {
+      "accession": "0001750052-26-000062",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1750052/0001750052-26-000062.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1750052/0001750052-26-000062.txt",
+      "raw_path": "0001750052-26-000062.xml",
+      "sha256": "744cdee813a65d3df4fa2409776e1920a7d3c3f5b7d08d2c39a2c78210b11fcf",
+      "issuer_cik": "0000732712",
+      "status": "HELD",
+      "reason": "No supported non-derivative transaction rows"
+    },
+    {
+      "accession": "0001750240-26-000007",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1750173/0001750240-26-000007.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1750173/0001750240-26-000007.txt",
+      "raw_path": "0001750240-26-000007.xml",
+      "sha256": "7642e32a675975c0138a05766e9e03a93d92eb5552a9ed868f7e95ecb7db9add",
+      "issuer_cik": "0000023194",
+      "status": "HELD",
+      "reason": "Joint filing requires manual resolution"
     },
     {
       "accession": "0001750355-26-000016",
@@ -238579,6 +241519,18 @@
       "reason": "No supported non-derivative transaction rows"
     },
     {
+      "accession": "0001760581-26-000093",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1760581/0001760581-26-000093.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1760581/0001760581-26-000093.txt",
+      "raw_path": "0001760581-26-000093.xml",
+      "sha256": "ec5b7c7fdc97a245e3c8b7b8fa5e911b65c2c7d2ec615f667b4515c51e11b85b",
+      "issuer_cik": "0000732712",
+      "status": "HELD",
+      "reason": "No supported non-derivative transaction rows"
+    },
+    {
       "accession": "0001760914-26-000012",
       "form": "4",
       "filed_date": "2026-11-03",
@@ -238973,6 +241925,18 @@
       "issuer_cik": "0001764046",
       "status": "HELD",
       "reason": "Mailing geography outside supported US states, DC and Puerto Rico"
+    },
+    {
+      "accession": "0001764054-26-000012",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1606366/0001764054-26-000012.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1606366/0001764054-26-000012.txt",
+      "raw_path": "0001764054-26-000012.xml",
+      "sha256": "1f315d47e2ee84461928ff38f5f35e399333ac7e4d6777c4661036851b645968",
+      "issuer_cik": "0001606366",
+      "status": "VALIDATED",
+      "person_id": "person-1764054-issuer-1606366"
     },
     {
       "accession": "0001764157-26-000006",
@@ -242275,6 +245239,18 @@
       "person_id": "person-1780649-issuer-1478320"
     },
     {
+      "accession": "0001780649-26-000022",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1478320/0001780649-26-000022.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1478320/0001780649-26-000022.txt",
+      "raw_path": "0001780649-26-000022.xml",
+      "sha256": "ef86586d52c6e739ec3110ac792c9ec9808ae8b99ab383ebb5cfb24b45503e61",
+      "issuer_cik": "0001478320",
+      "status": "VALIDATED",
+      "person_id": "person-1780649-issuer-1478320"
+    },
+    {
       "accession": "0001780660-26-000026",
       "form": "4",
       "filed_date": "2026-12-23",
@@ -244255,6 +247231,18 @@
       "reason": "No supported non-derivative transaction rows"
     },
     {
+      "accession": "0001790695-26-000018",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1158324/0001790695-26-000018.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1158324/0001790695-26-000018.txt",
+      "raw_path": "0001790695-26-000018.xml",
+      "sha256": "96ade8331b170ff1a972bab8c6231011969e18205473a113c2dca37ce71cbdfd",
+      "issuer_cik": "0001158324",
+      "status": "VALIDATED",
+      "person_id": "person-1790695-issuer-1158324"
+    },
+    {
       "accession": "0001790756-26-000023",
       "form": "4",
       "filed_date": "2026-11-24",
@@ -245887,6 +248875,18 @@
       "reason": "No supported non-derivative transaction rows"
     },
     {
+      "accession": "0001801368-26-000061",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1180940/0001801368-26-000061.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1180940/0001801368-26-000061.txt",
+      "raw_path": "0001801368-26-000061.xml",
+      "sha256": "b8d8649b98f51cd6bc37e76c4c2f78eb2868eea86ae6d277fc57fda3bb6b7202",
+      "issuer_cik": "0001801368",
+      "status": "VALIDATED",
+      "person_id": "person-1180940-issuer-1801368"
+    },
+    {
       "accession": "0001801661-26-000132",
       "form": "4",
       "filed_date": "2026-12-04",
@@ -246221,6 +249221,18 @@
       "issuer_cik": "0000720858",
       "status": "VALIDATED",
       "person_id": "person-1804353-issuer-720858"
+    },
+    {
+      "accession": "0001804365-26-000002",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1333274/0001804365-26-000002.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1333274/0001804365-26-000002.txt",
+      "raw_path": "0001804365-26-000002.xml",
+      "sha256": "7fb55275e1855ba1b2c8b864b869fa0579cc2224b5841c9f3353eaefb9ed9d30",
+      "issuer_cik": "0001333274",
+      "status": "HELD",
+      "reason": "Mailing geography outside supported US states, DC and Puerto Rico"
     },
     {
       "accession": "0001804456-26-000004",
@@ -248719,6 +251731,18 @@
       "person_id": "person-1821008-issuer-1262039"
     },
     {
+      "accession": "0001821096-26-000018",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1585689/0001821096-26-000018.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1585689/0001821096-26-000018.txt",
+      "raw_path": "0001821096-26-000018.xml",
+      "sha256": "ad6f6071f0525ee34b39f5ae3e22faab91a58aef26bef8b6d149ba545a8a1740",
+      "issuer_cik": "0001585689",
+      "status": "VALIDATED",
+      "person_id": "person-1821096-issuer-1585689"
+    },
+    {
       "accession": "0001821204-26-000006",
       "form": "4",
       "filed_date": "2026-10-30",
@@ -249269,6 +252293,18 @@
       "issuer_cik": "0001822993",
       "status": "VALIDATED",
       "person_id": "person-2149506-issuer-1822993"
+    },
+    {
+      "accession": "0001822993-26-000215",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1822993/0001822993-26-000215.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1822993/0001822993-26-000215.txt",
+      "raw_path": "0001822993-26-000215.xml",
+      "sha256": "0706fc2c99ef055b7ab5b307fc0d4d8e28f24ab5479db96b834455e6ebbd565e",
+      "issuer_cik": "0001822993",
+      "status": "VALIDATED",
+      "person_id": "person-2026313-issuer-1822993"
     },
     {
       "accession": "0001823009-26-000024",
@@ -250638,6 +253674,18 @@
       "issuer_cik": "0001845123",
       "status": "VALIDATED",
       "person_id": "person-1829340-issuer-1845123"
+    },
+    {
+      "accession": "0001829340-26-000016",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1829340/0001829340-26-000016.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1829340/0001829340-26-000016.txt",
+      "raw_path": "0001829340-26-000016.xml",
+      "sha256": "91edaf372558bd01f58b31d9d7ed827ac9a6e1d64aaffdd984492189fec6d461",
+      "issuer_cik": "0001888654",
+      "status": "HELD",
+      "reason": "No supported non-derivative transaction rows"
     },
     {
       "accession": "0001829353-26-000023",
@@ -252740,6 +255788,18 @@
       "person_id": "person-1840036-issuer-1113169"
     },
     {
+      "accession": "0001840036-26-000005",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1113169/0001840036-26-000005.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1113169/0001840036-26-000005.txt",
+      "raw_path": "0001840036-26-000005.xml",
+      "sha256": "182a9a1fc278179cc5ce64a684c28a997aacf94debb4fef66e5268cc65c243c4",
+      "issuer_cik": "0001113169",
+      "status": "VALIDATED",
+      "person_id": "person-1840036-issuer-1113169"
+    },
+    {
       "accession": "0001840244-26-000023",
       "form": "4",
       "filed_date": "2026-11-04",
@@ -253206,6 +256266,18 @@
       "issuer_cik": "0000740260",
       "status": "VALIDATED",
       "person_id": "person-1841752-issuer-740260"
+    },
+    {
+      "accession": "0001841752-26-000038",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1841752/0001841752-26-000038.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1841752/0001841752-26-000038.txt",
+      "raw_path": "0001841752-26-000038.xml",
+      "sha256": "9e03fb8a1cb1a325c735e6c0301576ff1fea114f96bc82cc9ea59c8fb0d18c02",
+      "issuer_cik": "0000045012",
+      "status": "HELD",
+      "reason": "No supported non-derivative transaction rows"
     },
     {
       "accession": "0001841761-26-000115",
@@ -253844,6 +256916,18 @@
       "reason": "No supported non-derivative transaction rows"
     },
     {
+      "accession": "0001846661-26-000007",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1104485/0001846661-26-000007.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1104485/0001846661-26-000007.txt",
+      "raw_path": "0001846661-26-000007.xml",
+      "sha256": "613ef8ce417094230ee77c0287ef527149b3d6fce3085f8286f2f114cf4d898c",
+      "issuer_cik": "0001104485",
+      "status": "VALIDATED",
+      "person_id": "person-1846661-issuer-1104485"
+    },
+    {
       "accession": "0001846805-26-000002",
       "form": "4",
       "filed_date": "2026-12-14",
@@ -254046,6 +257130,30 @@
       "issuer_cik": "0000032604",
       "status": "VALIDATED",
       "person_id": "person-1847946-issuer-32604"
+    },
+    {
+      "accession": "0001848169-26-000002",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1333274/0001848169-26-000002.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1333274/0001848169-26-000002.txt",
+      "raw_path": "0001848169-26-000002.xml",
+      "sha256": "634b0bee20e6ee7db2676479a770fcf27480ec25fbb14a01b7ef3590d019e4b0",
+      "issuer_cik": "0001333274",
+      "status": "HELD",
+      "reason": "Mailing geography outside supported US states, DC and Puerto Rico"
+    },
+    {
+      "accession": "0001848174-26-000004",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1333274/0001848174-26-000004.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1333274/0001848174-26-000004.txt",
+      "raw_path": "0001848174-26-000004.xml",
+      "sha256": "aded54268f944fe618443154d9823c32946ffc6cbde178e9bc748b074a802a1a",
+      "issuer_cik": "0001333274",
+      "status": "HELD",
+      "reason": "Mailing geography outside supported US states, DC and Puerto Rico"
     },
     {
       "accession": "0001848383-26-000004",
@@ -258752,6 +261860,18 @@
       "person_id": "person-1818008-issuer-1876042"
     },
     {
+      "accession": "0001876042-26-000337",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1818008/0001876042-26-000337.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1818008/0001876042-26-000337.txt",
+      "raw_path": "0001876042-26-000337.xml",
+      "sha256": "51f3131f9e80f83be7f0e5f0d353d5866288f794a6b9d58554f3d1089e27d755",
+      "issuer_cik": "0001876042",
+      "status": "VALIDATED",
+      "person_id": "person-1818008-issuer-1876042"
+    },
+    {
       "accession": "0001876169-26-000008",
       "form": "4",
       "filed_date": "2026-12-01",
@@ -258807,6 +261927,18 @@
       "source_url": "https://www.sec.gov/Archives/edgar/data/1877170/0001877170-26-000013.txt",
       "raw_path": "0001877170-26-000013.xml",
       "sha256": "3e40bf24da520f849d1f9f22af9b66c4bb1528f9421f457d84a1bfc14d2a91f7",
+      "issuer_cik": "0002030781",
+      "status": "VALIDATED",
+      "person_id": "person-1877170-issuer-2030781"
+    },
+    {
+      "accession": "0001877170-26-000015",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1877170/0001877170-26-000015.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1877170/0001877170-26-000015.txt",
+      "raw_path": "0001877170-26-000015.xml",
+      "sha256": "9ea5051e34b553fe4a92f93238f38800284f97140b1b7e6aca672813396b1474",
       "issuer_cik": "0002030781",
       "status": "VALIDATED",
       "person_id": "person-1877170-issuer-2030781"
@@ -260060,6 +263192,18 @@
       "person_id": "person-1888601-issuer-1667011"
     },
     {
+      "accession": "0001888654-26-000004",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1077495/0001888654-26-000004.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1077495/0001888654-26-000004.txt",
+      "raw_path": "0001888654-26-000004.xml",
+      "sha256": "a5a52fefa03d8ee1cbeee7ed0381a8fcc776b78cfaa660ea0f7e2c99de0aea46",
+      "issuer_cik": "0001888654",
+      "status": "HELD",
+      "reason": "Joint filing requires manual resolution"
+    },
+    {
       "accession": "0001888679-26-000004",
       "form": "4",
       "filed_date": "2026-11-06",
@@ -261258,6 +264402,18 @@
       "issuer_cik": "0000005272",
       "status": "VALIDATED",
       "person_id": "person-1901086-issuer-5272"
+    },
+    {
+      "accession": "0001901420-26-000010",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1158324/0001901420-26-000010.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1158324/0001901420-26-000010.txt",
+      "raw_path": "0001901420-26-000010.xml",
+      "sha256": "6df8c04af7a267ac7ad93928745399aba8c931c2052bc806a391191344356725",
+      "issuer_cik": "0001158324",
+      "status": "VALIDATED",
+      "person_id": "person-1901420-issuer-1158324"
     },
     {
       "accession": "0001902145-26-000004",
@@ -263936,6 +267092,18 @@
       "person_id": "person-1927052-issuer-831641"
     },
     {
+      "accession": "0001927186-26-000002",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1333274/0001927186-26-000002.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1333274/0001927186-26-000002.txt",
+      "raw_path": "0001927186-26-000002.xml",
+      "sha256": "283e06f8ac5c64e033cc9cba1b5ded612d0e438556579416716b9789e172f838",
+      "issuer_cik": "0001333274",
+      "status": "HELD",
+      "reason": "Mailing geography outside supported US states, DC and Puerto Rico"
+    },
+    {
       "accession": "0001927457-26-000011",
       "form": "4",
       "filed_date": "2026-12-14",
@@ -263994,6 +267162,18 @@
       "issuer_cik": "0000926326",
       "status": "VALIDATED",
       "person_id": "person-1928727-issuer-926326"
+    },
+    {
+      "accession": "0001928835-26-000003",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1928835/0001928835-26-000003.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1928835/0001928835-26-000003.txt",
+      "raw_path": "0001928835-26-000003.xml",
+      "sha256": "fdbabdc52cc03eaefc9a701b694a93982d94e311b6b53235db3063ac726d24ac",
+      "issuer_cik": "0000737875",
+      "status": "VALIDATED",
+      "person_id": "person-1928835-issuer-737875"
     },
     {
       "accession": "0001928864-26-000008",
@@ -264380,6 +267560,18 @@
       "person_id": "person-1932848-issuer-1495932"
     },
     {
+      "accession": "0001932848-26-000026",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1495932/0001932848-26-000026.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1495932/0001932848-26-000026.txt",
+      "raw_path": "0001932848-26-000026.xml",
+      "sha256": "3b55a8b43fb5f3c4baa2967e9711511c0bb2dfb982aa755b855659b1ba714cd3",
+      "issuer_cik": "0001495932",
+      "status": "VALIDATED",
+      "person_id": "person-1932848-issuer-1495932"
+    },
+    {
       "accession": "0001932960-26-000005",
       "form": "4",
       "filed_date": "2026-11-06",
@@ -264723,6 +267915,18 @@
       "source_url": "https://www.sec.gov/Archives/edgar/data/1044777/0001935707-26-000009.txt",
       "raw_path": "0001935707-26-000009.xml",
       "sha256": "6b3c3dd687bf8ab3a08d5e69cce3e41a5ba46747ce456a9e9279dc716e96e77c",
+      "issuer_cik": "0001044777",
+      "status": "VALIDATED",
+      "person_id": "person-1935707-issuer-1044777"
+    },
+    {
+      "accession": "0001935707-26-000010",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1044777/0001935707-26-000010.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1044777/0001935707-26-000010.txt",
+      "raw_path": "0001935707-26-000010.xml",
+      "sha256": "5f0d8b92051e2b1a97f5fd90d3c6426aa446942b74c5f5f3d6b36b57907f51d2",
       "issuer_cik": "0001044777",
       "status": "VALIDATED",
       "person_id": "person-1935707-issuer-1044777"
@@ -265412,6 +268616,18 @@
       "person_id": "person-1943565-issuer-1044777"
     },
     {
+      "accession": "0001943565-26-000013",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1044777/0001943565-26-000013.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1044777/0001943565-26-000013.txt",
+      "raw_path": "0001943565-26-000013.xml",
+      "sha256": "58d0ab09b730bb501848cbb2c4407ad38d398eb241775cbce04c0ded5666720f",
+      "issuer_cik": "0001044777",
+      "status": "VALIDATED",
+      "person_id": "person-1943565-issuer-1044777"
+    },
+    {
       "accession": "0001943929-26-000016",
       "form": "4",
       "filed_date": "2026-11-17",
@@ -265851,6 +269067,18 @@
       "source_url": "https://www.sec.gov/Archives/edgar/data/1950027/0001950027-26-000061.txt",
       "raw_path": "0001950027-26-000061.xml",
       "sha256": "c5ee4fc1a317422037d51ff3b04d1cf9ef81cb1127aec6629ae05a1ff635b060",
+      "issuer_cik": "0000732712",
+      "status": "HELD",
+      "reason": "No supported non-derivative transaction rows"
+    },
+    {
+      "accession": "0001950027-26-000063",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1950027/0001950027-26-000063.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1950027/0001950027-26-000063.txt",
+      "raw_path": "0001950027-26-000063.xml",
+      "sha256": "03e46c1f5b0584b737b50ec46e1f52597cf996ac8deeea38aed3bf4efb24eb33",
       "issuer_cik": "0000732712",
       "status": "HELD",
       "reason": "No supported non-derivative transaction rows"
@@ -267020,6 +270248,18 @@
       "person_id": "person-1962729-issuer-1801169"
     },
     {
+      "accession": "0001962944-26-000011",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1962944/0001962944-26-000011.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1962944/0001962944-26-000011.txt",
+      "raw_path": "0001962944-26-000011.xml",
+      "sha256": "f70bc9983f40bf746a7fe7f093c53d2ba81e50b07aacf124d573d2652be433a3",
+      "issuer_cik": "0000063908",
+      "status": "VALIDATED",
+      "person_id": "person-1962944-issuer-63908"
+    },
+    {
       "accession": "0001963630-26-000012",
       "form": "4",
       "filed_date": "2026-11-10",
@@ -267500,6 +270740,18 @@
       "person_id": "person-1965903-issuer-1773751"
     },
     {
+      "accession": "0001966393-26-000005",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1934245/0001966393-26-000005.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1934245/0001966393-26-000005.txt",
+      "raw_path": "0001966393-26-000005.xml",
+      "sha256": "a8e095f35f88455a8239660e33cfbf2838949c95f8bb70f6b70dd11d308f6168",
+      "issuer_cik": "0001934245",
+      "status": "VALIDATED",
+      "person_id": "person-1966393-issuer-1934245"
+    },
+    {
       "accession": "0001966801-26-000005",
       "form": "4",
       "filed_date": "2026-12-02",
@@ -267824,6 +271076,18 @@
       "reason": "No supported non-derivative transaction rows"
     },
     {
+      "accession": "0001968243-26-000064",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1968243/0001968243-26-000064.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1968243/0001968243-26-000064.txt",
+      "raw_path": "0001968243-26-000064.xml",
+      "sha256": "6e4edd5c34c68b2c9c6226f514398dab4393043e8462b8da31c3de007c106f06",
+      "issuer_cik": "0000732712",
+      "status": "HELD",
+      "reason": "No supported non-derivative transaction rows"
+    },
+    {
       "accession": "0001968270-26-000017",
       "form": "4",
       "filed_date": "2026-12-23",
@@ -268002,6 +271266,18 @@
       "issuer_cik": "0001157408",
       "status": "HELD",
       "reason": "No supported non-derivative transaction rows"
+    },
+    {
+      "accession": "0001969473-26-000004",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1386716/0001969473-26-000004.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1386716/0001969473-26-000004.txt",
+      "raw_path": "0001969473-26-000004.xml",
+      "sha256": "a656be0101411a58d73e2f42723a188dea6e15712bee44e4e77bfe6cad678e2e",
+      "issuer_cik": "0001386716",
+      "status": "HELD",
+      "reason": "Mailing geography outside supported US states, DC and Puerto Rico"
     },
     {
       "accession": "0001970041-26-000002",
@@ -268443,6 +271719,18 @@
       "source_url": "https://www.sec.gov/Archives/edgar/data/1855747/0001974022-26-000012.txt",
       "raw_path": "0001974022-26-000012.xml",
       "sha256": "c16b43ae072163da41e9a174fbaf0850e8ec301bd39b148183dc1e21be2f92ed",
+      "issuer_cik": "0001855747",
+      "status": "VALIDATED",
+      "person_id": "person-1974022-issuer-1855747"
+    },
+    {
+      "accession": "0001974022-26-000014",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1855747/0001974022-26-000014.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1855747/0001974022-26-000014.txt",
+      "raw_path": "0001974022-26-000014.xml",
+      "sha256": "137e4f7bed2a45930ec57f7d0f8ed9bf5e8cbe9763a542ff2675bebf738263fe",
       "issuer_cik": "0001855747",
       "status": "VALIDATED",
       "person_id": "person-1974022-issuer-1855747"
@@ -269878,6 +273166,18 @@
       "reason": "Amended transactions require reconciliation; no automatic liquidity release"
     },
     {
+      "accession": "0001976408-26-001091",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1901279/0001976408-26-001091.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1901279/0001976408-26-001091.txt",
+      "raw_path": "0001976408-26-001091.xml",
+      "sha256": "239b00ed5a5c1372fde6047d595b0d2db3feb26801095c98f94ce75d251a2bc5",
+      "issuer_cik": "0001901279",
+      "status": "HELD",
+      "reason": "Mailing geography outside supported US states, DC and Puerto Rico"
+    },
+    {
       "accession": "0001976540-26-000010",
       "form": "4",
       "filed_date": "2026-11-17",
@@ -271052,6 +274352,18 @@
       "issuer_cik": "0001130310",
       "status": "VALIDATED",
       "person_id": "person-1988274-issuer-1130310"
+    },
+    {
+      "accession": "0001988737-26-000006",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1113169/0001988737-26-000006.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1113169/0001988737-26-000006.txt",
+      "raw_path": "0001988737-26-000006.xml",
+      "sha256": "88708fd6cf714bc3294daaaf5ed48431a0fddbbd7dd78e7884bca87e09e5968a",
+      "issuer_cik": "0001113169",
+      "status": "VALIDATED",
+      "person_id": "person-1988737-issuer-1113169"
     },
     {
       "accession": "0001988894-26-000100",
@@ -273754,6 +277066,18 @@
       "person_id": "person-2009110-issuer-6281"
     },
     {
+      "accession": "0002009110-26-000017",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/2009110/0002009110-26-000017.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/2009110/0002009110-26-000017.txt",
+      "raw_path": "0002009110-26-000017.xml",
+      "sha256": "fe4f043257c51b204ccc5132320bee5dc941a229e47cc2b588cc35ce53ddd01c",
+      "issuer_cik": "0000006281",
+      "status": "VALIDATED",
+      "person_id": "person-2009110-issuer-6281"
+    },
+    {
       "accession": "0002009130-26-000012",
       "form": "4",
       "filed_date": "2026-12-08",
@@ -275998,6 +279322,18 @@
       "person_id": "person-2021896-issuer-1534701"
     },
     {
+      "accession": "0002021913-26-000012",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1888654/0002021913-26-000012.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1888654/0002021913-26-000012.txt",
+      "raw_path": "0002021913-26-000012.xml",
+      "sha256": "dd79e844f2c91c3b552f9bde8d8e20952d5b9b36131cb892bd82bbd5dfc8a3d8",
+      "issuer_cik": "0001888654",
+      "status": "HELD",
+      "reason": "No supported non-derivative transaction rows"
+    },
+    {
       "accession": "0002022050-26-000013",
       "form": "4",
       "filed_date": "2026-11-17",
@@ -276488,6 +279824,18 @@
       "issuer_cik": "0000857855",
       "status": "VALIDATED",
       "person_id": "person-2026030-issuer-857855"
+    },
+    {
+      "accession": "0002026033-26-000011",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1888654/0002026033-26-000011.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1888654/0002026033-26-000011.txt",
+      "raw_path": "0002026033-26-000011.xml",
+      "sha256": "a33d0986a4176c76c95488b6fb4c4c930955c122dafc98b8b106ac0ad901ca45",
+      "issuer_cik": "0001888654",
+      "status": "HELD",
+      "reason": "No supported non-derivative transaction rows"
     },
     {
       "accession": "0002026637-26-000016",
@@ -279970,6 +283318,18 @@
       "person_id": "person-2045066-issuer-101199"
     },
     {
+      "accession": "0002045513-26-000004",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1819559/0002045513-26-000004.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1819559/0002045513-26-000004.txt",
+      "raw_path": "0002045513-26-000004.xml",
+      "sha256": "1ef192964af7e716697297c3a99240d3a94933ba05d981135ae4f0ab2f36837b",
+      "issuer_cik": "0001819559",
+      "status": "VALIDATED",
+      "person_id": "person-2045513-issuer-1819559"
+    },
+    {
       "accession": "0002045675-26-000010",
       "form": "4",
       "filed_date": "2026-12-04",
@@ -280289,6 +283649,18 @@
       "source_url": "https://www.sec.gov/Archives/edgar/data/1044777/0002048377-26-000005.txt",
       "raw_path": "0002048377-26-000005.xml",
       "sha256": "3dd7d0806a15232a60e02bd93adce319413ebb1858d8a41938efea412a13f165",
+      "issuer_cik": "0001044777",
+      "status": "VALIDATED",
+      "person_id": "person-2048377-issuer-1044777"
+    },
+    {
+      "accession": "0002048377-26-000006",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1044777/0002048377-26-000006.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1044777/0002048377-26-000006.txt",
+      "raw_path": "0002048377-26-000006.xml",
+      "sha256": "c819ea27a263b2c59a605701eed2a5ef402bc0ee45d7541a3ba888f17495d54a",
       "issuer_cik": "0001044777",
       "status": "VALIDATED",
       "person_id": "person-2048377-issuer-1044777"
@@ -280990,6 +284362,18 @@
       "person_id": "person-2050904-issuer-800457"
     },
     {
+      "accession": "0002050921-26-000002",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1722010/0002050921-26-000002.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1722010/0002050921-26-000002.txt",
+      "raw_path": "0002050921-26-000002.xml",
+      "sha256": "3418fbaebbefa238bf99a570b3dbcbe698910a5ec6aafa73f804c8b6114d6b52",
+      "issuer_cik": "0001722010",
+      "status": "VALIDATED",
+      "person_id": "person-2050921-issuer-1722010"
+    },
+    {
       "accession": "0002050975-26-000006",
       "form": "4",
       "filed_date": "2026-12-03",
@@ -281144,6 +284528,18 @@
       "issuer_cik": "0001674632",
       "status": "VALIDATED",
       "person_id": "person-2051384-issuer-1674632"
+    },
+    {
+      "accession": "0002051485-26-000010",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/2051485/0002051485-26-000010.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/2051485/0002051485-26-000010.txt",
+      "raw_path": "0002051485-26-000010.xml",
+      "sha256": "7c4ce189d969ef895a7ea6f9dd9c3e167755038ca2f1a174f4d320d09eee4003",
+      "issuer_cik": "0000024090",
+      "status": "VALIDATED",
+      "person_id": "person-2051485-issuer-24090"
     },
     {
       "accession": "0002051514-26-000018",
@@ -282226,6 +285622,18 @@
       "person_id": "person-2058309-issuer-104169"
     },
     {
+      "accession": "0002058309-26-000025",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/104169/0002058309-26-000025.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/104169/0002058309-26-000025.txt",
+      "raw_path": "0002058309-26-000025.xml",
+      "sha256": "a15fa580aeef90bcd4e1c8bd9c712dc9d6fc3049741b6307a07a021f0a437566",
+      "issuer_cik": "0000104169",
+      "status": "VALIDATED",
+      "person_id": "person-2058309-issuer-104169"
+    },
+    {
       "accession": "0002058353-26-000013",
       "form": "4",
       "filed_date": "2026-11-03",
@@ -283198,6 +286606,18 @@
       "person_id": "person-2063900-issuer-935036"
     },
     {
+      "accession": "0002064118-26-000006",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/2064118/0002064118-26-000006.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/2064118/0002064118-26-000006.txt",
+      "raw_path": "0002064118-26-000006.xml",
+      "sha256": "b81189e0aa90f51fe09f88fd7c649faf07f6907a550828509d75709519eb8199",
+      "issuer_cik": "0000902791",
+      "status": "VALIDATED",
+      "person_id": "person-2064118-issuer-902791"
+    },
+    {
       "accession": "0002064297-26-000010",
       "form": "4",
       "filed_date": "2026-11-17",
@@ -283484,6 +286904,18 @@
       "issuer_cik": "0001804176",
       "status": "VALIDATED",
       "person_id": "person-2167973-issuer-1804176"
+    },
+    {
+      "accession": "0002064832-26-000391",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1661181/0002064832-26-000391.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1661181/0002064832-26-000391.txt",
+      "raw_path": "0002064832-26-000391.xml",
+      "sha256": "a5bb9dcf422e385c5372e547df24eeecd1723250d8214c7aa98313075c0d99d2",
+      "issuer_cik": "0001661181",
+      "status": "VALIDATED",
+      "person_id": "person-2112688-issuer-1661181"
     },
     {
       "accession": "0002064953-26-000103",
@@ -285032,6 +288464,42 @@
       "issuer_cik": "0001786352",
       "status": "VALIDATED",
       "person_id": "person-2073970-issuer-1786352"
+    },
+    {
+      "accession": "0002074161-26-000007",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1378325/0002074161-26-000007.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1378325/0002074161-26-000007.txt",
+      "raw_path": "0002074161-26-000007.xml",
+      "sha256": "a167f2a7fd4eac9657ce0e556b0f58f792de090610e480f56958ee5ba3267fe5",
+      "issuer_cik": "0001378325",
+      "status": "VALIDATED",
+      "person_id": "person-2074161-issuer-1378325"
+    },
+    {
+      "accession": "0002074258-26-000007",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1378325/0002074258-26-000007.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1378325/0002074258-26-000007.txt",
+      "raw_path": "0002074258-26-000007.xml",
+      "sha256": "dc83cd584852abb17b5395a6febfa524504bf1d4058c073af7f933852703891d",
+      "issuer_cik": "0001378325",
+      "status": "VALIDATED",
+      "person_id": "person-2074258-issuer-1378325"
+    },
+    {
+      "accession": "0002074262-26-000007",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1378325/0002074262-26-000007.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1378325/0002074262-26-000007.txt",
+      "raw_path": "0002074262-26-000007.xml",
+      "sha256": "30277a15865b10ef20ca556447209534eabd7bd5d34c27fd0f715425e000e841",
+      "issuer_cik": "0001378325",
+      "status": "VALIDATED",
+      "person_id": "person-2074262-issuer-1378325"
     },
     {
       "accession": "0002074298-26-000021",
@@ -289054,6 +292522,18 @@
       "person_id": "person-2107823-issuer-923601"
     },
     {
+      "accession": "0002107955-26-000008",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1679273/0002107955-26-000008.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1679273/0002107955-26-000008.txt",
+      "raw_path": "0002107955-26-000008.xml",
+      "sha256": "8d9972c7f4f3a559a719972b2abc416449e8827e713368b9268ca9113660a8a2",
+      "issuer_cik": "0001679273",
+      "status": "VALIDATED",
+      "person_id": "person-2107955-issuer-1679273"
+    },
+    {
       "accession": "0002108014-26-000007",
       "form": "4",
       "filed_date": "2026-12-22",
@@ -289846,6 +293326,18 @@
       "reason": "No supported non-derivative transaction rows"
     },
     {
+      "accession": "0002111103-26-000053",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/2111103/0002111103-26-000053.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/2111103/0002111103-26-000053.txt",
+      "raw_path": "0002111103-26-000053.xml",
+      "sha256": "7fe7ff784a50147fc3961850faf7b0a6006cb753229e1bbda71f4667c5d3eff7",
+      "issuer_cik": "0000732712",
+      "status": "HELD",
+      "reason": "No supported non-derivative transaction rows"
+    },
+    {
       "accession": "0002111310-26-000005",
       "form": "4",
       "filed_date": "2026-11-04",
@@ -290286,6 +293778,18 @@
       "raw_path": "0002114032-26-000002.xml",
       "sha256": "2295872e13c3f8772279c236d10c76f43a3dcfd4a07741d3771bb66092bafd02",
       "issuer_cik": "0001046179",
+      "status": "HELD",
+      "reason": "Mailing geography outside supported US states, DC and Puerto Rico"
+    },
+    {
+      "accession": "0002114106-26-000004",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/2025416/0002114106-26-000004.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/2025416/0002114106-26-000004.txt",
+      "raw_path": "0002114106-26-000004.xml",
+      "sha256": "389b43c35b63c1f46b0f761951098b9128dd5055616a0c55f78743ba30853c04",
+      "issuer_cik": "0002025416",
       "status": "HELD",
       "reason": "Mailing geography outside supported US states, DC and Puerto Rico"
     },
@@ -293772,6 +297276,18 @@
       "person_id": "person-2135300-issuer-1934245"
     },
     {
+      "accession": "0002135300-26-000008",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1934245/0002135300-26-000008.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1934245/0002135300-26-000008.txt",
+      "raw_path": "0002135300-26-000008.xml",
+      "sha256": "5028d635c28a4ddee7990b789098a689cd3b46ea2e24a7c6a67ed83a5b8df6a7",
+      "issuer_cik": "0001934245",
+      "status": "VALIDATED",
+      "person_id": "person-2135300-issuer-1934245"
+    },
+    {
       "accession": "0002135314-26-000014",
       "form": "4",
       "filed_date": "2026-10-29",
@@ -294142,6 +297658,18 @@
       "issuer_cik": "0001601046",
       "status": "VALIDATED",
       "person_id": "person-2140283-issuer-1601046"
+    },
+    {
+      "accession": "0002140339-26-000006",
+      "form": "4",
+      "filed_date": "2026-12-31",
+      "filename": "edgar/data/1378325/0002140339-26-000006.txt",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1378325/0002140339-26-000006.txt",
+      "raw_path": "0002140339-26-000006.xml",
+      "sha256": "1d0a3f76ea30d66811be432bb462f0d86df8de47698d6a6e63d330fd8e09c7bd",
+      "issuer_cik": "0001378325",
+      "status": "VALIDATED",
+      "person_id": "person-2140339-issuer-1378325"
     },
     {
       "accession": "0002140365-26-000006",
