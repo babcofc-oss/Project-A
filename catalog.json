@@ -1531578,9 +1531578,9 @@
     }
   ],
   "feed_health": {
-    "last_attempt_at": "2027-01-01T19:46:55.033404+00:00",
+    "last_attempt_at": "2027-01-02T05:59:39.373299+00:00",
     "last_success_at": "2027-01-01T19:47:21.870814+00:00",
-    "status": "OK",
+    "status": "FAILED",
     "freshness_target_hours": 48,
     "pipeline_version": "release-gates-v2",
     "workflow_run_url": "https://github.com/babcofc-oss/Project-A/actions/runs/53190084217",
@@ -1531608,7 +1531608,9 @@
       "Lottery awards",
       "Ownership changes"
     ],
-    "errors": [],
+    "errors": [
+      "SEC daily-index directory has no published master indexes"
+    ],
     "configured_form4_held": 2,
     "held_form144": 23,
     "amendments_pending": 363,
